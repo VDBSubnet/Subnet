@@ -738,6 +738,9 @@
 
             <div class="flex items-center gap-2">
               <span id="record-count" class="font-mono-tech text-[11px] text-[#397c8a] hidden sm:inline mr-2">0 RECORDS</span>
+              <button id="add-temp-member-btn" type="button" class="hidden font-mono-tech text-xs px-3 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-all tracking-wider">
+                + Temp Member
+              </button>
               <button id="make-data-shard-btn" type="button" class="font-mono-tech text-xs px-3 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-all tracking-wider">
                 + MAKE_DATA_SHARD
               </button>
@@ -907,17 +910,44 @@
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <input id="generated-informant-url" type="text" readonly class="flex-1 bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none select-all" />
           <button id="copy-informant-url-btn" type="button" class="cp-btn text-xs px-4 py-2 shrink-0">COPY LINK</button>
-        </div>
-        <span id="informant-gen-status" class="font-mono-tech text-[10px] tracking-widest text-[#7df9ff] min-h-4"></span>
       </div>
-      <div class="flex items-center justify-end px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
-        <button id="done-informant-link-btn" type="button" class="cp-btn text-xs py-1.5 px-5">DONE</button>
-      </div>
+      <span id="informant-gen-status" class="font-mono-tech text-[10px] tracking-widest text-[#7df9ff] min-h-4"></span>
+    </div>
+    <div class="flex items-center justify-end px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
+      <button id="done-informant-link-btn" type="button" class="cp-btn text-xs py-1.5 px-5">DONE</button>
     </div>
   </div>
+</div>
 
-  <!-- Shard Reader Modal -->
-  <div id="reader-modal" class="hidden fixed inset-0 z-40 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+<!-- Temp Member Overlay Modal -->
+<div id="temp-member-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+  <form id="temp-member-form" class="w-full max-w-md border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col hud-enter" autocomplete="off">
+    <div class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
+      <div>
+        <div class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">ROSTER_MGMT // TEMP_OPERATIVE</div>
+        <h2 class="font-hud font-bold text-xl tracking-wider text-[#7df9ff]">+ TEMP MEMBER</h2>
+      </div>
+      <button id="close-temp-member-btn" type="button" class="font-mono-tech text-xs px-2.5 py-1 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76]">[X]</button>
+    </div>
+    <div class="p-5 flex flex-col gap-3.5">
+      <div>
+        <label for="temp-member-name-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">NAME</label>
+        <input id="temp-member-name-input" type="text" placeholder="ENTER NAME..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" spellcheck="false" />
+      </div>
+      <div>
+        <label for="temp-member-role-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ROLE</label>
+        <input id="temp-member-role-input" type="text" placeholder="ENTER ROLE..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" spellcheck="false" />
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
+      <button id="okay-temp-member-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white">Okay</button>
+      <button id="cancel-temp-member-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<!-- Shard Reader Modal -->
+<div id="reader-modal" class="hidden fixed inset-0 z-40 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
     <div id="reader-modal-box" class="w-full max-w-2xl border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col max-h-[88vh] hud-enter">
       <div id="reader-modal-header" class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
         <div class="min-w-0 pr-3">
@@ -1838,11 +1868,20 @@
     const messagesBoard = document.getElementById('messages-board');
     const workspaceToolbar = document.getElementById('workspace-toolbar');
     const searchBoxWrap = document.getElementById('search-box-wrap');
+    const addTempMemberBtn = document.getElementById('add-temp-member-btn');
     const makeDataShardBtn = document.getElementById('make-data-shard-btn');
-    const generateInformantLinkBtn = document.getElementById('generate-informant-link-btn');
-    const newEntryBtn = document.getElementById('new-entry-btn');
+const generateInformantLinkBtn = document.getElementById('generate-informant-link-btn');
+const newEntryBtn = document.getElementById('new-entry-btn');
 
-    const makeDataShardModal = document.getElementById('make-data-shard-modal');
+const tempMemberModal = document.getElementById('temp-member-modal');
+const tempMemberForm = document.getElementById('temp-member-form');
+const closeTempMemberBtn = document.getElementById('close-temp-member-btn');
+const cancelTempMemberBtn = document.getElementById('cancel-temp-member-btn');
+const okayTempMemberBtn = document.getElementById('okay-temp-member-btn');
+const tempMemberNameInput = document.getElementById('temp-member-name-input');
+const tempMemberRoleInput = document.getElementById('temp-member-role-input');
+
+const makeDataShardModal = document.getElementById('make-data-shard-modal');
     const makeDataShardForm = document.getElementById('make-data-shard-form');
     const closeMakeDataShardBtn = document.getElementById('close-make-data-shard-btn');
     const concludeMakeDataShardBtn = document.getElementById('conclude-make-data-shard-btn');
@@ -2521,7 +2560,7 @@
     }
 
     if (generateInformantLinkBtn) generateInformantLinkBtn.addEventListener('click', openInformantLinkModal);
-    if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', closeInformantLinkModal);
+if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', closeInformantLinkModal);
     if (doneInformantLinkBtn) doneInformantLinkBtn.addEventListener('click', closeInformantLinkModal);
     if (informantLinkModal) {
       informantLinkModal.addEventListener('click', (e) => {
@@ -3279,7 +3318,7 @@
               const data = docSnap.data() || {};
               const resolvedId = String(data.id || docSnap.id);
               const upperName = String(data.username || data.name || '').trim().toUpperCase();
-              if (deletedMemberIdsInFlight.has(resolvedId) || deletedMemberIdsInFlight.has(docSnap.id) || (upperName && deletedUsernamesInFlight.has(upperName))) {
+              if (deletedMemberIdsInFlight.has(resolvedId) || deletedMemberIdsInFlight.has(docSnap.id) || (!data.isTemp && upperName && deletedUsernamesInFlight.has(upperName))) {
                 return;
               }
               cloudRoster.push({ ...data, id: resolvedId, _docId: docSnap.id });
@@ -4076,8 +4115,9 @@
           profileReaderModal,
           manageMemberModal,
           lightboxModal,
-          informantLinkModal
-        ].forEach((modalEl) => {
+        informantLinkModal,
+        tempMemberModal
+      ].forEach((modalEl) => {
           if (modalEl) modalEl.classList.add('hidden');
         });
 
@@ -4118,6 +4158,7 @@
 
       if (activeTab === 'ROSTER') {
         if (searchBoxWrap) searchBoxWrap.classList.add('hidden');
+        if (addTempMemberBtn) addTempMemberBtn.classList.remove('hidden');
         if (makeDataShardBtn) makeDataShardBtn.classList.add('hidden');
         if (generateInformantLinkBtn) generateInformantLinkBtn.classList.add('hidden');
         if (newEntryBtn) newEntryBtn.classList.add('hidden');
@@ -4139,11 +4180,13 @@
 
         const renderMemberCard = (member, showLeaderBadge) => {
           const isSelected = selectedId === member.id;
+          const isTemp = Boolean(member.isTemp);
           return `
             <div data-member-id="${escapeHtml(member.id)}" class="archive-card chamfer-card ${isSelected ? 'selected' : ''}">
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2">
-                  <span data-member-name-id="${escapeHtml(member.id)}" class="card-title font-hud font-bold text-base tracking-wider truncate ${canManage ? 'hover:underline cursor-pointer' : ''}">${escapeHtml(member.name || member.username || 'OPERATIVE')}</span>
+                  <span data-member-name-id="${escapeHtml(member.id)}" class="card-title font-hud font-bold text-base tracking-wider truncate text-[#7be2f4] ${canManage ? 'hover:underline cursor-pointer' : ''}">${escapeHtml(member.name || member.username || 'OPERATIVE')}</span>
+                  ${isTemp ? '<span class="shrink-0 font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-[#eab308] bg-[#423206]/85 text-[#fde047] uppercase">Temp</span>' : ''}
                   ${showLeaderBadge ? '<span class="shrink-0 font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-[#48d1e8] bg-[#0e2e38]/90 text-[#7df9ff] uppercase">LEADERSHIP</span>' : ''}
                 </div>
                 <div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">ROLE // ${escapeHtml(member.role || 'ACTIVE_OPERATIVE')}</div>
@@ -4164,6 +4207,7 @@
         return;
       }
 
+      if (addTempMemberBtn) addTempMemberBtn.classList.add('hidden');
       if (filesSidebar) filesSidebar.classList.remove('hidden');
       const allowShardsTab = canViewShardsTab();
       if (!allowShardsTab && filesSubTab === 'SHARDS') {
@@ -5310,8 +5354,9 @@
       const displayName = member.name || member.username || 'OPERATIVE';
       const isLeader = !member.isSecretModerator && Boolean(member.isModerator || member.isLeadership);
       const isSecretMod = Boolean(member.isSecretModerator);
+      const isTemp = Boolean(member.isTemp);
       if (manageMemberName) manageMemberName.textContent = displayName;
-      if (manageMemberTier) manageMemberTier.textContent = isSecretMod ? 'SECRET MODERATOR' : isLeader ? 'MODERATOR (LEADERSHIP)' : 'STANDARD MEMBER';
+      if (manageMemberTier) manageMemberTier.textContent = isTemp ? 'TEMP (NO ACCOUNT)' : isSecretMod ? 'SECRET MODERATOR' : isLeader ? 'MODERATOR (LEADERSHIP)' : 'STANDARD MEMBER';
       if (manageMemberRoleInput) manageMemberRoleInput.value = member.role || 'ACTIVE_OPERATIVE';
       if (manageModeratorWrap) {
         if (isAdminAccount()) {
@@ -5410,23 +5455,25 @@
 
         const targetUsername = String(member.username || member.name || '').trim().toUpperCase();
         const matchingMembers = rosterMembers.filter(
-          (m) => String(m.id) === String(targetId) || (targetUsername && String(m.username || m.name || '').trim().toUpperCase() === targetUsername)
+          (m) => String(m.id) === String(targetId) || (!m.isTemp && targetUsername && String(m.username || m.name || '').trim().toUpperCase() === targetUsername)
         );
-        const matchingAccounts = approvedAccounts.filter(
-          (a) => targetUsername && String(a.username || '').trim().toUpperCase() === targetUsername
-        );
+        const matchingAccounts = member.isTemp
+          ? []
+          : approvedAccounts.filter(
+              (a) => targetUsername && String(a.username || '').trim().toUpperCase() === targetUsername
+            );
 
         matchingMembers.forEach((m) => {
           deletedMemberIdsInFlight.add(String(m.id));
           if (m._docId) deletedMemberIdsInFlight.add(String(m._docId));
         });
-        if (targetUsername) deletedUsernamesInFlight.add(targetUsername);
+        if (!member.isTemp && targetUsername) deletedUsernamesInFlight.add(targetUsername);
 
         // Update local state first and capture target ID before closing modal (which clears managingMemberId)
         rosterMembers = rosterMembers.filter(
-          (m) => String(m.id) !== String(targetId) && (!targetUsername || String(m.username || m.name || '').trim().toUpperCase() !== targetUsername)
+          (m) => String(m.id) !== String(targetId) && (m.isTemp || !targetUsername || String(m.username || m.name || '').trim().toUpperCase() !== targetUsername)
         );
-        if (targetUsername) {
+        if (!member.isTemp && targetUsername) {
           approvedAccounts = approvedAccounts.filter(
             (a) => String(a.username || '').trim().toUpperCase() !== targetUsername
           );
@@ -5450,7 +5497,7 @@
         ];
 
         // Also query Firestore directly by username/name in case doc IDs differ from stored id fields
-        if (db && targetUsername) {
+        if (db && !member.isTemp && targetUsername) {
           try {
             if (rosterCollection) {
               const [byUserSnap, byNameSnap] = await Promise.all([
@@ -5476,7 +5523,7 @@
             deletedMemberIdsInFlight.delete(String(m.id));
             if (m._docId) deletedMemberIdsInFlight.delete(String(m._docId));
           });
-          if (targetUsername) deletedUsernamesInFlight.delete(targetUsername);
+          if (!member.isTemp && targetUsername) deletedUsernamesInFlight.delete(targetUsername);
         }, 4000);
       });
     }
@@ -5494,13 +5541,83 @@
     }
 
     if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeLightbox);
-    if (lightboxModal) {
-      lightboxModal.addEventListener('click', (e) => {
-        if (e.target === lightboxModal) closeLightbox();
-      });
-    }
+if (lightboxModal) {
+  lightboxModal.addEventListener('click', (e) => {
+    if (e.target === lightboxModal) closeLightbox();
+  });
+}
 
-    if (searchInput) {
+function openTempMemberModal() {
+  if (!tempMemberModal) return;
+  if (tempMemberForm) tempMemberForm.reset();
+  tempMemberModal.classList.remove('hidden');
+  if (tempMemberNameInput) tempMemberNameInput.focus();
+}
+
+function closeTempMemberModal() {
+  if (tempMemberModal) tempMemberModal.classList.add('hidden');
+}
+
+async function createTempMemberFromModal() {
+  if (!hasStaffPrivileges()) {
+    closeTempMemberModal();
+    return;
+  }
+  const rawName = tempMemberNameInput ? tempMemberNameInput.value.trim() : '';
+  const rawRole = tempMemberRoleInput ? tempMemberRoleInput.value.trim() : '';
+  if (!rawName) {
+    if (tempMemberNameInput) tempMemberNameInput.focus();
+    return;
+  }
+
+  const displayName = rawName.toUpperCase();
+  const roleLabel = (rawRole || 'ACTIVE_OPERATIVE').toUpperCase();
+  const tempMember = {
+    id: `temp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    name: displayName,
+    username: '',
+    role: roleLabel,
+    isTemp: true,
+    isModerator: false,
+    isLeadership: false,
+    isSecretModerator: false,
+    createdAt: Date.now()
+  };
+
+  rosterMembers = [...rosterMembers, tempMember];
+  selectedId = tempMember.id;
+  closeTempMemberModal();
+  if (activeTab === 'ROSTER') renderWorkspace();
+  await saveMemberToCloud(tempMember);
+}
+
+if (addTempMemberBtn) {
+  addTempMemberBtn.addEventListener('click', openTempMemberModal);
+}
+if (closeTempMemberBtn) {
+  closeTempMemberBtn.addEventListener('click', closeTempMemberModal);
+}
+if (cancelTempMemberBtn) {
+  cancelTempMemberBtn.addEventListener('click', closeTempMemberModal);
+}
+if (okayTempMemberBtn) {
+  okayTempMemberBtn.addEventListener('click', () => {
+    void createTempMemberFromModal();
+  });
+}
+if (tempMemberForm) {
+  tempMemberForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    void createTempMemberFromModal();
+  });
+}
+if (tempMemberModal) {
+  tempMemberModal.addEventListener('click', (e) => {
+    if (e.target === tempMemberModal) closeTempMemberModal();
+  });
+}
+
+if (searchInput) {
       searchInput.addEventListener('input', () => {
         if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
         searchDebounceTimer = setTimeout(() => {
