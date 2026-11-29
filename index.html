@@ -703,6 +703,14 @@
             </svg>
           </button>
           <button
+            id="account-btn"
+            type="button"
+            title="Account Information"
+            class="font-mono-tech text-[10px] px-2.5 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-colors tracking-widest uppercase"
+          >
+            Account
+          </button>
+          <button
             id="logout-btn"
             type="button"
             title="Disconnect Terminal"
@@ -1385,6 +1393,48 @@
     </div>
   </div>
 
+  <!-- Account Modal -->
+  <div id="account-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <form id="account-form" class="w-full max-w-md border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col hud-enter" autocomplete="off">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
+        <div>
+          <div class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">OPERATIVE_ID // SELF_SERVICE</div>
+          <h2 class="font-hud font-bold text-xl tracking-wider text-[#7df9ff]">ACCOUNT</h2>
+        </div>
+        <button id="close-account-btn" type="button" class="font-mono-tech text-xs px-2.5 py-1 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76]">[X]</button>
+      </div>
+      <div class="p-5 flex flex-col gap-3.5">
+        <div class="p-2.5 border border-[#17454f] bg-[#040c10] font-mono-tech text-xs text-[#7df9ff] flex items-center justify-between">
+          <span id="account-current-name" class="font-bold tracking-wider">OPERATIVE</span>
+          <span id="account-clearance-badge" class="text-[10px] tracking-widest text-[#48d1e8] uppercase">USER</span>
+        </div>
+        <div>
+          <label for="account-username-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">USERNAME</label>
+          <div class="flex items-center gap-2">
+            <input id="account-username-input" type="text" required readonly placeholder="ENTER USERNAME..." class="flex-1 bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8] uppercase opacity-75 cursor-not-allowed" spellcheck="false" />
+            <button id="unlock-account-username-btn" type="button" class="font-mono-tech text-[10px] px-3 py-2 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-colors tracking-widest uppercase shrink-0">CHANGE</button>
+          </div>
+        </div>
+        <div>
+          <label for="account-password-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">PASSWORD</label>
+          <div class="flex items-center gap-2">
+            <input id="account-password-input" type="password" required readonly placeholder="ENTER PASSWORD..." class="flex-1 bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8] opacity-75 cursor-not-allowed" spellcheck="false" />
+            <button id="unlock-account-password-btn" type="button" class="font-mono-tech text-[10px] px-3 py-2 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-colors tracking-widest uppercase shrink-0">CHANGE</button>
+          </div>
+        </div>
+        <div>
+          <label for="account-role-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ROLE</label>
+          <input id="account-role-input" type="text" required placeholder="ENTER ROLE..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8] uppercase" spellcheck="false" />
+        </div>
+        <div id="account-status" class="font-mono-tech text-[10px] tracking-widest text-[#7df9ff] min-h-4 uppercase"></div>
+      </div>
+      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
+        <button id="cancel-account-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white">CANCEL</button>
+        <button id="save-account-btn" type="submit" class="cp-btn text-xs py-1.5 px-5">SAVE CHANGES</button>
+      </div>
+    </form>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
@@ -1597,6 +1647,20 @@
     const hudClock = document.getElementById('hud-clock');
     const cloudSyncBadge = document.getElementById('cloud-sync-badge');
     const activeSectorLabel = document.getElementById('active-sector-label');
+    const accountBtn = document.getElementById('account-btn');
+    const accountModal = document.getElementById('account-modal');
+    const accountForm = document.getElementById('account-form');
+    const closeAccountBtn = document.getElementById('close-account-btn');
+    const cancelAccountBtn = document.getElementById('cancel-account-btn');
+    const accountCurrentName = document.getElementById('account-current-name');
+    const accountClearanceBadge = document.getElementById('account-clearance-badge');
+    const accountUsernameInput = document.getElementById('account-username-input');
+    const accountPasswordInput = document.getElementById('account-password-input');
+    const unlockAccountUsernameBtn = document.getElementById('unlock-account-username-btn');
+    const unlockAccountPasswordBtn = document.getElementById('unlock-account-password-btn');
+    const accountRoleInput = document.getElementById('account-role-input');
+    const accountStatus = document.getElementById('account-status');
+    const saveAccountBtn = document.getElementById('save-account-btn');
     const logoutBtn = document.getElementById('logout-btn');
 
     const requestsBtn = document.getElementById('requests-btn');
@@ -3522,22 +3586,242 @@
             const resolvedRole = matchedAccount.isSecretModerator ? 'SECRET_MODERATOR' : (isMod ? 'MODERATOR' : 'USER');
             if (loginPassword) loginPassword.value = '';
             setStatusMessage(loginStatus, '');
-            enterDesktopSession(matchedAccount.username, resolvedRole);
-            return;
-          }
-
-          const pendingMatch = accountRequests.find((req) => String(req.username || '').trim().toUpperCase() === upperUser);
-          if (pendingMatch) {
-            setStatusMessage(loginStatus, 'ACCOUNT PENDING STAFF APPROVAL', true);
+            enterDesktopSession(matchedAccount.username || upperUser, resolvedRole);
             return;
           }
 
           setStatusMessage(loginStatus, 'ACCESS DENIED // INVALID CREDENTIALS', true);
         } catch (err) {
-          console.error('Login error:', err);
-          setStatusMessage(loginStatus, 'AUTH LINK ERROR // RETRY', true);
+          console.error('Login verification error:', err);
+          setStatusMessage(loginStatus, 'NET_AUTH ERROR // RETRY', true);
         } finally {
           if (loginSubmit) loginSubmit.disabled = false;
+        }
+      });
+    }
+
+    function getCurrentAccountDetails() {
+      const me = String(currentUser || '').trim().toUpperCase();
+      if (isAdminAccount(me)) {
+        return {
+          username: 'ADMIN',
+          password: '********',
+          role: 'ROOT_ADMINISTRATOR',
+          matchedAcc: null,
+          matchedMember: null
+        };
+      }
+      const matchedAcc = approvedAccounts.find(
+        (acc) => String(acc?.username || '').trim().toUpperCase() === me
+      ) || null;
+      const matchedMember = rosterMembers.find(
+        (m) => String(m?.username || m?.name || '').trim().toUpperCase() === me
+      ) || null;
+
+      return {
+        username: matchedAcc?.username || matchedMember?.username || matchedMember?.name || me,
+        password: matchedAcc?.password || '',
+        role: matchedAcc?.role || matchedMember?.role || 'ACTIVE_OPERATIVE',
+        matchedAcc,
+        matchedMember
+      };
+    }
+
+    function setAccountFieldLocked(inputEl, btnEl, locked, isRootAdmin = false) {
+      if (!inputEl) return;
+      inputEl.readOnly = locked;
+      inputEl.disabled = isRootAdmin;
+      inputEl.classList.toggle('opacity-75', locked);
+      inputEl.classList.toggle('cursor-not-allowed', locked);
+      if (btnEl) {
+        btnEl.disabled = isRootAdmin;
+        btnEl.classList.toggle('hidden', isRootAdmin || !locked);
+      }
+    }
+
+    function openAccountModal() {
+      if (!accountModal) return;
+      const details = getCurrentAccountDetails();
+      const isRootAdmin = isAdminAccount(details.username);
+
+      if (accountCurrentName) accountCurrentName.textContent = details.username || 'OPERATIVE';
+      if (accountClearanceBadge) accountClearanceBadge.textContent = currentRoleType || 'USER';
+      if (accountUsernameInput) {
+        accountUsernameInput.value = details.username || '';
+      }
+      setAccountFieldLocked(accountUsernameInput, unlockAccountUsernameBtn, true, isRootAdmin);
+
+      if (accountPasswordInput) {
+        accountPasswordInput.type = 'password';
+        accountPasswordInput.value = details.password || '';
+      }
+      setAccountFieldLocked(accountPasswordInput, unlockAccountPasswordBtn, true, isRootAdmin);
+
+      if (accountRoleInput) {
+        accountRoleInput.value = details.role || '';
+        accountRoleInput.disabled = isRootAdmin;
+      }
+      if (saveAccountBtn) {
+        saveAccountBtn.disabled = isRootAdmin;
+      }
+      if (accountStatus) {
+        accountStatus.textContent = isRootAdmin
+          ? 'ROOT ADMIN CREDENTIALS ARE LOCKED'
+          : '';
+        accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#7df9ff] min-h-4 uppercase';
+      }
+
+      accountModal.classList.remove('hidden');
+      if (!isRootAdmin && accountRoleInput) accountRoleInput.focus();
+    }
+
+    if (unlockAccountUsernameBtn) {
+      unlockAccountUsernameBtn.addEventListener('click', () => {
+        if (isAdminAccount()) return;
+        setAccountFieldLocked(accountUsernameInput, unlockAccountUsernameBtn, false, false);
+        if (accountUsernameInput) {
+          accountUsernameInput.focus();
+          accountUsernameInput.select();
+        }
+      });
+    }
+
+    if (unlockAccountPasswordBtn) {
+      unlockAccountPasswordBtn.addEventListener('click', () => {
+        if (isAdminAccount()) return;
+        setAccountFieldLocked(accountPasswordInput, unlockAccountPasswordBtn, false, false);
+        if (accountPasswordInput) {
+          accountPasswordInput.type = 'text';
+          accountPasswordInput.focus();
+          accountPasswordInput.select();
+        }
+      });
+    }
+
+    function closeAccountModal() {
+      if (accountStatus) accountStatus.textContent = '';
+      if (accountPasswordInput) accountPasswordInput.type = 'password';
+      if (accountModal) accountModal.classList.add('hidden');
+    }
+
+    if (accountBtn) accountBtn.addEventListener('click', openAccountModal);
+    if (closeAccountBtn) closeAccountBtn.addEventListener('click', closeAccountModal);
+    if (cancelAccountBtn) cancelAccountBtn.addEventListener('click', closeAccountModal);
+    if (accountModal) {
+      accountModal.addEventListener('click', (e) => {
+        if (e.target === accountModal) closeAccountModal();
+      });
+    }
+
+    if (accountForm) {
+      accountForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isAdminAccount()) return;
+
+        const nextUsername = accountUsernameInput ? accountUsernameInput.value.trim().toUpperCase() : '';
+        const nextPassword = accountPasswordInput ? accountPasswordInput.value.trim() : '';
+        const nextRole = accountRoleInput ? accountRoleInput.value.trim().toUpperCase() : '';
+
+        if (!nextUsername || !nextPassword || !nextRole) {
+          if (accountStatus) {
+            accountStatus.textContent = 'COMPLETE USERNAME, PASSWORD, AND ROLE';
+            accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#ff4d5a] min-h-4 uppercase';
+          }
+          return;
+        }
+
+        const oldUsername = String(currentUser || '').trim().toUpperCase();
+        if (nextUsername === 'ADMIN' && oldUsername !== 'ADMIN') {
+          if (accountStatus) {
+            accountStatus.textContent = 'RESERVED IDENTIFIER';
+            accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#ff4d5a] min-h-4 uppercase';
+          }
+          return;
+        }
+
+        const duplicateAcc = approvedAccounts.find(
+          (acc) =>
+            String(acc?.username || '').trim().toUpperCase() === nextUsername &&
+            String(acc?.username || '').trim().toUpperCase() !== oldUsername
+        );
+        if (duplicateAcc) {
+          if (accountStatus) {
+            accountStatus.textContent = 'USERNAME ALREADY IN USE';
+            accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#ff4d5a] min-h-4 uppercase';
+          }
+          return;
+        }
+
+        if (saveAccountBtn) saveAccountBtn.disabled = true;
+        if (accountStatus) {
+          accountStatus.textContent = 'UPDATING ACCOUNT...';
+          accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#7df9ff] min-h-4 uppercase';
+        }
+
+        try {
+          const { matchedAcc, matchedMember } = getCurrentAccountDetails();
+          const accId = matchedAcc?.id || `acc-${oldUsername.toLowerCase().replace(/[^a-z0-9_-]/g, '_')}`;
+          const isSecretMod = Boolean(matchedAcc?.isSecretModerator || matchedMember?.isSecretModerator);
+          const isLeader = !isSecretMod && Boolean(matchedAcc?.isModerator || matchedAcc?.isLeadership || matchedMember?.isModerator || matchedMember?.isLeadership);
+
+          const updatedAcc = {
+            ...(matchedAcc || {}),
+            id: accId,
+            username: nextUsername,
+            password: nextPassword,
+            role: nextRole,
+            isModerator: isLeader,
+            isLeadership: isLeader,
+            isSecretModerator: isSecretMod,
+            updatedAt: Date.now()
+          };
+
+          const memberId = matchedMember?.id || `mbr-${accId}`;
+          const updatedMember = {
+            ...(matchedMember || {}),
+            id: memberId,
+            username: nextUsername,
+            name: nextUsername,
+            role: nextRole,
+            isModerator: isLeader,
+            isLeadership: isLeader,
+            isSecretModerator: isSecretMod,
+            createdAt: matchedMember?.createdAt || Date.now()
+          };
+
+          approvedAccounts = matchedAcc
+            ? approvedAccounts.map((a) => (a.id === accId ? updatedAcc : a))
+            : [updatedAcc, ...approvedAccounts];
+
+          rosterMembers = matchedMember
+            ? rosterMembers.map((m) => (m.id === memberId ? updatedMember : m))
+            : [...rosterMembers, updatedMember];
+
+          currentUser = nextUsername;
+          if (hudUser) hudUser.textContent = `USR // ${currentUser} [${currentRoleType}]`;
+          if (accountCurrentName) accountCurrentName.textContent = currentUser;
+
+          await Promise.all([
+            saveApprovedAccountToCloud(updatedAcc),
+            saveMemberToCloud(updatedMember)
+          ]);
+
+          renderWorkspace();
+          if (accountStatus) {
+            accountStatus.textContent = 'ACCOUNT UPDATED';
+            accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#7df9ff] min-h-4 uppercase';
+          }
+          setTimeout(() => {
+            closeAccountModal();
+          }, 700);
+        } catch (err) {
+          console.error('Account update failed:', err);
+          if (accountStatus) {
+            accountStatus.textContent = 'UPDATE FAILED // RETRY';
+            accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#ff4d5a] min-h-4 uppercase';
+          }
+        } finally {
+          if (saveAccountBtn) saveAccountBtn.disabled = false;
         }
       });
     }
