@@ -1543,6 +1543,8 @@
     let publicChatMessages = [];
     let userRequests = [];
     let userNotifications = [];
+    const deletedMemberIdsInFlight = new Set();
+    const deletedUsernamesInFlight = new Set();
     let currentUser = 'ADMIN';
     let currentUserAliases = new Set();
     let searchDebounceTimer = null;
@@ -1679,8 +1681,8 @@
     const accountClearanceBadge = document.getElementById('account-clearance-badge');
     const accountUsernameInput = document.getElementById('account-username-input');
     const accountPasswordInput = document.getElementById('account-password-input');
-    const unlockAccountUsernameBtn = document.getElementById('unlock-account-username-btn');
-    const unlockAccountPasswordBtn = document.getElementById('unlock-account-password-btn');
+    const unlockAccountUsernameBtn = document.querySelector('#account-modal #unlock-account-username-btn') || document.getElementById('unlock-account-username-btn');
+    const unlockAccountPasswordBtn = document.querySelector('#account-modal #unlock-account-password-btn') || document.getElementById('unlock-account-password-btn');
     const accountRoleInput = document.getElementById('account-role-input');
     const accountStatus = document.getElementById('account-status');
     const saveAccountBtn = document.getElementById('save-account-btn');
@@ -3184,7 +3186,10 @@
       const existingIds = new Set(rosterMembers.map((m) => m.id));
       for (const acc of accountsList) {
         if (!acc || !acc.id) continue;
+        const accUpper = String(acc.username || '').trim().toUpperCase();
+        if (deletedUsernamesInFlight.has(accUpper)) continue;
         const expectedMemberId = `mbr-${acc.id}`;
+        if (deletedMemberIdsInFlight.has(expectedMemberId)) continue;
         if (existingIds.has(expectedMemberId)) continue;
         const isSecretMod = Boolean(acc.isSecretModerator);
         const isLeader = !isSecretMod && Boolean(acc.isModerator || acc.isLeadership);
@@ -3270,7 +3275,15 @@
         firestoreUnsubscribers.push(
           onSnapshot(rosterCollection, (snapshot) => {
             const cloudRoster = [];
-            snapshot.forEach((docSnap) => cloudRoster.push({ id: docSnap.data()?.id || docSnap.id, ...(docSnap.data() || {}) }));
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data() || {};
+              const resolvedId = String(data.id || docSnap.id);
+              const upperName = String(data.username || data.name || '').trim().toUpperCase();
+              if (deletedMemberIdsInFlight.has(resolvedId) || deletedMemberIdsInFlight.has(docSnap.id) || (upperName && deletedUsernamesInFlight.has(upperName))) {
+                return;
+              }
+              cloudRoster.push({ ...data, id: resolvedId, _docId: docSnap.id });
+            });
             cloudRoster.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
             rosterMembers = cloudRoster;
             if (approvedAccounts.length > 0) syncApprovedAccountsToRoster(approvedAccounts).catch(() => {});
@@ -3298,7 +3311,12 @@
         firestoreUnsubscribers.push(
           onSnapshot(approvedAccountsCollection, (snapshot) => {
             const list = [];
-            snapshot.forEach((docSnap) => list.push(docSnap.data()));
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data() || {};
+              const upperName = String(data.username || '').trim().toUpperCase();
+              if (upperName && deletedUsernamesInFlight.has(upperName)) return;
+              list.push({ ...data, id: String(data.id || docSnap.id), _docId: docSnap.id });
+            });
             approvedAccounts = list;
             syncApprovedAccountsToRoster(list).catch(() => {});
 
@@ -3586,6 +3604,83 @@
       });
     }
 
+    if (registerForm) {
+      registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (registerSubmit && registerSubmit.disabled) return;
+
+        const rawUser = registerUsername ? registerUsername.value.trim() : '';
+        const rawRole = registerRole ? registerRole.value.trim() : '';
+        const rawPass = registerPassword ? registerPassword.value : '';
+
+        if (!rawUser || !rawPass) {
+          setStatusMessage(registerStatus, 'ENTER USERNAME AND PASSWORD', true);
+          return;
+        }
+
+        const upperUser = rawUser.toUpperCase();
+        if (upperUser === 'ADMIN' || upperUser === 'USER') {
+          setStatusMessage(registerStatus, 'RESERVED USERNAME // CHOOSE ANOTHER', true);
+          return;
+        }
+
+        if (registerSubmit) registerSubmit.disabled = true;
+        setStatusMessage(registerStatus, 'TRANSMITTING ACCESS REQUEST...', false);
+
+        try {
+          let alreadyExists = approvedAccounts.some(
+            (acc) => String(acc?.username || '').trim().toUpperCase() === upperUser
+          );
+          let alreadyPending = accountRequests.some(
+            (req) => String(req?.username || '').trim().toUpperCase() === upperUser
+          );
+
+          if (!alreadyExists && db && approvedAccountsCollection) {
+            const accSnap = await getDocs(query(approvedAccountsCollection, where('username', '==', upperUser)));
+            if (!accSnap.empty) alreadyExists = true;
+          }
+
+          if (!alreadyPending && db && accountRequestsCollection) {
+            const reqSnap = await getDocs(query(accountRequestsCollection, where('username', '==', upperUser)));
+            if (!reqSnap.empty) alreadyPending = true;
+          }
+
+          if (alreadyExists) {
+            setStatusMessage(registerStatus, 'USERNAME ALREADY REGISTERED', true);
+            return;
+          }
+
+          if (alreadyPending) {
+            setStatusMessage(registerStatus, 'REQUEST ALREADY PENDING APPROVAL', true);
+            return;
+          }
+
+          const reqObj = {
+            id: `req-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            username: upperUser,
+            role: (rawRole || 'ACTIVE_OPERATIVE').toUpperCase(),
+            password: rawPass,
+            createdAt: Date.now()
+          };
+
+          accountRequests = [reqObj, ...accountRequests];
+          const saved = await saveAccountRequestToCloud(reqObj);
+          if (!saved && db) {
+            setStatusMessage(registerStatus, 'UPLINK ERROR // RETRY', true);
+            return;
+          }
+
+          registerForm.reset();
+          setStatusMessage(registerStatus, 'REQUEST TRANSMITTED // AWAITING APPROVAL', false);
+        } catch (err) {
+          console.error('Account registration request error:', err);
+          setStatusMessage(registerStatus, 'NET_ACCESS ERROR // RETRY', true);
+        } finally {
+          if (registerSubmit) registerSubmit.disabled = false;
+        }
+      });
+    }
+
     if (loginForm) {
       loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -3677,6 +3772,11 @@
     function setAccountFieldLocked(inputEl, btnEl, locked, isRootAdmin = false) {
       if (!inputEl) return;
       inputEl.readOnly = locked;
+      if (locked) {
+        inputEl.setAttribute('readonly', 'readonly');
+      } else {
+        inputEl.removeAttribute('readonly');
+      }
       inputEl.disabled = isRootAdmin;
       inputEl.classList.toggle('opacity-75', locked);
       inputEl.classList.toggle('cursor-not-allowed', locked);
@@ -3722,26 +3822,38 @@
       if (!isRootAdmin && accountRoleInput) accountRoleInput.focus();
     }
 
+    function unlockAccountUsernameField() {
+      if (isAdminAccount()) return;
+      setAccountFieldLocked(accountUsernameInput, unlockAccountUsernameBtn, false, false);
+      if (accountUsernameInput) {
+        accountUsernameInput.focus();
+        accountUsernameInput.select();
+      }
+    }
+
+    function unlockAccountPasswordField() {
+      if (isAdminAccount()) return;
+      setAccountFieldLocked(accountPasswordInput, unlockAccountPasswordBtn, false, false);
+      if (accountPasswordInput) {
+        accountPasswordInput.type = 'text';
+        accountPasswordInput.focus();
+        accountPasswordInput.select();
+      }
+    }
+
     if (unlockAccountUsernameBtn) {
-      unlockAccountUsernameBtn.addEventListener('click', () => {
-        if (isAdminAccount()) return;
-        setAccountFieldLocked(accountUsernameInput, unlockAccountUsernameBtn, false, false);
-        if (accountUsernameInput) {
-          accountUsernameInput.focus();
-          accountUsernameInput.select();
-        }
+      unlockAccountUsernameBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        unlockAccountUsernameField();
       });
     }
 
     if (unlockAccountPasswordBtn) {
-      unlockAccountPasswordBtn.addEventListener('click', () => {
-        if (isAdminAccount()) return;
-        setAccountFieldLocked(accountPasswordInput, unlockAccountPasswordBtn, false, false);
-        if (accountPasswordInput) {
-          accountPasswordInput.type = 'text';
-          accountPasswordInput.focus();
-          accountPasswordInput.select();
-        }
+      unlockAccountPasswordBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        unlockAccountPasswordField();
       });
     }
 
@@ -3757,6 +3869,175 @@
     if (accountModal) {
       accountModal.addEventListener('click', (e) => {
         if (e.target === accountModal) closeAccountModal();
+      });
+    }
+
+    if (accountForm) {
+      accountForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isAdminAccount()) return;
+
+        const details = getCurrentAccountDetails();
+        const oldUpper = String(details.username || currentUser || '').trim().toUpperCase();
+        const nextUpper = accountUsernameInput ? accountUsernameInput.value.trim().toUpperCase() : oldUpper;
+        const nextPass = accountPasswordInput ? accountPasswordInput.value : details.password;
+        const nextRole = accountRoleInput ? accountRoleInput.value.trim().toUpperCase() : details.role;
+
+        if (!nextUpper || !nextPass || !nextRole) {
+          if (accountStatus) {
+            accountStatus.textContent = 'ALL FIELDS ARE REQUIRED';
+            accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#ff4d5a] min-h-4 uppercase';
+          }
+          return;
+        }
+
+        if (nextUpper !== oldUpper) {
+          if (nextUpper === 'ADMIN' || nextUpper === 'USER') {
+            if (accountStatus) {
+              accountStatus.textContent = 'RESERVED USERNAME // CHOOSE ANOTHER';
+              accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#ff4d5a] min-h-4 uppercase';
+            }
+            return;
+          }
+          const collision = approvedAccounts.some(
+            (a) => a.id !== details.matchedAcc?.id && String(a.username || '').trim().toUpperCase() === nextUpper
+          );
+          if (collision) {
+            if (accountStatus) {
+              accountStatus.textContent = 'USERNAME ALREADY IN USE';
+              accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#ff4d5a] min-h-4 uppercase';
+            }
+            return;
+          }
+        }
+
+        if (saveAccountBtn) saveAccountBtn.disabled = true;
+        if (accountStatus) {
+          accountStatus.textContent = 'UPDATING OPERATIVE RECORD...';
+          accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#7df9ff] min-h-4 uppercase';
+        }
+
+        try {
+          const updatedAliases = new Set(currentUserAliases);
+          if (oldUpper) updatedAliases.add(oldUpper);
+          if (nextUpper) updatedAliases.add(nextUpper);
+          currentUserAliases = updatedAliases;
+          const prevList = Array.from(updatedAliases).filter((u) => u && u !== nextUpper);
+
+          const accId = details.matchedAcc?.id || `acc-${nextUpper.toLowerCase().replace(/[^a-z0-9_-]/g, '_')}`;
+          const updatedAcc = {
+            ...(details.matchedAcc || {}),
+            id: accId,
+            username: nextUpper,
+            password: nextPass,
+            role: nextRole,
+            previousUsernames: prevList,
+            updatedAt: Date.now()
+          };
+          approvedAccounts = details.matchedAcc
+            ? approvedAccounts.map((a) => (a.id === accId ? updatedAcc : a))
+            : [updatedAcc, ...approvedAccounts];
+
+          const memberId = details.matchedMember?.id || `mbr-${accId}`;
+          const updatedMember = {
+            ...(details.matchedMember || {}),
+            id: memberId,
+            username: nextUpper,
+            name: nextUpper,
+            role: nextRole,
+            previousUsernames: prevList,
+            updatedAt: Date.now()
+          };
+          rosterMembers = details.matchedMember
+            ? rosterMembers.map((m) => (m.id === memberId ? updatedMember : m))
+            : [...rosterMembers, updatedMember];
+
+          const cloudSaves = [
+            saveApprovedAccountToCloud(updatedAcc),
+            saveMemberToCloud(updatedMember)
+          ];
+
+          if (oldUpper && nextUpper && oldUpper !== nextUpper) {
+            privateMessages = privateMessages.map((pm) => {
+              let changed = false;
+              let nextFrom = pm.from;
+              let nextTo = pm.to;
+              if (String(pm.from || '').trim().toUpperCase() === oldUpper) {
+                nextFrom = nextUpper;
+                changed = true;
+              }
+              if (String(pm.to || '').trim().toUpperCase() === oldUpper) {
+                nextTo = nextUpper;
+                changed = true;
+              }
+              const nextReplies = Array.isArray(pm.replies)
+                ? pm.replies.map((rep) => {
+                    if (String(rep?.sender || '').trim().toUpperCase() === oldUpper) {
+                      changed = true;
+                      return { ...rep, sender: nextUpper };
+                    }
+                    return rep;
+                  })
+                : [];
+              const nextDeletedBy = Array.isArray(pm.deletedBy)
+                ? pm.deletedBy.map((u) => {
+                    if (String(u || '').trim().toUpperCase() === oldUpper) {
+                      changed = true;
+                      return nextUpper;
+                    }
+                    return u;
+                  })
+                : [];
+              if (!changed) return pm;
+              const migratedPm = {
+                ...pm,
+                from: nextFrom,
+                to: nextTo,
+                replies: nextReplies,
+                deletedBy: nextDeletedBy
+              };
+              cloudSaves.push(savePrivateMessageToCloud(migratedPm));
+              return migratedPm;
+            });
+
+            publicChatMessages = publicChatMessages.map((msg) => {
+              if (String(msg.sender || '').trim().toUpperCase() !== oldUpper) return msg;
+              const migratedMsg = { ...msg, sender: nextUpper };
+              cloudSaves.push(savePublicChatToCloud(migratedMsg));
+              return migratedMsg;
+            });
+
+            userRequests = userRequests.map((req) => {
+              if (String(req.sender || '').trim().toUpperCase() !== oldUpper) return req;
+              const migratedReq = { ...req, sender: nextUpper };
+              cloudSaves.push(saveUserRequestToCloud(migratedReq));
+              return migratedReq;
+            });
+
+            userNotifications = userNotifications.map((notif) => {
+              if (String(notif.recipient || '').trim().toUpperCase() !== oldUpper) return notif;
+              const migratedNotif = { ...notif, recipient: nextUpper };
+              cloudSaves.push(saveUserNotificationToCloud(migratedNotif));
+              return migratedNotif;
+            });
+          }
+
+          currentUser = nextUpper;
+          if (hudUser) hudUser.textContent = `USR // ${currentUser} [${currentRoleType}]`;
+          updateNotificationsBadge();
+          renderWorkspace();
+
+          await Promise.all(cloudSaves);
+          closeAccountModal();
+        } catch (err) {
+          console.error('Account update failed:', err);
+          if (accountStatus) {
+            accountStatus.textContent = 'UPDATE FAILED // RETRY';
+            accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#ff4d5a] min-h-4 uppercase';
+          }
+        } finally {
+          if (saveAccountBtn) saveAccountBtn.disabled = false;
+        }
       });
     }
 
@@ -5128,12 +5409,23 @@
         if (!member) return;
 
         const targetUsername = String(member.username || member.name || '').trim().toUpperCase();
+        const matchingMembers = rosterMembers.filter(
+          (m) => String(m.id) === String(targetId) || (targetUsername && String(m.username || m.name || '').trim().toUpperCase() === targetUsername)
+        );
         const matchingAccounts = approvedAccounts.filter(
           (a) => targetUsername && String(a.username || '').trim().toUpperCase() === targetUsername
         );
 
+        matchingMembers.forEach((m) => {
+          deletedMemberIdsInFlight.add(String(m.id));
+          if (m._docId) deletedMemberIdsInFlight.add(String(m._docId));
+        });
+        if (targetUsername) deletedUsernamesInFlight.add(targetUsername);
+
         // Update local state first and capture target ID before closing modal (which clears managingMemberId)
-        rosterMembers = rosterMembers.filter((m) => String(m.id) !== String(targetId));
+        rosterMembers = rosterMembers.filter(
+          (m) => String(m.id) !== String(targetId) && (!targetUsername || String(m.username || m.name || '').trim().toUpperCase() !== targetUsername)
+        );
         if (targetUsername) {
           approvedAccounts = approvedAccounts.filter(
             (a) => String(a.username || '').trim().toUpperCase() !== targetUsername
@@ -5144,10 +5436,48 @@
         closeManageMemberModal();
         renderWorkspace();
 
-        await Promise.all([
+        const deletePromises = [
           deleteMemberFromCloud(member.id),
-          ...matchingAccounts.map((acc) => deleteApprovedAccountFromCloud(acc.id))
-        ]);
+          ...(member._docId && member._docId !== member.id ? [deleteMemberFromCloud(member._docId)] : []),
+          ...matchingMembers.flatMap((m) => [
+            deleteMemberFromCloud(m.id),
+            ...(m._docId && m._docId !== m.id ? [deleteMemberFromCloud(m._docId)] : [])
+          ]),
+          ...matchingAccounts.flatMap((acc) => [
+            deleteApprovedAccountFromCloud(acc.id),
+            ...(acc._docId && acc._docId !== acc.id ? [deleteApprovedAccountFromCloud(acc._docId)] : [])
+          ])
+        ];
+
+        // Also query Firestore directly by username/name in case doc IDs differ from stored id fields
+        if (db && targetUsername) {
+          try {
+            if (rosterCollection) {
+              const [byUserSnap, byNameSnap] = await Promise.all([
+                getDocs(query(rosterCollection, where('username', '==', targetUsername))),
+                getDocs(query(rosterCollection, where('name', '==', targetUsername)))
+              ]);
+              byUserSnap.forEach((d) => deletePromises.push(deleteMemberFromCloud(d.id)));
+              byNameSnap.forEach((d) => deletePromises.push(deleteMemberFromCloud(d.id)));
+            }
+            if (approvedAccountsCollection) {
+              const accSnap = await getDocs(query(approvedAccountsCollection, where('username', '==', targetUsername)));
+              accSnap.forEach((d) => deletePromises.push(deleteApprovedAccountFromCloud(d.id)));
+            }
+          } catch (err) {
+            console.error('Query cleanup during member delete failed:', err);
+          }
+        }
+
+        await Promise.all(deletePromises);
+
+        setTimeout(() => {
+          matchingMembers.forEach((m) => {
+            deletedMemberIdsInFlight.delete(String(m.id));
+            if (m._docId) deletedMemberIdsInFlight.delete(String(m._docId));
+          });
+          if (targetUsername) deletedUsernamesInFlight.delete(targetUsername);
+        }, 4000);
       });
     }
 
