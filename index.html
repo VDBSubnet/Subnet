@@ -936,19 +936,19 @@
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
         <div class="flex items-center gap-2">
-          <button id="modal-delete-btn" type="button" class="hidden font-mono-tech text-xs px-3.5 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors uppercase tracking-wider">DELETE</button>
-          <button id="modal-edit-btn" type="button" class="hidden font-mono-tech text-xs px-3.5 py-1.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] transition-colors uppercase tracking-wider">EDIT</button>
-          <button id="modal-open-temp-link-btn" type="button" class="hidden font-mono-tech text-xs px-3.5 py-1.5 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-colors uppercase tracking-wider">OPEN TEMP LINK</button>
+          <button id="modal-delete-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors">DELETE</button>
+          <button id="modal-edit-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] transition-colors">EDIT</button>
+          <button id="modal-open-temp-link-btn" type="button" class="hidden font-mono-tech text-xs px-3.5 py-1.5 border border-[#48d1e8] bg-[#0e2e38]/90 text-[#7df9ff] hover:bg-[#184c5c] hover:text-white transition-colors uppercase tracking-wider">OPEN TEMP LINK</button>
         </div>
-        <div class="flex items-center gap-3 ml-auto">
-          <span id="copy-feedback" class="font-mono-tech text-[10px] tracking-widest text-[#7df9ff] uppercase opacity-0 transition-opacity duration-200">COPIED</span>
-          <button id="modal-copy-btn" type="button" class="cp-btn text-xs py-1.5 px-4">COPY PAYLOAD</button>
+        <div class="flex items-center gap-2">
+          <span id="copy-feedback" class="font-mono-tech text-[10px] text-[#7df9ff] tracking-widest opacity-0 transition-opacity">COPIED</span>
+          <button id="modal-copy-btn" type="button" class="cp-btn text-xs py-1.5 px-4">COPY TEXT</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Create / Edit Shard Modal -->
+  <!-- Create Archive Entry Modal -->
   <div id="create-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
     <form id="create-form" class="w-full max-w-xl border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col max-h-[88vh] hud-enter">
       <div class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
@@ -961,20 +961,20 @@
       <div class="p-5 overflow-y-auto cp-scroll flex-1 flex flex-col gap-3.5">
         <div>
           <label for="create-title" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">SHARD TITLE</label>
-          <input id="create-title" type="text" required placeholder="ENTER SHARD TITLE..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+          <input id="create-title" type="text" required placeholder="ENTER SHARD DESIGNATION..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
         </div>
-        <div id="create-classification-wrap" class="hidden">
+        <div>
+          <label for="create-content" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">SHARD PAYLOAD / LOGS</label>
+          <textarea id="create-content" rows="6" required placeholder="WRITE ARCHIVE DATA OR INTEL..." class="w-full bg-[#040c10] border border-[#236978] p-3 font-mono-tech text-xs text-[#9beaf7] outline-none focus:border-[#48d1e8]"></textarea>
+        </div>
+        <div id="create-classification-wrap" class="hidden pt-1">
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 border border-[#7a2028] bg-[#26080c]/75 w-full">
             <input id="create-secret-input" type="checkbox" class="w-4 h-4 accent-[#ff4d5a] cursor-pointer" />
-            <span class="font-mono-tech text-[11px] tracking-widest text-[#ff9aa2] uppercase">MARK AS SECRET SHARD (STAFF ONLY)</span>
+            <span class="font-mono-tech text-[11px] tracking-widest text-[#ff9aa2] uppercase">SECRET (ADMINS &amp; MODERATORS ONLY)</span>
           </label>
         </div>
         <div>
-          <label for="create-content" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">PAYLOAD / NOTES</label>
-          <textarea id="create-content" rows="6" required placeholder="ENTER ARCHIVE DATA PAYLOAD..." class="w-full bg-[#040c10] border border-[#236978] p-3 font-mono-tech text-xs text-[#9beaf7] outline-none focus:border-[#48d1e8]"></textarea>
-        </div>
-        <div>
-          <label for="create-image-url-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ATTACH IMAGE URL (UP TO 4)</label>
+          <label for="create-image-url-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ATTACH IMAGES VIA URL (MAX 4)</label>
           <div class="flex items-center gap-2">
             <input id="create-image-url-input" type="url" placeholder="HTTPS://EXAMPLE.COM/IMAGE.PNG" class="flex-1 bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
             <button id="add-image-url-btn" type="button" class="cp-btn text-xs px-3.5 py-2 shrink-0">+ ADD</button>
@@ -1215,7 +1215,10 @@
         <div id="manage-member-status" class="font-mono-tech text-[10px] tracking-widest text-[#ff6b76] min-h-4"></div>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
-        <button id="manage-delete-user-btn" type="button" class="font-mono-tech text-xs px-3 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors">DELETE ACCOUNT</button>
+        <div class="flex items-center gap-2">
+          <button id="manage-delete-user-btn" type="button" class="font-mono-tech text-xs px-3 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors">DELETE ACCOUNT</button>
+          <button id="manage-confirm-delete-btn" type="button" class="hidden font-mono-tech text-xs px-3 py-1.5 border border-[#ff4d5a] bg-[#5c1118]/70 text-[#ff9aa2] hover:bg-[#7a1620] hover:text-white transition-colors uppercase tracking-wider">CONFIRM DELETE</button>
+        </div>
         <div class="flex items-center gap-2">
           <button id="cancel-manage-member-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white">CANCEL</button>
           <button type="submit" class="cp-btn text-xs py-1.5 px-4">SAVE ROLE</button>
@@ -1541,6 +1544,7 @@
     let userRequests = [];
     let userNotifications = [];
     let currentUser = 'ADMIN';
+    let currentUserAliases = new Set();
     let searchDebounceTimer = null;
     let globalSiteSettings = {
       backgroundUrl: '',
@@ -1595,6 +1599,25 @@
 
     function isAdminAccount(username = currentUser) {
       return String(username || '').trim().toUpperCase() === 'ADMIN';
+    }
+
+    function getUserIdentitySet(username = currentUser) {
+      const set = new Set();
+      const primary = String(username || '').trim().toUpperCase();
+      if (primary) set.add(primary);
+      if (primary === String(currentUser || '').trim().toUpperCase()) {
+        for (const alias of currentUserAliases) {
+          const clean = String(alias || '').trim().toUpperCase();
+          if (clean) set.add(clean);
+        }
+      }
+      return set;
+    }
+
+    function isSameUserIdentity(candidateName, username = currentUser) {
+      const cleanCandidate = String(candidateName || '').trim().toUpperCase();
+      if (!cleanCandidate) return false;
+      return getUserIdentitySet(username).has(cleanCandidate);
     }
 
     function setStatusMessage(el, message, isError = true) {
@@ -1792,7 +1815,8 @@
     const manageModeratorInput = document.getElementById('manage-moderator-input');
     const manageSecretModeratorInput = document.getElementById('manage-secret-moderator-input');
     const manageMemberStatus = document.getElementById('manage-member-status');
-    const manageDeleteUserBtn = document.getElementById('manage-delete-user-btn');
+    const manageDeleteUserBtn = document.querySelector('#manage-member-modal #manage-delete-user-btn') || document.getElementById('manage-delete-user-btn');
+    const manageConfirmDeleteBtn = document.querySelector('#manage-member-modal #manage-confirm-delete-btn') || document.getElementById('manage-confirm-delete-btn');
     const closeManageMemberBtn = document.getElementById('close-manage-member-btn');
     const cancelManageMemberBtn = document.getElementById('cancel-manage-member-btn');
 
@@ -2630,7 +2654,27 @@
     async function saveDocToCloud(colName, docObj) {
       if (!db || !colName || !docObj?.id) return false;
       try {
-        await setDoc(doc(db, colName, String(docObj.id)), docObj);
+        // Strip undefined fields recursively so Firestore setDoc never rejects undefined values
+        const sanitizeForFirestore = (val) => {
+          if (val === undefined) return null;
+          if (Array.isArray(val)) {
+            return val
+              .filter((item) => item !== undefined)
+              .map((item) => sanitizeForFirestore(item));
+          }
+          if (val && typeof val === 'object' && !(val instanceof Date)) {
+            const out = {};
+            for (const [k, v] of Object.entries(val)) {
+              if (v !== undefined) {
+                out[k] = sanitizeForFirestore(v);
+              }
+            }
+            return out;
+          }
+          return val;
+        };
+        const cleanDoc = sanitizeForFirestore(docObj);
+        await setDoc(doc(db, colName, String(docObj.id)), cleanDoc);
         return true;
       } catch (err) {
         console.error(`saveDocToCloud (${colName}) failed:`, err);
@@ -2860,21 +2904,20 @@
     }
 
     function getMyUserNotifications() {
-      const me = currentUser.toUpperCase();
       return userNotifications.filter(
-        (n) => String(n.recipient || '').toUpperCase() === me && !dismissedNotificationKeys.has(`unotif:${n.id}`)
+        (n) => isSameUserIdentity(n.recipient) && !dismissedNotificationKeys.has(`unotif:${n.id}`)
       );
     }
 
     function getIncomingUnreadPms() {
-      const me = currentUser.toUpperCase();
+      const ids = getUserIdentitySet();
       return privateMessages.filter((pm) => {
         const deletedBy = Array.isArray(pm.deletedBy) ? pm.deletedBy.map((u) => String(u).toUpperCase()) : [];
-        if (deletedBy.includes(me)) return false;
-        const isToMe = (pm.to || '').toUpperCase() === me;
-        const isFromMe = (pm.from || '').toUpperCase() === me;
+        if (deletedBy.some((u) => ids.has(u))) return false;
+        const isToMe = isSameUserIdentity(pm.to);
+        const isFromMe = isSameUserIdentity(pm.from);
         const lastReply = Array.isArray(pm.replies) && pm.replies.length > 0 ? pm.replies[pm.replies.length - 1] : null;
-        const hasReplyForMe = lastReply && String(lastReply.sender || '').toUpperCase() !== me && (isToMe || isFromMe);
+        const hasReplyForMe = lastReply && !isSameUserIdentity(lastReply.sender) && (isToMe || isFromMe);
         if (!isToMe && !hasReplyForMe) return false;
         return !dismissedNotificationKeys.has(`pm:${pm.id}`);
       });
@@ -3044,11 +3087,11 @@
 
     function renderPrivateMessages() {
       if (!privateMessagesList) return;
-      const me = currentUser.toUpperCase();
+      const ids = getUserIdentitySet();
       const visiblePms = privateMessages.filter((pm) => {
         const deletedBy = Array.isArray(pm.deletedBy) ? pm.deletedBy.map((u) => String(u).toUpperCase()) : [];
-        if (deletedBy.includes(me)) return false;
-        return (pm.from || '').toUpperCase() === me || (pm.to || '').toUpperCase() === me;
+        if (deletedBy.some((u) => ids.has(u))) return false;
+        return isSameUserIdentity(pm.from) || isSameUserIdentity(pm.to);
       });
 
       if (recordCount) recordCount.textContent = `${visiblePms.length} PM${visiblePms.length === 1 ? '' : 'S'}`;
@@ -3060,7 +3103,7 @@
 
       privateMessagesList.innerHTML = visiblePms
         .map((pm) => {
-          const isSentByMe = (pm.from || '').toUpperCase() === me;
+          const isSentByMe = isSameUserIdentity(pm.from);
           const directionLabel = isSentByMe ? `TO: ${escapeHtml(pm.to || 'UNKNOWN')}` : `FROM: ${escapeHtml(pm.from || 'UNKNOWN')}`;
           const repliesCount = Array.isArray(pm.replies) ? pm.replies.length : 0;
           const hasUnreadBadge = !isSentByMe && !dismissedNotificationKeys.has(`pm:${pm.id}`);
@@ -3602,27 +3645,31 @@
 
     function getCurrentAccountDetails() {
       const me = String(currentUser || '').trim().toUpperCase();
-      if (isAdminAccount(me)) {
-        return {
-          username: 'ADMIN',
-          password: '********',
-          role: 'ROOT_ADMINISTRATOR',
-          matchedAcc: null,
-          matchedMember: null
-        };
-      }
-      const matchedAcc = approvedAccounts.find(
+      const myAcc = approvedAccounts.find(
         (acc) => String(acc?.username || '').trim().toUpperCase() === me
       ) || null;
       const matchedMember = rosterMembers.find(
         (m) => String(m?.username || m?.name || '').trim().toUpperCase() === me
       ) || null;
 
+      const aliases = new Set([me]);
+      if (Array.isArray(myAcc?.previousUsernames)) {
+        for (const prev of myAcc.previousUsernames) {
+          if (prev) aliases.add(String(prev).trim().toUpperCase());
+        }
+      }
+      if (Array.isArray(matchedMember?.previousUsernames)) {
+        for (const prev of matchedMember.previousUsernames) {
+          if (prev) aliases.add(String(prev).trim().toUpperCase());
+        }
+      }
+      currentUserAliases = aliases;
+
       return {
-        username: matchedAcc?.username || matchedMember?.username || matchedMember?.name || me,
-        password: matchedAcc?.password || '',
-        role: matchedAcc?.role || matchedMember?.role || 'ACTIVE_OPERATIVE',
-        matchedAcc,
+        username: myAcc?.username || matchedMember?.username || matchedMember?.name || me,
+        password: myAcc?.password || '',
+        role: myAcc?.role || matchedMember?.role || 'ACTIVE_OPERATIVE',
+        matchedAcc: myAcc,
         matchedMember
       };
     }
@@ -3713,160 +3760,6 @@
       });
     }
 
-    if (accountForm) {
-      accountForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (isAdminAccount()) return;
-
-        const nextUsername = accountUsernameInput ? accountUsernameInput.value.trim().toUpperCase() : '';
-        const nextPassword = accountPasswordInput ? accountPasswordInput.value.trim() : '';
-        const nextRole = accountRoleInput ? accountRoleInput.value.trim().toUpperCase() : '';
-
-        if (!nextUsername || !nextPassword || !nextRole) {
-          if (accountStatus) {
-            accountStatus.textContent = 'COMPLETE USERNAME, PASSWORD, AND ROLE';
-            accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#ff4d5a] min-h-4 uppercase';
-          }
-          return;
-        }
-
-        const oldUsername = String(currentUser || '').trim().toUpperCase();
-        if (nextUsername === 'ADMIN' && oldUsername !== 'ADMIN') {
-          if (accountStatus) {
-            accountStatus.textContent = 'RESERVED IDENTIFIER';
-            accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#ff4d5a] min-h-4 uppercase';
-          }
-          return;
-        }
-
-        const duplicateAcc = approvedAccounts.find(
-          (acc) =>
-            String(acc?.username || '').trim().toUpperCase() === nextUsername &&
-            String(acc?.username || '').trim().toUpperCase() !== oldUsername
-        );
-        if (duplicateAcc) {
-          if (accountStatus) {
-            accountStatus.textContent = 'USERNAME ALREADY IN USE';
-            accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#ff4d5a] min-h-4 uppercase';
-          }
-          return;
-        }
-
-        if (saveAccountBtn) saveAccountBtn.disabled = true;
-        if (accountStatus) {
-          accountStatus.textContent = 'UPDATING ACCOUNT...';
-          accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#7df9ff] min-h-4 uppercase';
-        }
-
-        try {
-          const { matchedAcc, matchedMember } = getCurrentAccountDetails();
-          const accId = matchedAcc?.id || `acc-${oldUsername.toLowerCase().replace(/[^a-z0-9_-]/g, '_')}`;
-          const isSecretMod = Boolean(matchedAcc?.isSecretModerator || matchedMember?.isSecretModerator);
-          const isLeader = !isSecretMod && Boolean(matchedAcc?.isModerator || matchedAcc?.isLeadership || matchedMember?.isModerator || matchedMember?.isLeadership);
-
-          const updatedAcc = {
-            ...(matchedAcc || {}),
-            id: accId,
-            username: nextUsername,
-            password: nextPassword,
-            role: nextRole,
-            isModerator: isLeader,
-            isLeadership: isLeader,
-            isSecretModerator: isSecretMod,
-            updatedAt: Date.now()
-          };
-
-          const memberId = matchedMember?.id || `mbr-${accId}`;
-          const updatedMember = {
-            ...(matchedMember || {}),
-            id: memberId,
-            username: nextUsername,
-            name: nextUsername,
-            role: nextRole,
-            isModerator: isLeader,
-            isLeadership: isLeader,
-            isSecretModerator: isSecretMod,
-            createdAt: matchedMember?.createdAt || Date.now()
-          };
-
-          approvedAccounts = matchedAcc
-            ? approvedAccounts.map((a) => (a.id === accId ? updatedAcc : a))
-            : [updatedAcc, ...approvedAccounts];
-
-          rosterMembers = matchedMember
-            ? rosterMembers.map((m) => (m.id === memberId ? updatedMember : m))
-            : [...rosterMembers, updatedMember];
-
-          currentUser = nextUsername;
-          if (hudUser) hudUser.textContent = `USR // ${currentUser} [${currentRoleType}]`;
-          if (accountCurrentName) accountCurrentName.textContent = currentUser;
-
-          await Promise.all([
-            saveApprovedAccountToCloud(updatedAcc),
-            saveMemberToCloud(updatedMember)
-          ]);
-
-          renderWorkspace();
-          if (accountStatus) {
-            accountStatus.textContent = 'ACCOUNT UPDATED';
-            accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#7df9ff] min-h-4 uppercase';
-          }
-          setTimeout(() => {
-            closeAccountModal();
-          }, 700);
-        } catch (err) {
-          console.error('Account update failed:', err);
-          if (accountStatus) {
-            accountStatus.textContent = 'UPDATE FAILED // RETRY';
-            accountStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#ff4d5a] min-h-4 uppercase';
-          }
-        } finally {
-          if (saveAccountBtn) saveAccountBtn.disabled = false;
-        }
-      });
-    }
-
-    if (registerForm) {
-      registerForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (isSubmittingRequest || (registerSubmit && registerSubmit.disabled)) return;
-        const username = registerUsername ? registerUsername.value.trim().toUpperCase() : '';
-        const role = registerRole ? registerRole.value.trim().toUpperCase() : '';
-        const password = registerPassword ? registerPassword.value : '';
-        if (!username || !role || !password) {
-          setStatusMessage(registerStatus, 'COMPLETE ALL FIELDS', true);
-          return;
-        }
-        if (username === 'ADMIN') {
-          setStatusMessage(registerStatus, 'RESERVED IDENTIFIER', true);
-          return;
-        }
-        isSubmittingRequest = true;
-        if (registerSubmit) registerSubmit.disabled = true;
-        setStatusMessage(registerStatus, 'TRANSMITTING REQUEST...', false);
-
-        try {
-          const reqId = `req-${username.toLowerCase().replace(/[^a-z0-9_-]/g, '_')}`;
-          const reqObj = { id: reqId, username, role, password, createdAt: Date.now() };
-          accountRequests = [reqObj, ...accountRequests.filter((r) => r.id !== reqId)];
-          await saveAccountRequestToCloud(reqObj);
-          registerForm.reset();
-          setStatusMessage(registerStatus, 'REQUEST SENT // AWAIT APPROVAL', false);
-          setTimeout(() => {
-            setStatusMessage(registerStatus, '');
-            registerForm.classList.add('hidden');
-            if (loginForm) loginForm.classList.remove('hidden');
-          }, 1200);
-        } catch (err) {
-          console.error('Registration error:', err);
-          setStatusMessage(registerStatus, 'REQUEST FAILED // RETRY', true);
-        } finally {
-          isSubmittingRequest = false;
-          if (registerSubmit) registerSubmit.disabled = false;
-        }
-      });
-    }
-
     if (logoutBtn) {
       logoutBtn.addEventListener('click', () => {
         stopFirestoreListeners();
@@ -3874,36 +3767,58 @@
           clearInterval(clockIntervalId);
           clockIntervalId = null;
         }
-        currentUser = 'ADMIN';
-        currentRoleType = 'ADMIN';
+        currentUser = '';
+        currentRoleType = 'USER';
+        currentUserAliases = new Set();
         selectedId = null;
-        activeShardId = null;
         activePmId = null;
         activeStaffRequestId = null;
-        if (desktopScreen) desktopScreen.classList.add('hidden');
+        activeShardId = null;
+        activeProfileId = null;
+        managingMemberId = null;
+        dismissedNotificationKeys = new Set();
+
+        [
+          accountModal,
+          requestsModal,
+          makeRequestModal,
+          requestReaderModal,
+          sendPmModal,
+          pmReaderModal,
+          notificationsModal,
+          readerModal,
+          createModal,
+          makeDataShardModal,
+          datashardResultModal,
+          datashardUnlockModal,
+          profileEditorModal,
+          profileReaderModal,
+          manageMemberModal,
+          lightboxModal,
+          informantLinkModal
+        ].forEach((modalEl) => {
+          if (modalEl) modalEl.classList.add('hidden');
+        });
+
+        if (desktopScreen) {
+          desktopScreen.classList.add('hidden');
+          desktopScreen.classList.remove('hud-enter');
+        }
         if (registerForm) registerForm.classList.add('hidden');
-        if (loginForm) loginForm.classList.remove('hidden');
-        if (loginPassword) loginPassword.value = '';
+        if (loginForm) {
+          loginForm.classList.remove('hidden');
+          loginForm.reset();
+        }
         setStatusMessage(loginStatus, '');
+        setStatusMessage(registerStatus, '');
         if (loginScreen) loginScreen.classList.remove('hidden');
+        if (loginUsername) loginUsername.focus();
       });
     }
 
     function renderWorkspace() {
       if (!itemsGrid || !emptyState) return;
-      const queryText = (searchInput ? searchInput.value : '').trim().toLowerCase();
-
-      if (activeTab === 'SETTINGS') {
-        if (gridContainer) gridContainer.classList.add('hidden');
-        if (messagesBoard) messagesBoard.classList.add('hidden');
-        if (workspaceToolbar) workspaceToolbar.classList.add('hidden');
-        if (adminSettingsView) {
-          adminSettingsView.classList.remove('hidden');
-          applyGlobalSiteSettings(globalSiteSettings);
-        }
-        if (recordCount) recordCount.textContent = 'SYSTEM CONFIG';
-        return;
-      }
+      const queryText = searchInput ? searchInput.value.trim().toLowerCase() : '';
 
       if (adminSettingsView) adminSettingsView.classList.add('hidden');
 
@@ -5129,6 +5044,8 @@
         }
       }
       if (manageMemberStatus) manageMemberStatus.textContent = '';
+      if (manageDeleteUserBtn) manageDeleteUserBtn.classList.remove('hidden');
+      if (manageConfirmDeleteBtn) manageConfirmDeleteBtn.classList.add('hidden');
       manageMemberModal.classList.remove('hidden');
       if (manageMemberRoleInput) manageMemberRoleInput.focus();
     }
@@ -5136,6 +5053,8 @@
     function closeManageMemberModal() {
       managingMemberId = null;
       if (manageMemberStatus) manageMemberStatus.textContent = '';
+      if (manageDeleteUserBtn) manageDeleteUserBtn.classList.remove('hidden');
+      if (manageConfirmDeleteBtn) manageConfirmDeleteBtn.classList.add('hidden');
       if (manageMemberModal) manageMemberModal.classList.add('hidden');
     }
 
@@ -5188,24 +5107,47 @@
     }
 
     if (manageDeleteUserBtn) {
-      manageDeleteUserBtn.addEventListener('click', async () => {
+      manageDeleteUserBtn.addEventListener('click', () => {
         if (!managingMemberId || !hasStaffPrivileges()) return;
-        const member = rosterMembers.find((m) => m.id === managingMemberId);
+        const member = rosterMembers.find((m) => String(m.id) === String(managingMemberId));
+        if (!member) return;
+        const targetName = String(member.name || member.username || 'OPERATIVE').trim().toUpperCase();
+        if (manageMemberStatus) {
+          manageMemberStatus.textContent = `CONFIRM REMOVAL OF ${targetName} FROM ROSTER & ACCOUNTS?`;
+        }
+        manageDeleteUserBtn.classList.add('hidden');
+        if (manageConfirmDeleteBtn) manageConfirmDeleteBtn.classList.remove('hidden');
+      });
+    }
+
+    if (manageConfirmDeleteBtn) {
+      manageConfirmDeleteBtn.addEventListener('click', async () => {
+        const targetId = managingMemberId;
+        if (!targetId || !hasStaffPrivileges()) return;
+        const member = rosterMembers.find((m) => String(m.id) === String(targetId));
         if (!member) return;
 
-        const targetId = member.id;
         const targetUsername = String(member.username || member.name || '').trim().toUpperCase();
-        rosterMembers = rosterMembers.filter((m) => m.id !== targetId);
-        if (selectedId === targetId) selectedId = null;
+        const matchingAccounts = approvedAccounts.filter(
+          (a) => targetUsername && String(a.username || '').trim().toUpperCase() === targetUsername
+        );
+
+        // Update local state first and capture target ID before closing modal (which clears managingMemberId)
+        rosterMembers = rosterMembers.filter((m) => String(m.id) !== String(targetId));
+        if (targetUsername) {
+          approvedAccounts = approvedAccounts.filter(
+            (a) => String(a.username || '').trim().toUpperCase() !== targetUsername
+          );
+        }
+        if (String(selectedId) === String(targetId)) selectedId = null;
+
         closeManageMemberModal();
         renderWorkspace();
-        await deleteMemberFromCloud(targetId);
 
-        const matchingAcc = approvedAccounts.find((a) => String(a.username || '').trim().toUpperCase() === targetUsername);
-        if (matchingAcc) {
-          approvedAccounts = approvedAccounts.filter((a) => a.id !== matchingAcc.id);
-          await deleteApprovedAccountFromCloud(matchingAcc.id);
-        }
+        await Promise.all([
+          deleteMemberFromCloud(member.id),
+          ...matchingAccounts.map((acc) => deleteApprovedAccountFromCloud(acc.id))
+        ]);
       });
     }
 
