@@ -4684,14 +4684,16 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
           publicChatList.innerHTML = `<div class="py-10 text-center font-mono-tech text-xs text-[#397c8a] tracking-widest">PUBLIC CHANNEL SILENT.</div>`;
         } else {
           publicChatList.innerHTML = sortedChat
-            .map(
-              (msg) => `
+            .map((msg) => {
+              const senderName = msg.sender || msg.author || msg.username || 'OPERATIVE';
+              const messageText = msg.body ?? msg.text ?? msg.message ?? msg.content ?? msg.msg ?? '';
+              return `
                 <div class="p-2.5 border border-[#17454f] bg-[#040c10]">
-                  <div class="font-mono-tech text-[10px] text-[#48d1e8] mb-0.5">${escapeHtml(msg.sender || 'OPERATIVE')}</div>
-                  <div class="font-mono-tech text-xs text-[#9beaf7] break-words">${escapeHtml(msg.body || '')}</div>
+                  <div class="font-mono-tech text-[10px] text-[#48d1e8] mb-0.5">${escapeHtml(senderName)}</div>
+                  <div class="font-mono-tech text-xs text-[#9beaf7] break-words">${escapeHtml(messageText)}</div>
                 </div>
-              `
-            )
+              `;
+            })
             .join('');
           publicChatList.scrollTop = publicChatList.scrollHeight;
         }
