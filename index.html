@@ -753,6 +753,9 @@
               <button id="new-list-btn" type="button" class="hidden font-mono-tech text-xs px-3 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-all tracking-wider">
                 + NEW_LIST
               </button>
+              <button id="new-link-btn" type="button" class="hidden font-mono-tech text-xs px-3 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-all tracking-wider">
+                + NEW_LINK
+              </button>
               <button id="new-entry-btn" type="button" class="font-mono-tech text-xs px-3 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-all tracking-wider">
                 + ARCHIVE_ENTRY
               </button>
@@ -867,6 +870,9 @@
               </button>
               <button id="files-subtab-list-btn" type="button" class="w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer">
                 LIST
+              </button>
+              <button id="files-subtab-links-btn" type="button" class="w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer">
+                <span>LINKS</span>
               </button>
               <button id="files-subtab-shards-btn" type="button" class="hidden w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer">
                 SHARDS
@@ -1570,6 +1576,57 @@
     </form>
   </div>
 
+  <!-- New Link Modal -->
+  <div id="new-link-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <form id="new-link-form" class="w-full max-w-md border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col hud-enter" autocomplete="off">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
+        <div>
+          <div class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">SYS.LINKS // REGISTER_ENDPOINT</div>
+          <h2 class="font-hud font-bold text-xl tracking-wider text-[#7df9ff]">NEW LINK</h2>
+        </div>
+        <button id="close-new-link-btn" type="button" class="font-mono-tech text-xs px-2.5 py-1 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76]">[X]</button>
+      </div>
+      <div class="p-5 flex flex-col gap-3.5">
+        <div>
+          <label for="new-link-title-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">LINK NAME</label>
+          <input id="new-link-title-input" type="text" required placeholder="ENTER LINK NAME..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+        </div>
+        <div>
+          <label for="new-link-url-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">URL</label>
+          <input id="new-link-url-input" type="url" required placeholder="HTTPS://EXAMPLE.COM..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+        </div>
+        <div id="new-link-status" class="font-mono-tech text-[10px] tracking-widest text-[#ff6b76] min-h-4 uppercase"></div>
+      </div>
+      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
+        <button id="cancel-new-link-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button>
+        <button type="submit" class="cp-btn text-xs py-1.5 px-5 uppercase tracking-wider">CREATE LINK</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Delete Link Confirmation Modal -->
+  <div id="delete-link-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="w-full max-w-md border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col hud-enter">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
+        <div>
+          <div class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">SYS.LINKS // PURGE_ENDPOINT</div>
+          <h2 class="font-hud font-bold text-xl tracking-wider text-[#7df9ff]">DELETE LINK</h2>
+        </div>
+        <button id="close-delete-link-btn" type="button" class="font-mono-tech text-xs px-2.5 py-1 border border-[#2a7585] text-[#7df9ff] hover:border-[#7df9ff] hover:text-white">[X]</button>
+      </div>
+      <div class="p-5 flex flex-col gap-3">
+        <p class="font-mono-tech text-xs text-[#9beaf7] leading-relaxed">
+          ARE YOU SURE YOU WANT TO DELETE THIS LINK?
+        </p>
+        <div id="delete-link-target-name" class="p-2.5 border border-[#1d5663] bg-[#040c10] font-mono-tech text-xs text-[#7df9ff] font-bold tracking-wider truncate"></div>
+      </div>
+      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
+        <button id="cancel-delete-link-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button>
+        <button id="confirm-delete-link-btn" type="button" class="cp-btn text-xs py-1.5 px-4 uppercase tracking-wider cursor-pointer">DELETE</button>
+      </div>
+    </div>
+  </div>
+
   <!-- List Board Overlay Modal -->
   <div id="list-board-modal" class="hidden fixed inset-0 z-40 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
     <div class="w-full max-w-6xl h-[86vh] border border-[#48d1e8] bg-[#061319] shadow-[0_0_45px_rgba(72,209,232,0.32)] chamfer-md flex flex-col hud-enter">
@@ -1799,6 +1856,7 @@
     let records = [];
     let profiles = [];
     let archiveLists = [];
+    let standaloneLinks = [];
     let rosterMembers = [];
     let accountRequests = [];
     let approvedAccounts = [];
@@ -1828,6 +1886,7 @@
     let editingProfileId = null;
     let activeProfileId = null;
     let activeListId = null;
+    let listBoardSection = 'ENTRIES';
     let managingMemberId = null;
     const MAX_IMAGES = 4;
     let currentRoleType = 'ADMIN';
@@ -2112,9 +2171,11 @@
     const filesSubtabArchiveBtn = document.getElementById('files-subtab-archive-btn');
     const filesSubtabProfilesBtn = document.getElementById('files-subtab-profiles-btn');
     const filesSubtabListBtn = document.getElementById('files-subtab-list-btn');
+    const filesSubtabLinksBtn = document.getElementById('files-subtab-links-btn');
     const filesSubtabShardsBtn = document.getElementById('files-subtab-shards-btn');
     const newProfileBtn = document.getElementById('new-profile-btn');
     const newListBtn = document.getElementById('new-list-btn');
+    const newLinkBtn = document.getElementById('new-link-btn');
     const messagesBoard = document.getElementById('messages-board');
     const workspaceToolbar = document.getElementById('workspace-toolbar');
     const searchBoxWrap = document.getElementById('search-box-wrap');
@@ -3375,6 +3436,21 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
     const closeNewListBtn = document.getElementById('close-new-list-btn');
     const cancelNewListBtn = document.getElementById('cancel-new-list-btn');
 
+    const newLinkModal = document.getElementById('new-link-modal');
+    const newLinkForm = document.getElementById('new-link-form');
+    const newLinkTitleInput = document.getElementById('new-link-title-input');
+    const newLinkUrlInput = document.getElementById('new-link-url-input');
+    const newLinkStatus = document.getElementById('new-link-status');
+    const closeNewLinkBtn = document.getElementById('close-new-link-btn');
+    const cancelNewLinkBtn = document.getElementById('cancel-new-link-btn');
+
+    const deleteLinkModal = document.getElementById('delete-link-modal');
+    const closeDeleteLinkBtn = document.getElementById('close-delete-link-btn');
+    const cancelDeleteLinkBtn = document.getElementById('cancel-delete-link-btn');
+    const confirmDeleteLinkBtn = document.getElementById('confirm-delete-link-btn');
+    const deleteLinkTargetName = document.getElementById('delete-link-target-name');
+    let pendingDeleteLinkId = null;
+
     const listBoardModal = document.getElementById('list-board-modal');
     const listBoardTitle = document.getElementById('list-board-title');
     const closeListBoardBtn = document.getElementById('close-list-board-btn');
@@ -3814,10 +3890,10 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
         await saveListToCloud(updatedList);
       });
     }
-
-    function openListBoardModal(listObj) {
+    function openListBoardModal(listObj, initialSection = 'ENTRIES') {
       if (!listObj || !listBoardModal) return;
       activeListId = listObj.id;
+      listBoardSection = initialSection === 'LINKS' ? 'LINKS' : 'ENTRIES';
       if (listBoardTitle) listBoardTitle.textContent = listObj.name || 'LIST_ENTRY';
       renderListBoardColumns(listObj);
       listBoardModal.classList.remove('hidden');
@@ -3906,6 +3982,97 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
         closeNewListModal();
         renderWorkspace();
         await saveListToCloud(newList);
+      });
+    }
+
+    function openNewLinkModal() {
+      if (!newLinkModal) return;
+      if (newLinkTitleInput) newLinkTitleInput.value = '';
+      if (newLinkUrlInput) newLinkUrlInput.value = '';
+      if (newLinkStatus) newLinkStatus.textContent = '';
+      newLinkModal.classList.remove('hidden');
+      if (newLinkTitleInput) newLinkTitleInput.focus();
+    }
+
+    function closeNewLinkModal() {
+      if (newLinkStatus) newLinkStatus.textContent = '';
+      if (newLinkModal) newLinkModal.classList.add('hidden');
+    }
+
+    if (newLinkBtn) newLinkBtn.addEventListener('click', openNewLinkModal);
+    if (closeNewLinkBtn) closeNewLinkBtn.addEventListener('click', closeNewLinkModal);
+    if (cancelNewLinkBtn) cancelNewLinkBtn.addEventListener('click', closeNewLinkModal);
+    if (newLinkModal) {
+      newLinkModal.addEventListener('click', (e) => {
+        if (e.target === newLinkModal) closeNewLinkModal();
+      });
+    }
+    if (newLinkForm) {
+      newLinkForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const rawTitle = newLinkTitleInput ? newLinkTitleInput.value.trim() : '';
+        const rawUrl = newLinkUrlInput ? newLinkUrlInput.value.trim() : '';
+        if (!rawTitle || !rawUrl) {
+          if (newLinkStatus) newLinkStatus.textContent = 'ENTER A NAME AND URL';
+          return;
+        }
+        const normalizedUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+        const newLinkEntry = {
+          id: `lnk-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          title: rawTitle.toUpperCase(),
+          url: normalizedUrl,
+          createdBy: currentUser,
+          createdAt: Date.now()
+        };
+        standaloneLinks = [newLinkEntry, ...standaloneLinks];
+        closeNewLinkModal();
+        renderWorkspace();
+        await saveListToCloud({
+          id: 'standalone_links_registry',
+          name: 'STANDALONE_LINKS_REGISTRY',
+          isLinksRegistry: true,
+          links: standaloneLinks,
+          updatedAt: Date.now()
+        });
+      });
+    }
+
+    function openDeleteLinkModal(linkEntry) {
+      if (!linkEntry || !deleteLinkModal) return;
+      pendingDeleteLinkId = linkEntry.id;
+      if (deleteLinkTargetName) {
+        deleteLinkTargetName.textContent = String(linkEntry.title || linkEntry.label || linkEntry.name || 'LINK');
+      }
+      deleteLinkModal.classList.remove('hidden');
+    }
+
+    function closeDeleteLinkModal() {
+      pendingDeleteLinkId = null;
+      if (deleteLinkTargetName) deleteLinkTargetName.textContent = '';
+      if (deleteLinkModal) deleteLinkModal.classList.add('hidden');
+    }
+
+    if (closeDeleteLinkBtn) closeDeleteLinkBtn.addEventListener('click', closeDeleteLinkModal);
+    if (cancelDeleteLinkBtn) cancelDeleteLinkBtn.addEventListener('click', closeDeleteLinkModal);
+    if (deleteLinkModal) {
+      deleteLinkModal.addEventListener('click', (e) => {
+        if (e.target === deleteLinkModal) closeDeleteLinkModal();
+      });
+    }
+    if (confirmDeleteLinkBtn) {
+      confirmDeleteLinkBtn.addEventListener('click', async () => {
+        if (!pendingDeleteLinkId) return;
+        const targetId = pendingDeleteLinkId;
+        standaloneLinks = standaloneLinks.filter((lnk) => String(lnk.id) !== String(targetId));
+        closeDeleteLinkModal();
+        renderWorkspace();
+        await saveListToCloud({
+          id: 'standalone_links_registry',
+          name: 'STANDALONE_LINKS_REGISTRY',
+          isLinksRegistry: true,
+          links: standaloneLinks,
+          updatedAt: Date.now()
+        });
       });
     }
 
@@ -4794,16 +4961,17 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
 
     function syncFilesSubtabButtons() {
       const buttons = [
-        { el: filesSubtabArchiveBtn, tab: 'ARCHIVE', visible: true },
-        { el: filesSubtabProfilesBtn, tab: 'PROFILES', visible: canViewProfilesTab() },
-        { el: filesSubtabListBtn, tab: 'LIST', visible: true },
-        { el: filesSubtabShardsBtn, tab: 'SHARDS', visible: canViewShardsTab() }
+        { el: filesSubtabArchiveBtn, tab: 'ARCHIVE', visible: true, baseClass: 'text-xs px-2.5 py-2' },
+        { el: filesSubtabProfilesBtn, tab: 'PROFILES', visible: canViewProfilesTab(), baseClass: 'text-xs px-2.5 py-2' },
+        { el: filesSubtabListBtn, tab: 'LIST', visible: true, baseClass: 'text-xs px-2.5 py-2' },
+        { el: filesSubtabLinksBtn, tab: 'LINKS', visible: true, baseClass: 'text-xs px-2.5 py-2' },
+        { el: filesSubtabShardsBtn, tab: 'SHARDS', visible: canViewShardsTab(), baseClass: 'text-xs px-2.5 py-2' }
       ];
-      buttons.forEach(({ el, tab, visible }) => {
+      buttons.forEach(({ el, tab, visible, baseClass }) => {
         if (!el) return;
         el.classList.toggle('hidden', !visible);
         const active = filesSubTab === tab;
-        el.className = `${visible ? '' : 'hidden '}w-full text-left font-mono-tech text-xs px-2.5 py-2 border ${
+        el.className = `${visible ? '' : 'hidden '}w-full text-left font-mono-tech ${baseClass} border ${
           active
             ? 'border-[#48d1e8] bg-[#123844]/80 text-[#7df9ff]'
             : 'border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff]'
@@ -4830,6 +4998,12 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
         renderWorkspace();
       });
     }
+    if (filesSubtabLinksBtn) {
+      filesSubtabLinksBtn.addEventListener('click', () => {
+        filesSubTab = 'LINKS';
+        renderWorkspace();
+      });
+    }
     if (filesSubtabShardsBtn) {
       filesSubtabShardsBtn.addEventListener('click', () => {
         if (!canViewShardsTab()) return;
@@ -4845,6 +5019,8 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
   const isMessages = activeTab === 'MESSAGES';
   const isAdminSettings = activeTab === 'ADMIN_SETTINGS';
   const isListSubTab = isFiles && filesSubTab === 'LIST';
+  const isLinksSubTab = isFiles && filesSubTab === 'LINKS';
+  const isAnyListSubTab = isListSubTab || isLinksSubTab;
   const isShardsSubTab = isFiles && filesSubTab === 'SHARDS';
 
   if (adminSettingsView) adminSettingsView.classList.toggle('hidden', !isAdminSettings);
@@ -4854,10 +5030,11 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
   if (searchBoxWrap) searchBoxWrap.classList.toggle('hidden', isMessages || isAdminSettings);
 
   if (addTempMemberBtn) addTempMemberBtn.classList.toggle('hidden', !(isRoster && hasStaffPrivileges()));
-  if (makeDataShardBtn) makeDataShardBtn.classList.toggle('hidden', !(isFiles && !isListSubTab && canCreateDataShard()));
-  if (generateInformantLinkBtn) generateInformantLinkBtn.classList.toggle('hidden', !(isFiles && !isListSubTab && !isShardsSubTab));
+  if (makeDataShardBtn) makeDataShardBtn.classList.toggle('hidden', !(isFiles && !isAnyListSubTab && canCreateDataShard()));
+  if (generateInformantLinkBtn) generateInformantLinkBtn.classList.toggle('hidden', !(isFiles && !isAnyListSubTab && !isShardsSubTab));
   if (newProfileBtn) newProfileBtn.classList.toggle('hidden', !(isFiles && filesSubTab === 'PROFILES' && canViewProfilesTab()));
   if (newListBtn) newListBtn.classList.toggle('hidden', !isListSubTab);
+  if (newLinkBtn) newLinkBtn.classList.toggle('hidden', !isLinksSubTab);
   if (newEntryBtn) newEntryBtn.classList.toggle('hidden', !(isFiles && filesSubTab === 'ARCHIVE'));
 
   if (isAdminSettings) {
@@ -5008,9 +5185,9 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
                     <span class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(prof.name || 'UNKNOWN_SUBJECT')}</span>
                     ${isSec ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border border-[#ff4d5a] bg-[#4a0d13]/80 text-[#ff9aa2] uppercase shrink-0">SECRET</span>' : ''}
                   </div>
-                  <div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">${escapeHtml(prof.association || 'NONE')} // ${escapeHtml(prof.role || 'UNKNOWN')}</div>
+                  <div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">ROLE // ${escapeHtml(prof.role || 'UNKNOWN')} // AFFIL // ${escapeHtml(prof.association || 'NONE')}</div>
                 </div>
-                <span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">DOSSIER &gt;</span>
+                <span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">OPEN &gt;</span>
               </div>
             `;
           })
@@ -5024,43 +5201,92 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
         return;
       }
 
-      if (filesSubTab === 'LIST') {
-        const visibleLists = archiveLists.filter((l) => {
-          if (!queryStr) return true;
-          return String(l.name || '').toLowerCase().includes(queryStr);
-        });
-        if (recordCount) recordCount.textContent = `${visibleLists.length} LIST${visibleLists.length === 1 ? '' : 'S'}`;
-        if (visibleLists.length === 0) {
-          itemsGrid.innerHTML = '';
-          emptyState.textContent = 'NO LIST ENTRIES FOUND. CLICK + NEW_LIST TO CREATE ONE.';
-          emptyState.classList.remove('hidden');
+      if (filesSubTab === 'LIST' || filesSubTab === 'LINKS') {
+        const isLinksView = filesSubTab === 'LINKS';
+        if (!isLinksView) {
+          const visibleLists = archiveLists.filter((lst) => {
+            if (!lst || lst.isLinksRegistry) return false;
+            if (!queryStr) return true;
+            return String(lst.name || lst.title || '').toLowerCase().includes(queryStr);
+          });
+          if (recordCount) {
+            recordCount.textContent = `${visibleLists.length} LIST${visibleLists.length === 1 ? '' : 'S'}`;
+          }
+          if (visibleLists.length === 0) {
+            itemsGrid.innerHTML = '';
+            emptyState.textContent = 'NO LISTS FOUND. CLICK + NEW_LIST TO CREATE ONE.';
+            emptyState.classList.remove('hidden');
+            return;
+          }
+          emptyState.classList.add('hidden');
+          itemsGrid.innerHTML = visibleLists
+            .map((lst) => {
+              const permCount = Array.isArray(lst.permanent) ? lst.permanent.length : 0;
+              const tempCount = Array.isArray(lst.temporaty) ? lst.temporaty.length : 0;
+              const banCount = Array.isArray(lst.banned) ? lst.banned.length : 0;
+              return `
+                <div data-open-list-id="${escapeHtml(lst.id)}" class="archive-card justify-between">
+                  <div class="min-w-0 flex-1">
+                    <div class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(lst.name || lst.title || 'UNTITLED_LIST')}</div>
+                    <div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">PERM // ${permCount} // TEMP // ${tempCount} // BANNED // ${banCount}</div>
+                  </div>
+                  <span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">OPEN &gt;</span>
+                </div>
+              `;
+            })
+            .join('');
+          itemsGrid.querySelectorAll('[data-open-list-id]').forEach((card) => {
+            card.addEventListener('click', () => {
+              const targetList = archiveLists.find((l) => String(l.id) === String(card.dataset.openListId));
+              if (targetList) openListBoardModal(targetList, 'ENTRIES');
+            });
+          });
           return;
         }
-        emptyState.classList.add('hidden');
-        itemsGrid.innerHTML = visibleLists
-          .map((lst) => {
-            const pCount = Array.isArray(lst.permanent) ? lst.permanent.length : 0;
-            const tCount = Array.isArray(lst.temporaty) ? lst.temporaty.length : 0;
-            const bCount = Array.isArray(lst.banned) ? lst.banned.length : 0;
+        if (isLinksView) {
+          const visibleLinks = standaloneLinks.filter((lnk) => {
+            if (!lnk) return false;
+            if (!queryStr) return true;
+            return (
+              String(lnk.title || lnk.label || lnk.name || '').toLowerCase().includes(queryStr) ||
+              String(lnk.url || lnk.href || '').toLowerCase().includes(queryStr)
+            );
+          });
+          if (recordCount) {
+            recordCount.textContent = `${visibleLinks.length} LINK${visibleLinks.length === 1 ? '' : 'S'}`;
+          }
+          if (visibleLinks.length === 0) {
+            itemsGrid.innerHTML = '';
+            emptyState.textContent = 'NO LINKS FOUND. CLICK + NEW_LINK TO ADD ONE.';
+            emptyState.classList.remove('hidden');
+            return;
+          }
+          emptyState.classList.add('hidden');
+          itemsGrid.innerHTML = visibleLinks
+          .map((lnk) => {
+            const titleText = String(lnk.title || lnk.label || lnk.name || 'LINK');
+            const urlText = String(lnk.url || lnk.href || '');
             return `
-              <div data-open-list-id="${escapeHtml(lst.id)}" class="archive-card justify-between">
-                <div class="min-w-0 flex-1">
-                  <div class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(lst.name || 'LIST_ENTRY')}</div>
-                  <div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">PERM: ${pCount} // TEMP: ${tCount} // BANNED: ${bCount}</div>
-                </div>
-                <span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">OPEN &gt;</span>
+              <div class="archive-card justify-between">
+                <a href="${escapeHtml(urlText)}" target="_blank" rel="noopener noreferrer" class="min-w-0 flex-1 no-underline">
+                  <div class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(titleText)}</div>
+                </a>
+                <button type="button" data-delete-link-id="${escapeHtml(lnk.id)}" title="Delete Link" aria-label="Delete Link" class="font-mono-tech text-xs px-2 py-0.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] hover:text-white transition-colors shrink-0 cursor-pointer">[X]</button>
               </div>
             `;
           })
           .join('');
-        itemsGrid.querySelectorAll('[data-open-list-id]').forEach((card) => {
-          card.addEventListener('click', () => {
-            const lst = archiveLists.find((l) => String(l.id) === String(card.dataset.openListId));
-            if (lst) openListBoardModal(lst);
+          itemsGrid.querySelectorAll('[data-delete-link-id]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              const target = standaloneLinks.find((lnk) => String(lnk.id) === String(btn.dataset.deleteLinkId));
+              if (target) openDeleteLinkModal(target);
+            });
           });
-        });
         return;
       }
+        }
 
       if (filesSubTab === 'SHARDS') {
         const visibleShards = records.filter((r) => {
@@ -5335,12 +5561,17 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
       if (listsCollection) {
         firestoreUnsubscribers.push(
           onSnapshot(listsCollection, (snap) => {
-            archiveLists = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            const rawDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            const registryDoc = rawDocs.find((d) => d.id === 'standalone_links_registry' || d.isLinksRegistry);
+            standaloneLinks = registryDoc && Array.isArray(registryDoc.links) ? registryDoc.links : [];
+            archiveLists = rawDocs
+              .filter((d) => d.id !== 'standalone_links_registry' && !d.isLinksRegistry)
+              .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             if (activeListId) {
               const updated = archiveLists.find((l) => String(l.id) === String(activeListId));
               if (updated) renderListBoardColumns(updated);
             }
-            if (activeTab === 'FILES' && filesSubTab === 'LIST') renderWorkspace();
+            if (activeTab === 'FILES' && (filesSubTab === 'LIST' || filesSubTab === 'LINKS')) renderWorkspace();
           })
         );
       }
@@ -5736,6 +5967,8 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
           addListPersonModal,
           listBoardModal,
           newListModal,
+          newLinkModal,
+          deleteLinkModal,
           profileReaderModal,
           profileEditorModal,
           readerModal,
