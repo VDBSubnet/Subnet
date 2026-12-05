@@ -753,6 +753,9 @@
               <button id="new-list-btn" type="button" class="hidden font-mono-tech text-xs px-3 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-all tracking-wider">
                 + NEW_LIST
               </button>
+              <button id="hired-add-person-btn" type="button" class="hidden font-mono-tech text-xs px-3 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-all tracking-wider">
+                + Add_Person
+              </button>
               <button id="new-link-btn" type="button" class="hidden font-mono-tech text-xs px-3 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-all tracking-wider">
                 + NEW_LINK
               </button>
@@ -871,6 +874,9 @@
               <button id="files-subtab-list-btn" type="button" class="w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer">
                 LIST
               </button>
+              <button id="files-subtab-hired-btn" type="button" class="w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer">
+                HIRED
+              </button>
               <button id="files-subtab-links-btn" type="button" class="w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer">
                 <span>LINKS</span>
               </button>
@@ -879,10 +885,26 @@
               </button>
             </aside>
 
-            <div class="flex-1 overflow-y-auto cp-scroll p-3 sm:p-4">
-              <div id="items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3"></div>
-              <div id="empty-state" class="hidden py-16 text-center font-mono-tech text-sm text-[#397c8a] tracking-widest">
-                NO MATCHING DATA SHARDS FOUND IN CURRENT SECTOR.
+            <div class="flex-1 flex flex-col overflow-hidden">
+              <div id="sort-dropdown-wrap" class="relative px-3 sm:px-4 pt-2 pb-1 flex items-center justify-end shrink-0">
+                <button id="sort-entries-btn" type="button" class="font-mono-tech text-[10px] px-2 py-0.5 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-all tracking-wider uppercase cursor-pointer">
+                  Sort
+                </button>
+                <div id="sort-entries-menu" class="hidden absolute right-3 sm:right-4 top-full mt-1 w-48 border border-[#48d1e8] bg-[#061319] shadow-[0_0_24px_rgba(72,209,232,0.28)] z-30 flex flex-col">
+                  <button type="button" data-sort-mode="DATE_ADDED" class="w-full text-left px-3.5 py-2 font-mono-tech text-xs text-[#7df9ff] bg-[#123844]/80 hover:bg-[#123844]/80 border-b border-[#143d47] uppercase tracking-wider cursor-pointer">
+                    Date of Added
+                  </button>
+                  <button type="button" data-sort-mode="ALPHABETICAL" class="w-full text-left px-3.5 py-2 font-mono-tech text-xs text-[#7df9ff] hover:bg-[#123844]/80 uppercase tracking-wider cursor-pointer">
+                    Alphabetic Order
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex-1 overflow-y-auto cp-scroll p-3 sm:p-4 pt-2">
+                <div id="items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3"></div>
+                <div id="empty-state" class="hidden py-16 text-center font-mono-tech text-sm text-[#397c8a] tracking-widest">
+                  NO MATCHING DATA SHARDS FOUND IN CURRENT SECTOR.
+                </div>
               </div>
             </div>
           </div>
@@ -1098,7 +1120,7 @@
           <div id="modal-images-list" class="flex flex-wrap gap-2.5"></div>
         </div>
       </div>
-      <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
+      <div id="reader-modal-footer" class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
         <div class="flex items-center gap-2">
           <button id="modal-delete-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors">DELETE</button>
           <button id="modal-edit-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] transition-colors">EDIT</button>
@@ -1149,10 +1171,10 @@
         <div id="create-prospect-friendly-wrap" class="pt-1">
           <label id="create-prospect-friendly-checkbox-label" class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 border border-[#1b5e34] bg-[#06170e]/85 w-full">
             <input id="create-prospect-friendly-input" type="checkbox" class="w-4 h-4 accent-[#4ade80] cursor-pointer" />
-            <span class="font-mono-tech text-[11px] tracking-widest text-[#86efac] uppercase">PROSPECT FRIENDLY</span>
+            <span class="font-mono-tech text-[11px] tracking-widest text-[#86efac] uppercase">TIMOUN FRIENDLY</span>
           </label>
           <div id="create-prospect-friendly-notice" class="hidden px-3 py-2 border border-[#4ade80]/60 bg-[#06170e]/85 font-mono-tech text-[11px] tracking-widest text-[#4ade80] uppercase">
-            PROSPECT ACCOUNTS CAN ONLY CREATE PROSPECT FRIENDLY ARCHIVE ENTRIES. THIS ENTRY WILL AUTOMATICALLY BE MARKED PROSPECT FRIENDLY.
+            TIMOUN ACCOUNTS CAN ONLY CREATE TIMOUN FRIENDLY ARCHIVE ENTRIES. THIS ENTRY WILL AUTOMATICALLY BE MARKED TIMOUN FRIENDLY.
           </div>
         </div>
       </div>
@@ -1185,13 +1207,13 @@
         <div id="manage-prospect-wrap" class="pt-1">
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
             <input id="manage-prospect-input" type="checkbox" class="w-4 h-4 accent-[#4ade80] bg-[#040c10] border border-[#236978] cursor-pointer" />
-            <span class="font-mono-tech text-[11px] text-[#86efac] tracking-widest uppercase">PROSPECT</span>
+            <span class="font-mono-tech text-[11px] text-[#86efac] tracking-widest uppercase">TIMOUN</span>
           </label>
         </div>
         <div id="manage-moderator-wrap" class="hidden pt-1 flex flex-col gap-2">
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
             <input id="manage-moderator-input" type="checkbox" class="w-4 h-4 accent-[#48d1e8] bg-[#040c10] border border-[#236978] cursor-pointer" />
-            <span class="font-mono-tech text-[11px] text-[#7df9ff] tracking-widest uppercase">MODERATOR (LEADERSHIP)</span>
+            <span class="font-mono-tech text-[11px] text-[#7df9ff] tracking-widest uppercase">MODERATOR (OTORITE)</span>
           </label>
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
             <input id="manage-secret-moderator-input" type="checkbox" class="w-4 h-4 accent-[#48d1e8] bg-[#040c10] border border-[#236978] cursor-pointer" />
@@ -1314,7 +1336,7 @@
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
         <div class="flex items-center gap-2">
-          <button id="accept-prospect-req-btn" type="button" class="font-mono-tech text-xs px-3 py-1.5 border border-[#48d1e8] bg-[#0e2e38]/90 text-[#7df9ff] hover:bg-[#184c5c] hover:text-white transition-colors uppercase tracking-wider">Accept Prospect</button>
+          <button id="accept-prospect-req-btn" type="button" class="font-mono-tech text-xs px-3 py-1.5 border border-[#48d1e8] bg-[#0e2e38]/90 text-[#7df9ff] hover:bg-[#184c5c] hover:text-white transition-colors uppercase tracking-wider">Accept Timoun</button>
           <button id="accept-member-req-btn" type="button" class="cp-btn text-xs py-1.5 px-3">Accept Member</button>
         </div>
         <button id="deny-account-req-btn" type="button" class="font-mono-tech text-xs px-3 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors uppercase tracking-wider">Deny</button>
@@ -1519,7 +1541,7 @@
       <div class="p-5 overflow-y-auto cp-scroll flex-1 flex flex-col gap-4">
         <div class="flex flex-col sm:flex-row gap-4 items-start">
           <img id="profile-reader-photo" src="" alt="Subject optic capture" class="hidden w-32 h-32 object-cover border border-[#236978] bg-[#040c10] shrink-0 cursor-pointer" />
-          <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full font-mono-tech text-xs">
+          <div id="profile-reader-fields" class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full font-mono-tech text-xs">
             <div class="p-2.5 border border-[#17454f] bg-[#040c10]">
               <div class="text-[10px] text-[#397c8a] tracking-widest">SUBJECT</div>
               <div id="profile-reader-name" class="text-[#7df9ff] font-bold mt-0.5 break-words">UNKNOWN</div>
@@ -1538,12 +1560,12 @@
             </div>
           </div>
         </div>
-        <div class="p-3.5 border border-[#17454f] bg-[#040c10]">
-          <div class="font-mono-tech text-[10px] text-[#48d1e8] tracking-widest mb-1.5">DOSSIER_NOTES</div>
+        <div id="profile-reader-notes-box" class="p-3.5 border border-[#17454f] bg-[#040c10]">
+          <div id="profile-reader-notes-label" class="font-mono-tech text-[10px] text-[#48d1e8] tracking-widest mb-1.5">DOSSIER_NOTES</div>
           <pre id="profile-reader-description" class="font-mono-tech text-xs sm:text-sm text-[#9beaf7] whitespace-pre-wrap leading-relaxed"></pre>
         </div>
       </div>
-      <div class="flex items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
+      <div id="profile-reader-footer" class="flex items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
         <div class="flex items-center gap-2">
           <button id="profile-reader-delete-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors uppercase tracking-wider">DELETE</button>
           <button id="profile-reader-edit-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] transition-colors uppercase tracking-wider">EDIT</button>
@@ -1709,6 +1731,95 @@
     </form>
   </div>
 
+  <!-- Hired Add Person Overlay Modal -->
+  <div id="hired-add-person-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <form id="hired-add-person-form" class="w-full max-w-md border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.32)] chamfer-md flex flex-col hud-enter" autocomplete="off">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
+        <div>
+          <div class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">SYS.HIRED // CONTRACT_ENTRY</div>
+          <h2 class="font-hud font-bold text-xl tracking-wider text-[#7df9ff]">+ ADD_PERSON</h2>
+        </div>
+        <button id="close-hired-add-person-btn" type="button" class="font-mono-tech text-xs px-2.5 py-1 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76]">[X]</button>
+      </div>
+      <div class="p-5 flex flex-col gap-3.5">
+        <div>
+          <label for="hired-person-name-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">PERSON NAME</label>
+          <input id="hired-person-name-input" type="text" required placeholder="ENTER NAME..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+        </div>
+        <div>
+          <label for="hired-person-description-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">DESCRIPTION</label>
+          <input id="hired-person-description-input" type="text" placeholder="ENTER DESCRIPTION..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="hired-person-price-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">PRICE BEING PAID</label>
+            <input id="hired-person-price-input" type="number" min="0" step="any" required placeholder="ENTER AMOUNT..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+          </div>
+          <div>
+            <label for="hired-person-rate-select" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">RATE PERIOD</label>
+            <select id="hired-person-rate-select" class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]">
+              <option value="Hourly">Hourly</option>
+              <option value="Daily">Daily</option>
+              <option value="Weekly">Weekly</option>
+              <option value="Monthly">Monthly</option>
+            </select>
+          </div>
+        </div>
+        <div id="hired-add-person-status" class="font-mono-tech text-[10px] tracking-widest text-[#ff6b76] min-h-4 uppercase"></div>
+      </div>
+      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
+        <button type="submit" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider cursor-pointer">CONFIRM</button>
+        <button id="cancel-hired-add-person-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Edit Hired Entry Modal -->
+  <div id="edit-hired-person-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <form id="edit-hired-person-form" class="w-full max-w-md border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.32)] chamfer-md flex flex-col hud-enter" autocomplete="off">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
+        <div>
+          <div class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">SYS.HIRED // CONTRACT_MODIFICATION</div>
+          <h2 class="font-hud font-bold text-xl tracking-wider text-[#7df9ff]">EDIT HIRED PERSON</h2>
+        </div>
+        <button id="close-edit-hired-person-btn" type="button" class="font-mono-tech text-xs px-2.5 py-1 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76]">[X]</button>
+      </div>
+      <div class="p-5 flex flex-col gap-3.5">
+        <div>
+          <label for="edit-hired-person-name-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">PERSON NAME</label>
+          <input id="edit-hired-person-name-input" type="text" required placeholder="ENTER NAME..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+        </div>
+        <div>
+          <label for="edit-hired-person-description-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">DESCRIPTION</label>
+          <input id="edit-hired-person-description-input" type="text" placeholder="ENTER DESCRIPTION..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="edit-hired-person-price-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">PRICE BEING PAID</label>
+            <input id="edit-hired-person-price-input" type="number" min="0" step="any" required placeholder="ENTER AMOUNT..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+          </div>
+          <div>
+            <label for="edit-hired-person-rate-select" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">RATE PERIOD</label>
+            <select id="edit-hired-person-rate-select" class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]">
+              <option value="Hourly">Hourly</option>
+              <option value="Daily">Daily</option>
+              <option value="Weekly">Weekly</option>
+              <option value="Monthly">Monthly</option>
+            </select>
+          </div>
+        </div>
+        <div id="edit-hired-person-status" class="font-mono-tech text-[10px] tracking-widest text-[#ff6b76] min-h-4 uppercase"></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
+        <button id="edit-hired-person-delete-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors uppercase tracking-wider cursor-pointer">DELETE</button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button id="cancel-edit-hired-person-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button>
+          <button type="submit" class="cp-btn text-xs py-1.5 px-5 uppercase tracking-wider">SAVE</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
   <!-- Edit Person on List Modal -->
   <div id="edit-list-person-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
     <form id="edit-list-person-form" class="w-full max-w-md border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.32)] chamfer-md flex flex-col hud-enter" autocomplete="off">
@@ -1857,6 +1968,7 @@
     let profiles = [];
     let archiveLists = [];
     let standaloneLinks = [];
+    let hiredPeople = [];
     let rosterMembers = [];
     let accountRequests = [];
     let approvedAccounts = [];
@@ -1877,6 +1989,7 @@
     };
     let activeTab = 'FILES';
     let filesSubTab = 'ARCHIVE';
+    let sortMode = 'DATE_ADDED';
     let messageSubTab = 'PRIVATE';
     let selectedId = null;
     let activePmId = null;
@@ -2109,6 +2222,7 @@
     const readerModal = document.getElementById('reader-modal');
     const readerModalBox = document.getElementById('reader-modal-box');
     const readerModalHeader = document.getElementById('reader-modal-header');
+    const readerModalFooter = document.getElementById('reader-modal-footer');
     const modalMetaTop = document.getElementById('modal-meta-top');
     const modalTitle = document.getElementById('modal-title');
     const modalMetaStrip = document.getElementById('modal-meta-strip');
@@ -2171,14 +2285,19 @@
     const filesSubtabArchiveBtn = document.getElementById('files-subtab-archive-btn');
     const filesSubtabProfilesBtn = document.getElementById('files-subtab-profiles-btn');
     const filesSubtabListBtn = document.getElementById('files-subtab-list-btn');
+    const filesSubtabHiredBtn = document.getElementById('files-subtab-hired-btn');
     const filesSubtabLinksBtn = document.getElementById('files-subtab-links-btn');
     const filesSubtabShardsBtn = document.getElementById('files-subtab-shards-btn');
     const newProfileBtn = document.getElementById('new-profile-btn');
     const newListBtn = document.getElementById('new-list-btn');
+    const hiredAddPersonBtn = document.getElementById('hired-add-person-btn');
     const newLinkBtn = document.getElementById('new-link-btn');
     const messagesBoard = document.getElementById('messages-board');
     const workspaceToolbar = document.getElementById('workspace-toolbar');
     const searchBoxWrap = document.getElementById('search-box-wrap');
+    const sortDropdownWrap = document.getElementById('sort-dropdown-wrap');
+    const sortEntriesBtn = document.getElementById('sort-entries-btn');
+    const sortEntriesMenu = document.getElementById('sort-entries-menu');
     const addTempMemberBtn = document.getElementById('add-temp-member-btn');
     const makeDataShardBtn = document.getElementById('make-data-shard-btn');
 const generateInformantLinkBtn = document.getElementById('generate-informant-link-btn');
@@ -2559,6 +2678,11 @@ const makeDataShardModal = document.getElementById('make-data-shard-modal');
           ? 'flex items-center justify-between px-5 py-3 border-b border-[#6e171e] bg-[#24070b]'
           : 'flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]';
       }
+      if (readerModalFooter) {
+        readerModalFooter.className = isSecret
+          ? 'flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#6e171e] bg-[#1a0508]'
+          : 'flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]';
+      }
       if (modalMetaTop) {
         modalMetaTop.className = isSecret
           ? 'font-mono-tech text-[10px] tracking-[0.2em] text-[#ff6b76] uppercase'
@@ -2571,26 +2695,49 @@ const makeDataShardModal = document.getElementById('make-data-shard-modal');
           : 'font-hud font-bold text-xl sm:text-2xl tracking-wider text-[#7df9ff] mt-0.5 truncate';
         modalTitle.textContent = shard.title || 'UNTITLED_SHARD';
       }
+      if (closeReaderBtn) {
+        closeReaderBtn.className = isSecret
+          ? 'font-mono-tech text-xs px-3 py-1.5 border border-[#7a2028] bg-[#26080c]/80 text-[#ff9aa2] hover:border-[#ff4d5a] hover:text-white transition-colors shrink-0'
+          : 'font-mono-tech text-xs px-3 py-1.5 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76] transition-colors shrink-0';
+      }
 
       if (modalMetaStrip) {
+        modalMetaStrip.className = isSecret
+          ? 'px-5 py-2 border-b border-[#4a0d13] bg-[#140406] font-mono-tech text-[10px] sm:text-[11px] grid grid-cols-2 sm:grid-cols-4 gap-2'
+          : 'px-5 py-2 border-b border-[#133b45] bg-[#050f14] font-mono-tech text-[10px] sm:text-[11px] grid grid-cols-2 sm:grid-cols-4 gap-2';
+        const labelClass = isSecret ? 'text-[#a33b44]' : 'text-[#397c8a]';
+        const valClass = isSecret ? 'text-[#ff9aa2]' : 'text-[#7df9ff]';
         modalMetaStrip.innerHTML = `
-          <div><span class="text-[#397c8a]">AUTHOR:</span> <span class="text-[#7df9ff]">${escapeHtml(shard.author || 'UNKNOWN')}</span></div>
-          <div><span class="text-[#397c8a]">DATE:</span> <span class="text-[#7df9ff]">${escapeHtml(shard.date || '2077.04.14')}</span></div>
-          <div><span class="text-[#397c8a]">SIZE:</span> <span class="text-[#7df9ff]">${escapeHtml(shard.size || '1.0 KB')}</span></div>
-          <div><span class="text-[#397c8a]">TAG:</span> <span class="${isProspectFriendly ? 'text-[#86efac]' : 'text-[#7df9ff]'}">${isProspectFriendly ? 'PROSPECT FRIENDLY' : escapeHtml(shard.hash || '0x0000')}</span></div>
+          <div><span class="${labelClass}">AUTHOR:</span> <span class="${valClass}">${escapeHtml(shard.author || 'UNKNOWN')}</span></div>
+          <div><span class="${labelClass}">DATE:</span> <span class="${valClass}">${escapeHtml(shard.date || '2077.04.14')}</span></div>
+          <div><span class="${labelClass}">SIZE:</span> <span class="${valClass}">${escapeHtml(shard.size || '1.0 KB')}</span></div>
+          <div><span class="${labelClass}">TAG:</span> <span class="${isProspectFriendly ? 'text-[#86efac]' : valClass}">${isProspectFriendly ? 'TIMOUN FRIENDLY' : escapeHtml(shard.hash || '0x0000')}</span></div>
         `;
       }
 
-      if (modalBody) modalBody.textContent = shard.content || '';
+      if (modalBody) {
+        modalBody.className = isSecret
+          ? 'font-mono-tech text-xs sm:text-sm text-[#ffb3b9] whitespace-pre-wrap leading-relaxed'
+          : 'font-mono-tech text-xs sm:text-sm text-[#9beaf7] whitespace-pre-wrap leading-relaxed';
+        modalBody.textContent = shard.content || '';
+      }
 
       const imgs = getShardImages(shard);
       if (modalImageWrap && modalImagesList) {
         if (imgs.length > 0) {
-          modalImageWrap.classList.remove('hidden');
+          modalImageWrap.className = isSecret
+            ? 'mt-4 pt-3 border-t border-[#4a0d13]'
+            : 'mt-4 pt-3 border-t border-[#143d47]';
+          const imgHeading = modalImageWrap.querySelector('div');
+          if (imgHeading) {
+            imgHeading.className = isSecret
+              ? 'font-mono-tech text-[10px] tracking-widest text-[#ff6b76] mb-2'
+              : 'font-mono-tech text-[10px] tracking-widest text-[#48d1e8] mb-2';
+          }
           modalImagesList.innerHTML = imgs
             .map(
               (url, idx) => `
-                <button type="button" data-reader-img-idx="${idx}" class="w-24 h-20 border border-[#236978] hover:border-[#7df9ff] bg-[#040c10] overflow-hidden cursor-pointer shrink-0">
+                <button type="button" data-reader-img-idx="${idx}" class="w-24 h-20 border ${isSecret ? 'border-[#7a2028] hover:border-[#ff4d5a]' : 'border-[#236978] hover:border-[#7df9ff]'} bg-[#040c10] overflow-hidden cursor-pointer shrink-0">
                   <img src="${escapeHtml(url)}" alt="Capture ${idx + 1}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/160x120/051015/48d1e8?text=IMG_ERR'" />
                 </button>
               `
@@ -2608,12 +2755,22 @@ const makeDataShardModal = document.getElementById('make-data-shard-modal');
         }
       }
 
-      if (modalEditBtn) modalEditBtn.classList.toggle('hidden', !canEditOrDelete);
+      if (modalEditBtn) {
+        modalEditBtn.className = `${canEditOrDelete ? '' : 'hidden '}font-mono-tech text-xs px-3.5 py-1.5 border ${
+          isSecret
+            ? 'border-[#7a2028] bg-[#26080c]/80 text-[#ff9aa2] hover:border-[#ff4d5a] hover:text-white'
+            : 'border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff]'
+        } transition-colors`;
+      }
       if (modalDeleteBtn) modalDeleteBtn.classList.toggle('hidden', !canEditOrDelete);
       if (modalOpenTempLinkBtn) modalOpenTempLinkBtn.classList.add('hidden');
+      if (modalCopyBtn) {
+        modalCopyBtn.className = isSecret
+          ? 'font-mono-tech text-xs py-1.5 px-4 border border-[#ff4d5a] bg-[#4a0d13]/80 text-[#ff9aa2] hover:bg-[#6e171e] hover:text-white transition-colors uppercase tracking-widest cursor-pointer'
+          : 'cp-btn text-xs py-1.5 px-4';
+      }
       if (copyFeedback) {
-        copyFeedback.classList.remove('opacity-100');
-        copyFeedback.classList.add('opacity-0');
+        copyFeedback.className = `font-mono-tech text-[10px] ${isSecret ? 'text-[#ff9aa2]' : 'text-[#7df9ff]'} tracking-widest opacity-0 transition-opacity`;
       }
 
       readerModal.classList.remove('hidden');
@@ -3417,14 +3574,18 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
     const profileReaderModal = document.getElementById('profile-reader-modal');
     const profileReaderBox = document.getElementById('profile-reader-box');
     const profileReaderHeader = document.getElementById('profile-reader-header');
+    const profileReaderFooter = document.getElementById('profile-reader-footer');
     const profileReaderMeta = document.getElementById('profile-reader-meta');
     const profileReaderTitle = document.getElementById('profile-reader-title');
     const closeProfileReaderBtn = document.getElementById('close-profile-reader-btn');
     const profileReaderPhoto = document.getElementById('profile-reader-photo');
+    const profileReaderFields = document.getElementById('profile-reader-fields');
     const profileReaderAddedBy = document.getElementById('profile-reader-added-by');
     const profileReaderName = document.getElementById('profile-reader-name');
     const profileReaderAssociation = document.getElementById('profile-reader-association');
     const profileReaderRole = document.getElementById('profile-reader-role');
+    const profileReaderNotesBox = document.getElementById('profile-reader-notes-box');
+    const profileReaderNotesLabel = document.getElementById('profile-reader-notes-label');
     const profileReaderDescription = document.getElementById('profile-reader-description');
     const profileReaderEditBtn = document.getElementById('profile-reader-edit-btn');
     const profileReaderDeleteBtn = document.getElementById('profile-reader-delete-btn');
@@ -3472,6 +3633,27 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
     const listPersonEddiesInput = document.getElementById('list-person-eddies-input');
     const listPersonDaysInput = document.getElementById('list-person-days-input');
     const addListPersonStatus = document.getElementById('add-list-person-status');
+    const hiredAddPersonModal = document.getElementById('hired-add-person-modal');
+    const hiredAddPersonForm = document.getElementById('hired-add-person-form');
+    const closeHiredAddPersonBtn = document.getElementById('close-hired-add-person-btn');
+    const cancelHiredAddPersonBtn = document.getElementById('cancel-hired-add-person-btn');
+    const hiredPersonNameInput = document.getElementById('hired-person-name-input');
+    const hiredPersonDescriptionInput = document.getElementById('hired-person-description-input');
+    const hiredAddPersonPriceInput = document.getElementById('hired-person-price-input');
+    const hiredPersonRateSelect = document.getElementById('hired-person-rate-select');
+    const hiredAddPersonStatus = document.getElementById('hired-add-person-status');
+
+    const editHiredPersonModal = document.getElementById('edit-hired-person-modal');
+    const editHiredPersonForm = document.getElementById('edit-hired-person-form');
+    const closeEditHiredPersonBtn = document.getElementById('close-edit-hired-person-btn');
+    const cancelEditHiredPersonBtn = document.getElementById('cancel-edit-hired-person-btn');
+    const editHiredPersonNameInput = document.getElementById('edit-hired-person-name-input');
+    const editHiredPersonDescriptionInput = document.getElementById('edit-hired-person-description-input');
+    const editHiredPersonPriceInput = document.getElementById('edit-hired-person-price-input');
+    const editHiredPersonRateSelect = document.getElementById('edit-hired-person-rate-select');
+    const editHiredPersonDeleteBtn = document.getElementById('edit-hired-person-delete-btn');
+    const editHiredPersonStatus = document.getElementById('edit-hired-person-status');
+    let editingHiredPersonId = null;
 
     const editListPersonModal = document.getElementById('edit-list-person-modal');
     const editListPersonForm = document.getElementById('edit-list-person-form');
@@ -3948,6 +4130,119 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
       if (newListNameInput) newListNameInput.focus();
     }
 
+    function openHiredAddPersonModal() {
+      if (!hiredAddPersonModal) return;
+      if (hiredPersonNameInput) hiredPersonNameInput.value = '';
+      if (hiredPersonDescriptionInput) hiredPersonDescriptionInput.value = '';
+      if (hiredPersonPriceInput) hiredPersonPriceInput.value = '';
+      if (hiredPersonRateSelect) hiredPersonRateSelect.value = 'Hourly';
+      if (hiredAddPersonStatus) hiredAddPersonStatus.textContent = '';
+      hiredAddPersonModal.classList.remove('hidden');
+      if (hiredPersonNameInput) hiredPersonNameInput.focus();
+    }
+
+    function closeHiredAddPersonModal() {
+      if (hiredAddPersonStatus) hiredAddPersonStatus.textContent = '';
+      if (hiredAddPersonModal) hiredAddPersonModal.classList.add('hidden');
+    }
+
+    function openEditHiredPersonModal(personId) {
+      if (!editHiredPersonModal || !personId) return;
+      const target = hiredPeople.find((p) => String(p.id) === String(personId));
+      if (!target) return;
+      editingHiredPersonId = target.id;
+      if (editHiredPersonNameInput) editHiredPersonNameInput.value = target.name || '';
+      if (editHiredPersonDescriptionInput) editHiredPersonDescriptionInput.value = target.description || '';
+      if (editHiredPersonPriceInput) {
+        editHiredPersonPriceInput.value = target.price !== undefined && target.price !== null ? String(target.price) : '';
+      }
+      if (editHiredPersonRateSelect) editHiredPersonRateSelect.value = target.ratePeriod || 'Hourly';
+      if (editHiredPersonStatus) editHiredPersonStatus.textContent = '';
+      editHiredPersonModal.classList.remove('hidden');
+      if (editHiredPersonNameInput) editHiredPersonNameInput.focus();
+    }
+
+    function closeEditHiredPersonModal() {
+      editingHiredPersonId = null;
+      if (editHiredPersonStatus) editHiredPersonStatus.textContent = '';
+      if (editHiredPersonModal) editHiredPersonModal.classList.add('hidden');
+    }
+
+    if (closeEditHiredPersonBtn) closeEditHiredPersonBtn.addEventListener('click', closeEditHiredPersonModal);
+    if (cancelEditHiredPersonBtn) cancelEditHiredPersonBtn.addEventListener('click', closeEditHiredPersonModal);
+    if (editHiredPersonModal) {
+      editHiredPersonModal.addEventListener('click', (e) => {
+        if (e.target === editHiredPersonModal) closeEditHiredPersonModal();
+      });
+    }
+
+    if (editHiredPersonDeleteBtn) {
+      editHiredPersonDeleteBtn.addEventListener('click', async () => {
+        if (!editingHiredPersonId) return;
+        const targetId = editingHiredPersonId;
+        hiredPeople = hiredPeople.filter((p) => String(p.id) !== String(targetId));
+        closeEditHiredPersonModal();
+        renderWorkspace();
+        await saveListToCloud({
+          id: 'hired_people_registry',
+          name: 'HIRED_PEOPLE_REGISTRY',
+          isHiredRegistry: true,
+          people: hiredPeople,
+          updatedAt: Date.now()
+        });
+      });
+    }
+
+    if (editHiredPersonForm) {
+      editHiredPersonForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!editingHiredPersonId) return;
+        const nameVal = editHiredPersonNameInput ? editHiredPersonNameInput.value.trim() : '';
+        const descVal = editHiredPersonDescriptionInput ? editHiredPersonDescriptionInput.value.trim() : '';
+        const priceVal = editHiredPersonPriceInput ? editHiredPersonPriceInput.value.trim() : '';
+        const rateVal = editHiredPersonRateSelect ? editHiredPersonRateSelect.value : 'Hourly';
+        if (!nameVal) {
+          if (editHiredPersonStatus) editHiredPersonStatus.textContent = 'ENTER A PERSON NAME';
+          return;
+        }
+        if (priceVal === '' || Number.isNaN(Number(priceVal)) || Number(priceVal) < 0) {
+          if (editHiredPersonStatus) editHiredPersonStatus.textContent = 'ENTER A VALID PRICE';
+          return;
+        }
+        const nowMs = Date.now();
+        hiredPeople = hiredPeople.map((p) =>
+          String(p.id) === String(editingHiredPersonId)
+            ? {
+                ...p,
+                name: nameVal.toUpperCase(),
+                description: descVal,
+                price: Number(priceVal),
+                ratePeriod: rateVal || 'Hourly',
+                updatedAt: nowMs
+              }
+            : p
+        );
+        closeEditHiredPersonModal();
+        renderWorkspace();
+        await saveListToCloud({
+          id: 'hired_people_registry',
+          name: 'HIRED_PEOPLE_REGISTRY',
+          isHiredRegistry: true,
+          people: hiredPeople,
+          updatedAt: nowMs
+        });
+      });
+    }
+
+    if (hiredAddPersonBtn) hiredAddPersonBtn.addEventListener('click', openHiredAddPersonModal);
+    if (closeHiredAddPersonBtn) closeHiredAddPersonBtn.addEventListener('click', closeHiredAddPersonModal);
+    if (cancelHiredAddPersonBtn) cancelHiredAddPersonBtn.addEventListener('click', closeHiredAddPersonModal);
+    if (hiredAddPersonModal) {
+      hiredAddPersonModal.addEventListener('click', (e) => {
+        if (e.target === hiredAddPersonModal) closeHiredAddPersonModal();
+      });
+    }
+
     function closeNewListModal() {
       if (newListStatus) newListStatus.textContent = '';
       if (newListModal) newListModal.classList.add('hidden');
@@ -4248,23 +4543,64 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
           ? 'flex items-center justify-between px-5 py-3 border-b border-[#6e171e] bg-[#24070b]'
           : 'flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]';
       }
+      if (profileReaderFooter) {
+        profileReaderFooter.className = isSecret
+          ? 'flex items-center justify-between gap-2 px-5 py-3 border-t border-[#6e171e] bg-[#1a0508]'
+          : 'flex items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]';
+      }
       if (profileReaderMeta) {
         profileReaderMeta.className = isSecret
           ? 'font-mono-tech text-[10px] tracking-[0.2em] text-[#ff6b76] uppercase'
           : 'font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8] uppercase';
         profileReaderMeta.textContent = isSecret ? 'CLASSIFIED_DOSSIER // EYES_ONLY' : 'INVESTIGATION_DOSSIER // VERIFIED';
       }
-      if (profileReaderTitle) profileReaderTitle.textContent = profile.name || 'SUBJECT_PROFILE';
+      if (profileReaderTitle) {
+        profileReaderTitle.className = isSecret
+          ? 'font-hud font-bold text-xl sm:text-2xl tracking-wider text-[#ff9aa2] mt-0.5 truncate'
+          : 'font-hud font-bold text-xl sm:text-2xl tracking-wider text-[#7df9ff] mt-0.5 truncate';
+        profileReaderTitle.textContent = profile.name || 'SUBJECT_PROFILE';
+      }
+      if (closeProfileReaderBtn) {
+        closeProfileReaderBtn.className = isSecret
+          ? 'font-mono-tech text-xs px-3 py-1.5 border border-[#7a2028] bg-[#26080c]/80 text-[#ff9aa2] hover:border-[#ff4d5a] hover:text-white transition-colors shrink-0'
+          : 'font-mono-tech text-xs px-3 py-1.5 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76] transition-colors shrink-0';
+      }
+      if (profileReaderFields) {
+        profileReaderFields.querySelectorAll(':scope > div').forEach((card) => {
+          card.className = isSecret
+            ? 'p-2.5 border border-[#6e171e] bg-[#140406]'
+            : 'p-2.5 border border-[#17454f] bg-[#040c10]';
+          const lbl = card.children[0];
+          const val = card.children[1];
+          if (lbl) lbl.className = isSecret ? 'text-[10px] text-[#a33b44] tracking-widest' : 'text-[10px] text-[#397c8a] tracking-widest';
+          if (val) val.className = isSecret ? 'text-[#ff9aa2] font-bold mt-0.5 break-words' : 'text-[#7df9ff] font-bold mt-0.5 break-words';
+        });
+      }
+      if (profileReaderNotesBox) {
+        profileReaderNotesBox.className = isSecret
+          ? 'p-3.5 border border-[#6e171e] bg-[#140406]'
+          : 'p-3.5 border border-[#17454f] bg-[#040c10]';
+      }
+      if (profileReaderNotesLabel) {
+        profileReaderNotesLabel.className = isSecret
+          ? 'font-mono-tech text-[10px] text-[#ff6b76] tracking-widest mb-1.5'
+          : 'font-mono-tech text-[10px] text-[#48d1e8] tracking-widest mb-1.5';
+      }
       if (profileReaderName) profileReaderName.textContent = profile.name || 'UNKNOWN';
       if (profileReaderAssociation) profileReaderAssociation.textContent = profile.association || 'NONE';
       if (profileReaderRole) profileReaderRole.textContent = profile.role || 'UNKNOWN';
       if (profileReaderAddedBy) profileReaderAddedBy.textContent = profile.addedBy || 'OPERATIVE';
-      if (profileReaderDescription) profileReaderDescription.textContent = profile.description || '';
+      if (profileReaderDescription) {
+        profileReaderDescription.className = isSecret
+          ? 'font-mono-tech text-xs sm:text-sm text-[#ffb3b9] whitespace-pre-wrap leading-relaxed'
+          : 'font-mono-tech text-xs sm:text-sm text-[#9beaf7] whitespace-pre-wrap leading-relaxed';
+        profileReaderDescription.textContent = profile.description || '';
+      }
 
       if (profileReaderPhoto) {
         if (profile.photoUrl && /^https?:\/\//i.test(profile.photoUrl)) {
           profileReaderPhoto.src = profile.photoUrl;
-          profileReaderPhoto.classList.remove('hidden');
+          profileReaderPhoto.className = `w-32 h-32 object-cover border ${isSecret ? 'border-[#7a2028]' : 'border-[#236978]'} bg-[#040c10] shrink-0 cursor-pointer`;
           profileReaderPhoto.onclick = () => openLightbox(profile.photoUrl, `${profile.name || 'SUBJECT'} // OPTIC_CAPTURE`);
         } else {
           profileReaderPhoto.src = '';
@@ -4273,7 +4609,13 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
         }
       }
 
-      if (profileReaderEditBtn) profileReaderEditBtn.classList.toggle('hidden', !canModify);
+      if (profileReaderEditBtn) {
+        profileReaderEditBtn.className = `${canModify ? '' : 'hidden '}font-mono-tech text-xs px-3.5 py-1.5 border ${
+          isSecret
+            ? 'border-[#7a2028] bg-[#26080c]/80 text-[#ff9aa2] hover:border-[#ff4d5a] hover:text-white'
+            : 'border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff]'
+        } transition-colors uppercase tracking-wider`;
+      }
       if (profileReaderDeleteBtn) profileReaderDeleteBtn.classList.toggle('hidden', !canModify);
       profileReaderModal.classList.remove('hidden');
     }
@@ -4325,7 +4667,7 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
       const isSecretMod = Boolean(member.isSecretModerator || (matchedAcc && matchedAcc.isSecretModerator));
 
       if (manageMemberName) manageMemberName.textContent = upperName;
-      if (manageMemberTier) manageMemberTier.textContent = isMod ? 'LEADERSHIP' : isProspect ? 'PROSPECT' : 'OPERATIVE';
+      if (manageMemberTier) manageMemberTier.textContent = isMod ? 'OTORITE' : isProspect ? 'TIMOUN' : 'OPERATIVE';
       if (manageMemberRoleInput) manageMemberRoleInput.value = member.role || 'ACTIVE_OPERATIVE';
       if (manageProspectInput) manageProspectInput.checked = isProspect;
       if (manageModeratorWrap) manageModeratorWrap.classList.toggle('hidden', !isAdminAccount());
@@ -4964,6 +5306,7 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
         { el: filesSubtabArchiveBtn, tab: 'ARCHIVE', visible: true, baseClass: 'text-xs px-2.5 py-2' },
         { el: filesSubtabProfilesBtn, tab: 'PROFILES', visible: canViewProfilesTab(), baseClass: 'text-xs px-2.5 py-2' },
         { el: filesSubtabListBtn, tab: 'LIST', visible: true, baseClass: 'text-xs px-2.5 py-2' },
+        { el: filesSubtabHiredBtn, tab: 'HIRED', visible: true, baseClass: 'text-xs px-2.5 py-2' },
         { el: filesSubtabLinksBtn, tab: 'LINKS', visible: true, baseClass: 'text-xs px-2.5 py-2' },
         { el: filesSubtabShardsBtn, tab: 'SHARDS', visible: canViewShardsTab(), baseClass: 'text-xs px-2.5 py-2' }
       ];
@@ -4998,6 +5341,12 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
         renderWorkspace();
       });
     }
+    if (filesSubtabHiredBtn) {
+      filesSubtabHiredBtn.addEventListener('click', () => {
+        filesSubTab = 'HIRED';
+        renderWorkspace();
+      });
+    }
     if (filesSubtabLinksBtn) {
       filesSubtabLinksBtn.addEventListener('click', () => {
         filesSubTab = 'LINKS';
@@ -5012,6 +5361,54 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
       });
     }
 
+    function syncSortMenuSelection() {
+      if (!sortEntriesMenu) return;
+      sortEntriesMenu.querySelectorAll('[data-sort-mode]').forEach((btn) => {
+        const isSelected = btn.dataset.sortMode === sortMode;
+        btn.classList.toggle('bg-[#123844]/80', isSelected);
+        btn.classList.toggle('text-[#7df9ff]', isSelected);
+        btn.classList.toggle('text-[#48d1e8]', !isSelected);
+      });
+    }
+
+    function sortWorkspaceItems(items, labelGetter) {
+      const copy = [...items];
+      if (sortMode === 'ALPHABETICAL') {
+        copy.sort((a, b) =>
+          String(labelGetter(a) || '').localeCompare(String(labelGetter(b) || ''), undefined, {
+            sensitivity: 'base'
+          })
+        );
+      } else {
+        copy.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+      }
+      return copy;
+    }
+
+    if (sortEntriesBtn && sortEntriesMenu) {
+      sortEntriesBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        syncSortMenuSelection();
+        sortEntriesMenu.classList.toggle('hidden');
+      });
+
+      sortEntriesMenu.querySelectorAll('[data-sort-mode]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          sortMode = btn.dataset.sortMode || 'DATE_ADDED';
+          syncSortMenuSelection();
+          sortEntriesMenu.classList.add('hidden');
+          renderWorkspace();
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (sortDropdownWrap && !sortDropdownWrap.contains(e.target)) {
+          sortEntriesMenu.classList.add('hidden');
+        }
+      });
+    }
+
     function renderWorkspace() {
   const queryStr = searchInput ? searchInput.value.trim().toLowerCase() : '';
   const isFiles = activeTab === 'FILES';
@@ -5022,18 +5419,22 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
   const isLinksSubTab = isFiles && filesSubTab === 'LINKS';
   const isAnyListSubTab = isListSubTab || isLinksSubTab;
   const isShardsSubTab = isFiles && filesSubTab === 'SHARDS';
+  const isProfilesSubTab = isFiles && filesSubTab === 'PROFILES';
+  const isHiredSubTab = isFiles && filesSubTab === 'HIRED';
 
   if (adminSettingsView) adminSettingsView.classList.toggle('hidden', !isAdminSettings);
   if (messagesBoard) messagesBoard.classList.toggle('hidden', !isMessages);
   if (gridContainer) gridContainer.classList.toggle('hidden', isMessages || isAdminSettings);
   if (filesSidebar) filesSidebar.classList.toggle('hidden', !isFiles);
   if (searchBoxWrap) searchBoxWrap.classList.toggle('hidden', isMessages || isAdminSettings);
+  if (sortDropdownWrap) sortDropdownWrap.classList.toggle('hidden', !isFiles);
 
   if (addTempMemberBtn) addTempMemberBtn.classList.toggle('hidden', !(isRoster && hasStaffPrivileges()));
-  if (makeDataShardBtn) makeDataShardBtn.classList.toggle('hidden', !(isFiles && !isAnyListSubTab && canCreateDataShard()));
-  if (generateInformantLinkBtn) generateInformantLinkBtn.classList.toggle('hidden', !(isFiles && !isAnyListSubTab && !isShardsSubTab));
-  if (newProfileBtn) newProfileBtn.classList.toggle('hidden', !(isFiles && filesSubTab === 'PROFILES' && canViewProfilesTab()));
+  if (makeDataShardBtn) makeDataShardBtn.classList.toggle('hidden', !(isFiles && !isAnyListSubTab && !isProfilesSubTab && !isHiredSubTab && canCreateDataShard()));
+  if (generateInformantLinkBtn) generateInformantLinkBtn.classList.toggle('hidden', !(isFiles && !isAnyListSubTab && !isShardsSubTab && !isProfilesSubTab && !isHiredSubTab));
+  if (newProfileBtn) newProfileBtn.classList.toggle('hidden', !(isProfilesSubTab && canViewProfilesTab()));
   if (newListBtn) newListBtn.classList.toggle('hidden', !isListSubTab);
+  if (hiredAddPersonBtn) hiredAddPersonBtn.classList.toggle('hidden', !isHiredSubTab);
   if (newLinkBtn) newLinkBtn.classList.toggle('hidden', !isLinksSubTab);
   if (newEntryBtn) newEntryBtn.classList.toggle('hidden', !(isFiles && filesSubTab === 'ARCHIVE'));
 
@@ -5095,12 +5496,17 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
           const titleColor = isLead ? 'text-[#fde047]' : isProsp ? 'text-[#86efac]' : 'text-[#7df9ff]';
           const subColor = isLead ? 'text-[#ca8a04]' : isProsp ? 'text-[#4ade80]' : 'text-[#397c8a]';
           const badgeHtml = isLead
-            ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-[#eab308] bg-[#292006] text-[#fde047] uppercase">LEADERSHIP</span>'
+            ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-[#eab308] bg-[#292006] text-[#fde047] uppercase">OTORITE</span>'
             : isProsp
-            ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-[#22c55e] bg-[#072113] text-[#86efac] uppercase">PROSPECT</span>'
+            ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-[#22c55e] bg-[#072113] text-[#86efac] uppercase">TIMOUN</span>'
             : isTemp
             ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-[#48d1e8] bg-[#0b2731] text-[#7df9ff] uppercase">TEMP</span>'
             : '';
+          const manageBtnClasses = isLead
+            ? 'border-[#eab308]/80 bg-[#292006]/85 text-[#fde047] hover:border-[#facc15] hover:bg-[#3d3009]'
+            : isProsp
+            ? 'border-[#22c55e]/80 bg-[#072113]/85 text-[#86efac] hover:border-[#4ade80] hover:bg-[#0c3620]'
+            : 'border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff]';
 
           return `
             <div class="p-3 border ${cardClasses} flex items-center justify-between gap-3 transition-colors">
@@ -5111,7 +5517,7 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
                 </div>
                 <div class="font-mono-tech text-[10px] tracking-widest ${subColor} truncate mt-0.5">ROLE // ${escapeHtml(roleText)}</div>
               </div>
-              ${hasStaffPrivileges() ? `<button type="button" data-manage-member-id="${escapeHtml(m.id)}" class="font-mono-tech text-[10px] px-2.5 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] uppercase tracking-wider shrink-0 cursor-pointer">MANAGE</button>` : ''}
+              ${hasStaffPrivileges() ? `<button type="button" data-manage-member-id="${escapeHtml(m.id)}" class="font-mono-tech text-[10px] px-2.5 py-1 border ${manageBtnClasses} uppercase tracking-wider shrink-0 cursor-pointer">MANAGE</button>` : ''}
             </div>
           `;
         };
@@ -5120,7 +5526,7 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
         if (leadership.length > 0) {
           rosterHtml += `
             <div class="flex flex-col gap-2">
-              <div class="font-mono-tech text-[11px] tracking-[0.22em] text-[#fde047] border-b border-[#eab308]/50 pb-1.5">LEADERSHIP // ${leadership.length}</div>
+              <div class="font-mono-tech text-[11px] tracking-[0.22em] text-[#fde047] border-b border-[#eab308]/50 pb-1.5">OTORITE (LEADERSHIP) // ${leadership.length}</div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">${leadership.map((m) => renderMemberCard(m, 'LEAD')).join('')}</div>
             </div>
           `;
@@ -5128,7 +5534,7 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
         if (operatives.length > 0) {
           rosterHtml += `
             <div class="flex flex-col gap-2 ${leadership.length > 0 ? 'mt-2' : ''}">
-              <div class="font-mono-tech text-[11px] tracking-[0.22em] text-[#48d1e8] border-b border-[#143d47] pb-1.5">OPERATIVES // ${operatives.length}</div>
+              <div class="font-mono-tech text-[11px] tracking-[0.22em] text-[#48d1e8] border-b border-[#143d47] pb-1.5">MALFINI (AGENTS) // ${operatives.length}</div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">${operatives.map((m) => renderMemberCard(m, 'OPERATIVE')).join('')}</div>
             </div>
           `;
@@ -5136,7 +5542,7 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
         if (prospects.length > 0) {
           rosterHtml += `
             <div class="flex flex-col gap-2 ${(leadership.length > 0 || operatives.length > 0) ? 'mt-3 pt-2 border-t border-[#143d47]' : ''}">
-              <div class="font-mono-tech text-[11px] tracking-[0.22em] text-[#4ade80] border-b border-[#22c55e]/50 pb-1.5">PROSPECTS // ${prospects.length}</div>
+              <div class="font-mono-tech text-[11px] tracking-[0.22em] text-[#4ade80] border-b border-[#22c55e]/50 pb-1.5">TIMOUN YO (INITIATE) // ${prospects.length}</div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">${prospects.map((m) => renderMemberCard(m, 'PROSPECT')).join('')}</div>
             </div>
           `;
@@ -5157,16 +5563,19 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
 
       if (filesSubTab === 'PROFILES') {
         const allowSecret = canViewSecretProfiles();
-        const visibleProfiles = profiles.filter((p) => {
-          if (p.secret && !allowSecret) return false;
-          if (!queryStr) return true;
-          return (
-            String(p.name || '').toLowerCase().includes(queryStr) ||
-            String(p.association || '').toLowerCase().includes(queryStr) ||
-            String(p.role || '').toLowerCase().includes(queryStr) ||
-            String(p.description || '').toLowerCase().includes(queryStr)
-          );
-        });
+        const visibleProfiles = sortWorkspaceItems(
+          profiles.filter((p) => {
+            if (p.secret && !allowSecret) return false;
+            if (!queryStr) return true;
+            return (
+              String(p.name || '').toLowerCase().includes(queryStr) ||
+              String(p.association || '').toLowerCase().includes(queryStr) ||
+              String(p.role || '').toLowerCase().includes(queryStr) ||
+              String(p.description || '').toLowerCase().includes(queryStr)
+            );
+          }),
+          (p) => p.name || ''
+        );
         if (recordCount) recordCount.textContent = `${visibleProfiles.length} PROFILE${visibleProfiles.length === 1 ? '' : 'S'}`;
         if (visibleProfiles.length === 0) {
           itemsGrid.innerHTML = '';
@@ -5185,9 +5594,9 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
                     <span class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(prof.name || 'UNKNOWN_SUBJECT')}</span>
                     ${isSec ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border border-[#ff4d5a] bg-[#4a0d13]/80 text-[#ff9aa2] uppercase shrink-0">SECRET</span>' : ''}
                   </div>
-                  <div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">ROLE // ${escapeHtml(prof.role || 'UNKNOWN')} // AFFIL // ${escapeHtml(prof.association || 'NONE')}</div>
+                  <div class="font-mono-tech text-[10px] tracking-widest ${isSec ? 'text-[#e05a65]' : 'text-[#397c8a]'} truncate mt-0.5">ROLE // ${escapeHtml(prof.role || 'UNKNOWN')} // AFFIL // ${escapeHtml(prof.association || 'NONE')}</div>
                 </div>
-                <span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">OPEN &gt;</span>
+                <span class="font-mono-tech text-[10px] ${isSec ? 'text-[#ff6b76]' : 'text-[#48d1e8]'} shrink-0">OPEN &gt;</span>
               </div>
             `;
           })
@@ -5204,11 +5613,14 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
       if (filesSubTab === 'LIST' || filesSubTab === 'LINKS') {
         const isLinksView = filesSubTab === 'LINKS';
         if (!isLinksView) {
-          const visibleLists = archiveLists.filter((lst) => {
-            if (!lst || lst.isLinksRegistry) return false;
-            if (!queryStr) return true;
-            return String(lst.name || lst.title || '').toLowerCase().includes(queryStr);
-          });
+          const visibleLists = sortWorkspaceItems(
+            archiveLists.filter((lst) => {
+              if (!lst || lst.isLinksRegistry) return false;
+              if (!queryStr) return true;
+              return String(lst.name || lst.title || '').toLowerCase().includes(queryStr);
+            }),
+            (lst) => lst.name || lst.title || ''
+          );
           if (recordCount) {
             recordCount.textContent = `${visibleLists.length} LIST${visibleLists.length === 1 ? '' : 'S'}`;
           }
@@ -5244,14 +5656,17 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
           return;
         }
         if (isLinksView) {
-          const visibleLinks = standaloneLinks.filter((lnk) => {
-            if (!lnk) return false;
-            if (!queryStr) return true;
-            return (
-              String(lnk.title || lnk.label || lnk.name || '').toLowerCase().includes(queryStr) ||
-              String(lnk.url || lnk.href || '').toLowerCase().includes(queryStr)
-            );
-          });
+          const visibleLinks = sortWorkspaceItems(
+            standaloneLinks.filter((lnk) => {
+              if (!lnk) return false;
+              if (!queryStr) return true;
+              return (
+                String(lnk.title || lnk.label || lnk.name || '').toLowerCase().includes(queryStr) ||
+                String(lnk.url || lnk.href || '').toLowerCase().includes(queryStr)
+              );
+            }),
+            (lnk) => lnk.title || lnk.label || lnk.name || ''
+          );
           if (recordCount) {
             recordCount.textContent = `${visibleLinks.length} LINK${visibleLinks.length === 1 ? '' : 'S'}`;
           }
@@ -5288,50 +5703,50 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
       }
         }
 
-      if (filesSubTab === 'SHARDS') {
-        const visibleShards = records.filter((r) => {
-          if (r.tab !== 'SHARDS' && !r.isDataShard) return false;
-          if (r.secret && !hasStaffPrivileges()) return false;
-          if (!queryStr) return true;
-          return (
-            String(r.title || '').toLowerCase().includes(queryStr) ||
-            String(r.content || '').toLowerCase().includes(queryStr)
-          );
-        });
-        if (recordCount) recordCount.textContent = `${visibleShards.length} DATASHARD${visibleShards.length === 1 ? '' : 'S'}`;
-        if (visibleShards.length === 0) {
+      if (filesSubTab === 'HIRED') {
+        const visibleHired = sortWorkspaceItems(
+          hiredPeople.filter((person) => {
+            if (!person) return false;
+            if (!queryStr) return true;
+            return (
+              String(person.name || '').toLowerCase().includes(queryStr) ||
+              String(person.description || '').toLowerCase().includes(queryStr) ||
+              String(person.ratePeriod || '').toLowerCase().includes(queryStr) ||
+              String(person.price ?? '').toLowerCase().includes(queryStr)
+            );
+          }),
+          (person) => person.name || ''
+        );
+        if (recordCount) recordCount.textContent = `${visibleHired.length} HIRED`;
+        if (visibleHired.length === 0) {
           itemsGrid.innerHTML = '';
-          emptyState.textContent = 'NO COMPILED DATASHARDS FOUND.';
+          emptyState.textContent = 'NO HIRED RECORDS.';
           emptyState.classList.remove('hidden');
           return;
         }
         emptyState.classList.add('hidden');
-        itemsGrid.innerHTML = visibleShards
-          .map((shard) => {
-            const isSec = Boolean(shard.secret);
-            const isLocked = Boolean(shard.encryptionPassword);
+        itemsGrid.innerHTML = visibleHired
+          .map((person) => {
+            const nameText = String(person.name || 'UNKNOWN_PERSON').toUpperCase();
+            const descText = String(person.description || '').trim();
+            const priceVal = Number(person.price);
+            const formattedPrice = Number.isFinite(priceVal) ? `${priceVal} EDDIES` : String(person.price || '0');
+            const periodText = String(person.ratePeriod || 'Hourly').toUpperCase();
             return `
-              <div data-open-shard-id="${escapeHtml(shard.id)}" class="archive-card ${isSec ? 'secret-card' : ''} ${selectedId === shard.id ? 'selected' : ''} justify-between">
+              <div data-open-hired-id="${escapeHtml(person.id)}" class="archive-card justify-between">
                 <div class="min-w-0 flex-1">
-                  <div class="flex items-center gap-2">
-                    <span class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(shard.title || 'DATASHARD')}</span>
-                    ${isLocked ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border border-[#48d1e8] bg-[#0a212b] text-[#7df9ff] uppercase shrink-0">ENCRYPTED</span>' : ''}
-                    ${isSec ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border border-[#ff4d5a] bg-[#4a0d13]/80 text-[#ff9aa2] uppercase shrink-0">SECRET</span>' : ''}
-                  </div>
-                  <div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">${escapeHtml(shard.subtitle || '')}</div>
+                  <div class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(nameText)}</div>
+                  ${descText ? `<div class="font-mono-tech text-[11px] text-[#9beaf7] truncate mt-0.5">${escapeHtml(descText)}</div>` : ''}
+                  <div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">PAY // ${escapeHtml(formattedPrice)} // ${escapeHtml(periodText)}</div>
                 </div>
-                <span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">${escapeHtml(shard.date || '')}</span>
+                <span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">OPEN &gt;</span>
               </div>
             `;
           })
           .join('');
-        itemsGrid.querySelectorAll('[data-open-shard-id]').forEach((card) => {
+        itemsGrid.querySelectorAll('[data-open-hired-id]').forEach((card) => {
           card.addEventListener('click', () => {
-            const shard = records.find((r) => String(r.id) === String(card.dataset.openShardId));
-            if (!shard) return;
-            selectedId = shard.id;
-            if (shard.encryptionPassword) openDatashardUnlockModal(shard);
-            else openReaderModal(shard);
+            openEditHiredPersonModal(card.dataset.openHiredId);
           });
         });
         return;
@@ -5339,19 +5754,23 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
 
       // Default: ARCHIVE sub-tab
       const prospectRestricted = isProspectAccount();
-      const visibleRecords = records.filter((r) => {
-        if (r.tab === 'SHARDS' || r.isDataShard) return false;
-        if (r.secret && !hasStaffPrivileges()) return false;
-        if (prospectRestricted && !r.prospectFriendly) return false;
-        if (!queryStr) return true;
-        return (
-          String(r.title || '').toLowerCase().includes(queryStr) ||
-          String(r.subtitle || '').toLowerCase().includes(queryStr) ||
-          String(r.content || '').toLowerCase().includes(queryStr)
-        );
-      });
+      const visibleRecords = sortWorkspaceItems(
+        records.filter((r) => {
+          if (r.tab === 'SHARDS' || r.isDataShard) return false;
+          if (r.secret && !hasStaffPrivileges()) return false;
+          if (prospectRestricted && !r.prospectFriendly) return false;
+          if (!queryStr) return true;
+          return (
+            String(r.title || '').toLowerCase().includes(queryStr) ||
+            String(r.subtitle || '').toLowerCase().includes(queryStr) ||
+            String(r.content || '').toLowerCase().includes(queryStr)
+          );
+        }),
+        (r) => r.title || ''
+      );
 
       if (recordCount) recordCount.textContent = `${visibleRecords.length} RECORD${visibleRecords.length === 1 ? '' : 'S'}`;
+
       if (visibleRecords.length === 0) {
         itemsGrid.innerHTML = '';
         emptyState.textContent = 'NO MATCHING DATA SHARDS FOUND IN CURRENT SECTOR.';
@@ -5365,27 +5784,65 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
           const isSec = Boolean(shard.secret);
           const isPf = Boolean(shard.prospectFriendly);
           return `
-            <div data-open-shard-id="${escapeHtml(shard.id)}" class="archive-card ${isSec ? 'secret-card' : ''} ${selectedId === shard.id ? 'selected' : ''} justify-between">
+            <div data-open-archive-id="${escapeHtml(shard.id)}" class="archive-card ${isSec ? 'secret-card' : ''} ${selectedId === shard.id ? 'selected' : ''} justify-between">
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2">
                   <span class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(shard.title || 'UNTITLED_SHARD')}</span>
-                  ${isPf ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border border-[#22c55e] bg-[#072113] text-[#86efac] uppercase shrink-0">PROSPECT FRIENDLY</span>' : ''}
                   ${isSec ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border border-[#ff4d5a] bg-[#4a0d13]/80 text-[#ff9aa2] uppercase shrink-0">SECRET</span>' : ''}
+                  ${isPf ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border border-[#22c55e] bg-[#072113] text-[#86efac] uppercase shrink-0">TIMOUN FRIENDLY</span>' : ''}
                 </div>
-                <div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">${escapeHtml(shard.subtitle || '')}</div>
+                <div class="font-mono-tech text-[10px] tracking-widest ${isSec ? 'text-[#e05a65]' : 'text-[#397c8a]'} truncate mt-0.5">${escapeHtml(shard.subtitle || '')}</div>
               </div>
-              <span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">${escapeHtml(shard.date || '')}</span>
+              <span class="font-mono-tech text-[10px] ${isSec ? 'text-[#ff6b76]' : 'text-[#48d1e8]'} shrink-0">${escapeHtml(shard.date || '')}</span>
             </div>
           `;
         })
         .join('');
 
-      itemsGrid.querySelectorAll('[data-open-shard-id]').forEach((card) => {
+      itemsGrid.querySelectorAll('[data-open-archive-id]').forEach((card) => {
         card.addEventListener('click', () => {
-          const shard = records.find((r) => String(r.id) === String(card.dataset.openShardId));
+          const shard = records.find((r) => String(r.id) === String(card.dataset.openArchiveId));
           if (!shard) return;
           selectedId = shard.id;
           openReaderModal(shard);
+        });
+      });
+    }
+
+    if (hiredAddPersonForm) {
+      hiredAddPersonForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nameVal = hiredPersonNameInput ? hiredPersonNameInput.value.trim() : '';
+        const descVal = hiredPersonDescriptionInput ? hiredPersonDescriptionInput.value.trim() : '';
+        const priceVal = hiredPersonPriceInput ? hiredPersonPriceInput.value.trim() : '';
+        const rateVal = hiredPersonRateSelect ? hiredPersonRateSelect.value : 'Hourly';
+        if (!nameVal) {
+          if (hiredAddPersonStatus) hiredAddPersonStatus.textContent = 'ENTER A PERSON NAME';
+          return;
+        }
+        if (priceVal === '' || Number.isNaN(Number(priceVal)) || Number(priceVal) < 0) {
+          if (hiredAddPersonStatus) hiredAddPersonStatus.textContent = 'ENTER A VALID PRICE';
+          return;
+        }
+        const nowMs = Date.now();
+        const newHiredEntry = {
+          id: `hired-${nowMs}-${Math.random().toString(36).slice(2, 6)}`,
+          name: nameVal.toUpperCase(),
+          description: descVal,
+          price: Number(priceVal),
+          ratePeriod: rateVal || 'Hourly',
+          addedBy: currentUser,
+          createdAt: nowMs
+        };
+        hiredPeople = [newHiredEntry, ...hiredPeople];
+        closeHiredAddPersonModal();
+        renderWorkspace();
+        await saveListToCloud({
+          id: 'hired_people_registry',
+          name: 'HIRED_PEOPLE_REGISTRY',
+          isHiredRegistry: true,
+          people: hiredPeople,
+          updatedAt: nowMs
         });
       });
     }
@@ -5564,14 +6021,16 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
             const rawDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
             const registryDoc = rawDocs.find((d) => d.id === 'standalone_links_registry' || d.isLinksRegistry);
             standaloneLinks = registryDoc && Array.isArray(registryDoc.links) ? registryDoc.links : [];
+            const hiredDoc = rawDocs.find((d) => d.id === 'hired_people_registry' || d.isHiredRegistry);
+            hiredPeople = hiredDoc && Array.isArray(hiredDoc.people) ? hiredDoc.people : [];
             archiveLists = rawDocs
-              .filter((d) => d.id !== 'standalone_links_registry' && !d.isLinksRegistry)
+              .filter((d) => d.id !== 'standalone_links_registry' && !d.isLinksRegistry && d.id !== 'hired_people_registry' && !d.isHiredRegistry)
               .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             if (activeListId) {
               const updated = archiveLists.find((l) => String(l.id) === String(activeListId));
               if (updated) renderListBoardColumns(updated);
             }
-            if (activeTab === 'FILES' && (filesSubTab === 'LIST' || filesSubTab === 'LINKS')) renderWorkspace();
+            if (activeTab === 'FILES' && (filesSubTab === 'LIST' || filesSubTab === 'LINKS' || filesSubTab === 'HIRED')) renderWorkspace();
           })
         );
       }
@@ -5964,7 +6423,9 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
           lightboxModal,
           accountModal,
           editListPersonModal,
+          editHiredPersonModal,
           addListPersonModal,
+          hiredAddPersonModal,
           listBoardModal,
           newListModal,
           newLinkModal,
