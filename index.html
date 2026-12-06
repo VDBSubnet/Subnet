@@ -1372,7 +1372,7 @@
       </div>
       <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
         <button id="cancel-send-pm-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white">CANCEL</button>
-        <button type="submit" class="cp-btn text-xs py-1.5 px-5">SEND PM</button>
+        <button type="submit" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase cursor-pointer">SEND PM</button>
       </div>
     </form>
   </div>
@@ -5048,9 +5048,31 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
         sendPmModal.classList.remove('hidden');
       });
     }
-    if (closeSendPmBtn && sendPmModal) sendPmModal.addEventListener('click', () => sendPmModal.classList.add('hidden'));
-    if (cancelSendPmBtn && sendPmModal) cancelSendPmBtn.addEventListener('click', () => sendPmModal.classList.add('hidden'));
+    if (closeSendPmBtn && sendPmModal) {
+      closeSendPmBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        sendPmModal.classList.add('hidden');
+      });
+    }
+    if (cancelSendPmBtn && sendPmModal) {
+      cancelSendPmBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        sendPmModal.classList.add('hidden');
+      });
+    }
+    if (sendPmModal) {
+      sendPmModal.addEventListener('mousedown', (e) => {
+        if (e.target === sendPmModal) sendPmModal.classList.add('hidden');
+      });
+    }
+    if (pmToSelect) {
+      pmToSelect.addEventListener('mousedown', (e) => e.stopPropagation());
+      pmToSelect.addEventListener('click', (e) => e.stopPropagation());
+    }
     if (privateMessageForm) {
+      privateMessageForm.addEventListener('mousedown', (e) => e.stopPropagation());
       privateMessageForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const toVal = pmToSelect ? pmToSelect.value.trim().toUpperCase() : '';
