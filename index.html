@@ -624,25 +624,21 @@
           </div>
         </button>
 
-        <a
-          href="https://vdbsubnet.github.io/VirtualMap/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="nav-module text-left no-underline"
-        >
+        <button id="meetings-nav-btn" type="button" class="nav-module text-left">
           <div class="icon-bracket">
             <span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
             <svg class="w-6 h-6 text-[#48d1e8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <polygon points="3,6 9,3 15,6 21,3 21,18 15,21 9,18 3,21" fill="rgba(72,209,232,0.14)" />
-              <line x1="9" y1="3" x2="9" y2="18" />
-              <line x1="15" y1="6" x2="15" y2="21" />
+              <rect x="3" y="5" width="18" height="15" rx="1" fill="rgba(72,209,232,0.14)" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <line x1="8" y1="3" x2="8" y2="7" />
+              <line x1="16" y1="3" x2="16" y2="7" />
             </svg>
           </div>
           <div class="min-w-0 flex-1">
-            <div class="font-hud font-bold text-base sm:text-lg tracking-[0.14em] text-[#7df9ff] leading-none truncate">VIRTUAL MAP</div>
-            <div class="font-mono-tech text-[9px] tracking-widest text-[#397c8a] mt-1 truncate">GRID // VDB_MAP</div>
+            <div class="font-hud font-bold text-base sm:text-lg tracking-[0.14em] text-[#7df9ff] leading-none truncate">MEETINGS</div>
+            <div class="font-mono-tech text-[9px] tracking-widest text-[#397c8a] mt-1 truncate">SUMMIT // SCHEDULE</div>
           </div>
-        </a>
+        </button>
       </div>
 
       <div class="relative mt-2.5 flex items-center justify-between border-b border-[#1c5461] pb-1.5">
@@ -710,6 +706,20 @@
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
             </svg>
           </button>
+          <a
+            href="https://vdbsubnet.github.io/VirtualMap/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Virtual Map"
+            aria-label="Virtual Map"
+            class="font-mono-tech text-[10px] px-2 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-colors flex items-center justify-center no-underline"
+          >
+            <svg class="w-3.5 h-3.5 text-[#48d1e8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="2 6 9 3 15 6 22 3 22 18 15 21 9 18 2 21 2 6" />
+              <line x1="9" y1="3" x2="9" y2="18" />
+              <line x1="15" y1="6" x2="15" y2="21" />
+            </svg>
+          </a>
           <button
             id="logout-btn"
             type="button"
@@ -749,6 +759,9 @@
               </button>
               <button id="new-profile-btn" type="button" class="hidden font-mono-tech text-xs px-3 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-all tracking-wider">
                 + NEW_PROFILE
+              </button>
+              <button id="new-assignment-btn" type="button" class="hidden font-mono-tech text-xs px-3 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-all tracking-wider">
+                + New_Assignment
               </button>
               <button id="new-list-btn" type="button" class="hidden font-mono-tech text-xs px-3 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-all tracking-wider">
                 + NEW_LIST
@@ -870,6 +883,9 @@
               </button>
               <button id="files-subtab-profiles-btn" type="button" class="w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer">
                 PROFILES
+              </button>
+              <button id="files-subtab-assignments-btn" type="button" class="w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer">
+                ASSIGNMENTS
               </button>
               <button id="files-subtab-list-btn" type="button" class="w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer">
                 LIST
@@ -1200,21 +1216,25 @@
           <span id="manage-member-name" class="font-bold tracking-wider">OPERATIVE</span>
           <span id="manage-member-tier" class="text-[10px] tracking-widest text-[#397c8a]">STANDARD</span>
         </div>
-        <div>
-          <label for="manage-member-role-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ROLE TITLE</label>
-          <input id="manage-member-role-input" type="text" placeholder="ACTIVE_OPERATIVE" class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
-        </div>
-        <div id="manage-prospect-wrap" class="pt-1">
+        <div id="manage-prospect-wrap" class="pt-1 flex flex-col gap-2">
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-            <input id="manage-prospect-input" type="checkbox" class="w-4 h-4 accent-[#4ade80] bg-[#040c10] border border-[#236978] cursor-pointer" />
-            <span class="font-mono-tech text-[11px] text-[#86efac] tracking-widest uppercase">TIMOUN</span>
+            <input id="manage-lieutenant-input" type="checkbox" class="w-4 h-4 accent-[#fb923c] bg-[#040c10] border border-[#236978] cursor-pointer" />
+            <span class="font-mono-tech text-[11px] text-[#fdba74] tracking-widest uppercase">LAPLAS (LIEUTENANT)</span>
+          </label>
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="manage-agent-input" type="checkbox" class="w-4 h-4 accent-[#48d1e8] bg-[#040c10] border border-[#236978] cursor-pointer" />
+            <span class="font-mono-tech text-[11px] text-[#7df9ff] tracking-widest uppercase">AGENTS</span>
+          </label>
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="manage-initiate-input" type="checkbox" class="w-4 h-4 accent-[#4ade80] bg-[#040c10] border border-[#236978] cursor-pointer" />
+            <span class="font-mono-tech text-[11px] text-[#86efac] tracking-widest uppercase">INITIATE</span>
+          </label>
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="manage-hang-around-input" type="checkbox" class="w-4 h-4 accent-[#2dd4bf] bg-[#040c10] border border-[#236978] cursor-pointer" />
+            <span class="font-mono-tech text-[11px] text-[#5eead4] tracking-widest uppercase">GRENN (HANGAROUND)</span>
           </label>
         </div>
         <div id="manage-moderator-wrap" class="hidden pt-1 flex flex-col gap-2">
-          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-            <input id="manage-moderator-input" type="checkbox" class="w-4 h-4 accent-[#48d1e8] bg-[#040c10] border border-[#236978] cursor-pointer" />
-            <span class="font-mono-tech text-[11px] text-[#7df9ff] tracking-widest uppercase">MODERATOR (OTORITE)</span>
-          </label>
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
             <input id="manage-secret-moderator-input" type="checkbox" class="w-4 h-4 accent-[#48d1e8] bg-[#040c10] border border-[#236978] cursor-pointer" />
             <span class="font-mono-tech text-[11px] text-[#7df9ff] tracking-widest uppercase">SECRET MODERATION</span>
@@ -1335,7 +1355,8 @@
         </div>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="accept-hang-around-req-btn" type="button" class="font-mono-tech text-xs px-3 py-1.5 border border-[#14b8a6] bg-[#042f2e]/90 text-[#5eead4] hover:bg-[#115e59] hover:text-white transition-colors uppercase tracking-wider">Accept Grenn (Hangaround)</button>
           <button id="accept-prospect-req-btn" type="button" class="font-mono-tech text-xs px-3 py-1.5 border border-[#48d1e8] bg-[#0e2e38]/90 text-[#7df9ff] hover:bg-[#184c5c] hover:text-white transition-colors uppercase tracking-wider">Accept Timoun</button>
           <button id="accept-member-req-btn" type="button" class="cp-btn text-xs py-1.5 px-3">Accept Member</button>
         </div>
@@ -1524,6 +1545,40 @@
       <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
         <button id="cancel-profile-editor-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button>
         <button id="profile-editor-submit-btn" type="submit" class="cp-btn text-xs py-1.5 px-5 uppercase tracking-wider">CREATE PROFILE</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- New Assignment Overlay Modal -->
+  <div id="new-assignment-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <form id="new-assignment-form" class="w-full max-w-xl border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col max-h-[88vh] hud-enter" autocomplete="off">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
+        <div>
+          <div class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">SYS.ASSIGNMENTS // DISPATCH_DIRECTIVE</div>
+          <h2 class="font-hud font-bold text-xl tracking-wider text-[#7df9ff]">NEW ASSIGNMENT</h2>
+        </div>
+        <button id="close-new-assignment-btn" type="button" class="font-mono-tech text-xs px-2.5 py-1 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76]">[X]</button>
+      </div>
+      <div class="p-5 overflow-y-auto cp-scroll flex-1 flex flex-col gap-3.5">
+        <div>
+          <label for="assignment-title-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ASSIGNMENT TITLE</label>
+          <input id="assignment-title-input" type="text" required placeholder="ENTER ASSIGNMENT TITLE..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+        </div>
+        <div>
+          <label for="assignment-assignee-select" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ASSIGNED TO</label>
+          <select id="assignment-assignee-select" class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]">
+            <option value="General">General</option>
+          </select>
+        </div>
+        <div>
+          <label for="assignment-description-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ASSIGNMENT DESCRIPTION</label>
+          <textarea id="assignment-description-input" rows="5" required placeholder="ENTER ASSIGNMENT DESCRIPTION..." class="w-full bg-[#040c10] border border-[#236978] p-3 font-mono-tech text-xs text-[#9beaf7] outline-none focus:border-[#48d1e8]"></textarea>
+        </div>
+        <div id="new-assignment-status" class="font-mono-tech text-[10px] tracking-widest text-[#ff6b76] min-h-4 uppercase"></div>
+      </div>
+      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
+        <button id="cancel-new-assignment-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button>
+        <button type="submit" class="cp-btn text-xs py-1.5 px-5 uppercase tracking-wider">CREATE ASSIGNMENT</button>
       </div>
     </form>
   </div>
@@ -1966,6 +2021,7 @@
 
     let records = [];
     let profiles = [];
+    let assignments = [];
     let archiveLists = [];
     let standaloneLinks = [];
     let hiredPeople = [];
@@ -1997,6 +2053,7 @@
     let isRequestReaderMaxed = false;
     let editingShardId = null;
     let editingProfileId = null;
+    let editingAssignmentId = null;
     let activeProfileId = null;
     let activeListId = null;
     let listBoardSection = 'ENTRIES';
@@ -2007,6 +2064,7 @@
     let draftDataShardItems = [];
     let activeDataShardPickerKind = null;
     let activeShardId = null;
+    let activeAssignmentId = null;
     let dismissedNotificationKeys = new Set();
     let firestoreUnsubscribers = [];
     let globalSettingsUnsubscriber = null;
@@ -2150,6 +2208,7 @@
     const closeManageAccountReqBtn = document.getElementById('close-manage-account-req-btn');
     const manageAccountReqName = document.getElementById('manage-account-req-name');
     const manageAccountReqRole = document.getElementById('manage-account-req-role');
+    const acceptHangAroundReqBtn = document.getElementById('accept-hang-around-req-btn');
     const acceptProspectReqBtn = document.getElementById('accept-prospect-req-btn');
     const acceptMemberReqBtn = document.getElementById('accept-member-req-btn');
     const denyAccountReqBtn = document.getElementById('deny-account-req-btn');
@@ -2180,6 +2239,13 @@
     const recordCount = document.getElementById('record-count');
     const searchInput = document.getElementById('search-input');
     const navModules = document.querySelectorAll('.nav-module[data-tab]');
+    const meetingsNavBtn = document.getElementById('meetings-nav-btn');
+
+    if (meetingsNavBtn) {
+      meetingsNavBtn.addEventListener('click', () => {
+        window.open('https://rabbitholemalice.github.io/Schedular/', '_blank', 'noopener,noreferrer');
+      });
+    }
 
     const notificationsBtn = document.getElementById('notifications-btn');
     const notificationsBadge = document.getElementById('notifications-badge');
@@ -2264,8 +2330,12 @@
     const manageMemberRoleInput = document.getElementById('manage-member-role-input');
     const manageProspectWrap = document.getElementById('manage-prospect-wrap');
     const manageProspectInput = document.getElementById('manage-prospect-input');
+    const manageAgentInput = document.getElementById('manage-agent-input');
+    const manageInitiateInput = document.getElementById('manage-initiate-input');
+    const manageHangAroundInput = document.getElementById('manage-hang-around-input');
     const manageModeratorWrap = document.getElementById('manage-moderator-wrap');
     const manageModeratorInput = document.getElementById('manage-moderator-input');
+    const manageLieutenantInput = document.querySelector('#manage-prospect-wrap #manage-lieutenant-input') || document.getElementById('manage-lieutenant-input');
     const manageSecretModeratorInput = document.getElementById('manage-secret-moderator-input');
     const manageMemberStatus = document.getElementById('manage-member-status');
     const manageDeleteUserBtn = document.querySelector('#manage-member-modal #manage-delete-user-btn') || document.getElementById('manage-delete-user-btn');
@@ -2284,11 +2354,13 @@
     const filesSidebar = document.getElementById('files-sidebar');
     const filesSubtabArchiveBtn = document.getElementById('files-subtab-archive-btn');
     const filesSubtabProfilesBtn = document.getElementById('files-subtab-profiles-btn');
+    const filesSubtabAssignmentsBtn = document.getElementById('files-subtab-assignments-btn');
     const filesSubtabListBtn = document.getElementById('files-subtab-list-btn');
     const filesSubtabHiredBtn = document.getElementById('files-subtab-hired-btn');
     const filesSubtabLinksBtn = document.getElementById('files-subtab-links-btn');
     const filesSubtabShardsBtn = document.getElementById('files-subtab-shards-btn');
     const newProfileBtn = document.getElementById('new-profile-btn');
+    const newAssignmentBtn = document.getElementById('new-assignment-btn');
     const newListBtn = document.getElementById('new-list-btn');
     const hiredAddPersonBtn = document.getElementById('hired-add-person-btn');
     const newLinkBtn = document.getElementById('new-link-btn');
@@ -2661,12 +2733,16 @@ const makeDataShardModal = document.getElementById('make-data-shard-modal');
       });
     }
 
-    function openReaderModal(shard) {
+    function openReaderModal(shard, options = {}) {
       if (!shard || !readerModal) return;
-      activeShardId = shard.id;
+      const isAssignment = Boolean(options.isAssignment);
+      activeShardId = isAssignment ? null : shard.id;
+      activeAssignmentId = isAssignment ? shard.id : null;
       const isSecret = Boolean(shard.secret);
       const isProspectFriendly = Boolean(shard.prospectFriendly);
-      const canEditOrDelete = hasStaffPrivileges();
+      const canEditOrDelete = isAssignment ? canCreateAssignment() : hasStaffPrivileges();
+      const leftActionGroup = modalEditBtn ? modalEditBtn.parentElement : null;
+      const rightActionGroup = modalCopyBtn ? modalCopyBtn.parentElement : null;
 
       if (readerModalBox) {
         readerModalBox.className = isSecret
@@ -2687,7 +2763,11 @@ const makeDataShardModal = document.getElementById('make-data-shard-modal');
         modalMetaTop.className = isSecret
           ? 'font-mono-tech text-[10px] tracking-[0.2em] text-[#ff6b76] uppercase'
           : 'font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8] uppercase';
-        modalMetaTop.textContent = isSecret ? 'CLASSIFIED_SHARD // EYES_ONLY' : 'DATASHARD // DECRYPTED';
+        modalMetaTop.textContent = isAssignment
+          ? 'DIRECTIVE_SHARD // ASSIGNMENT'
+          : isSecret
+          ? 'CLASSIFIED_SHARD // EYES_ONLY'
+          : 'DATASHARD // DECRYPTED';
       }
       if (modalTitle) {
         modalTitle.className = isSecret
@@ -2696,6 +2776,7 @@ const makeDataShardModal = document.getElementById('make-data-shard-modal');
         modalTitle.textContent = shard.title || 'UNTITLED_SHARD';
       }
       if (closeReaderBtn) {
+        closeReaderBtn.textContent = isAssignment ? '[X]' : '[X] CLOSE';
         closeReaderBtn.className = isSecret
           ? 'font-mono-tech text-xs px-3 py-1.5 border border-[#7a2028] bg-[#26080c]/80 text-[#ff9aa2] hover:border-[#ff4d5a] hover:text-white transition-colors shrink-0'
           : 'font-mono-tech text-xs px-3 py-1.5 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76] transition-colors shrink-0';
@@ -2763,14 +2844,31 @@ const makeDataShardModal = document.getElementById('make-data-shard-modal');
         } transition-colors`;
       }
       if (modalDeleteBtn) modalDeleteBtn.classList.toggle('hidden', !canEditOrDelete);
+      if (isAssignment && leftActionGroup && rightActionGroup && modalEditBtn && modalDeleteBtn) {
+        if (leftActionGroup.contains(modalEditBtn)) leftActionGroup.removeChild(modalEditBtn);
+        if (leftActionGroup.contains(modalDeleteBtn)) leftActionGroup.removeChild(modalDeleteBtn);
+        if (rightActionGroup.contains(modalEditBtn)) rightActionGroup.removeChild(modalEditBtn);
+        if (rightActionGroup.contains(modalDeleteBtn)) rightActionGroup.removeChild(modalDeleteBtn);
+        rightActionGroup.appendChild(modalEditBtn);
+        rightActionGroup.appendChild(modalDeleteBtn);
+      } else if (leftActionGroup && rightActionGroup && modalEditBtn && modalDeleteBtn) {
+        if (rightActionGroup.contains(modalEditBtn)) rightActionGroup.removeChild(modalEditBtn);
+        if (rightActionGroup.contains(modalDeleteBtn)) rightActionGroup.removeChild(modalDeleteBtn);
+        if (!leftActionGroup.contains(modalDeleteBtn)) leftActionGroup.appendChild(modalDeleteBtn);
+        if (!leftActionGroup.contains(modalEditBtn)) leftActionGroup.appendChild(modalEditBtn);
+      }
       if (modalOpenTempLinkBtn) modalOpenTempLinkBtn.classList.add('hidden');
       if (modalCopyBtn) {
-        modalCopyBtn.className = isSecret
-          ? 'font-mono-tech text-xs py-1.5 px-4 border border-[#ff4d5a] bg-[#4a0d13]/80 text-[#ff9aa2] hover:bg-[#6e171e] hover:text-white transition-colors uppercase tracking-widest cursor-pointer'
-          : 'cp-btn text-xs py-1.5 px-4';
+        modalCopyBtn.classList.toggle('hidden', isAssignment);
+        modalCopyBtn.className = `${isAssignment ? 'hidden ' : ''} ${
+          isSecret
+            ? 'font-mono-tech text-xs py-1.5 px-4 border border-[#ff4d5a] bg-[#4a0d13]/80 text-[#ff9aa2] hover:bg-[#6e171e] hover:text-white transition-colors uppercase tracking-widest cursor-pointer'
+            : 'cp-btn text-xs py-1.5 px-4'
+        }`.trim();
       }
       if (copyFeedback) {
-        copyFeedback.className = `font-mono-tech text-[10px] ${isSecret ? 'text-[#ff9aa2]' : 'text-[#7df9ff]'} tracking-widest opacity-0 transition-opacity`;
+        copyFeedback.classList.toggle('hidden', isAssignment);
+        copyFeedback.className = `${isAssignment ? 'hidden ' : ''}font-mono-tech text-[10px] ${isSecret ? 'text-[#ff9aa2]' : 'text-[#7df9ff]'} tracking-widest opacity-0 transition-opacity`;
       }
 
       readerModal.classList.remove('hidden');
@@ -2778,6 +2876,7 @@ const makeDataShardModal = document.getElementById('make-data-shard-modal');
 
     function closeReaderModal() {
       activeShardId = null;
+      activeAssignmentId = null;
       if (modalImageWrap) modalImageWrap.classList.add('hidden');
       if (modalImagesList) modalImagesList.innerHTML = '';
       if (readerModal) readerModal.classList.add('hidden');
@@ -2792,6 +2891,13 @@ const makeDataShardModal = document.getElementById('make-data-shard-modal');
 
     if (modalEditBtn) {
       modalEditBtn.addEventListener('click', () => {
+        if (activeAssignmentId && canCreateAssignment()) {
+          const assignmentToEdit = assignments.find((a) => String(a.id) === String(activeAssignmentId));
+          if (!assignmentToEdit) return;
+          closeReaderModal();
+          openNewAssignmentModal(assignmentToEdit);
+          return;
+        }
         if (!activeShardId || !hasStaffPrivileges()) return;
         const shardToEdit = records.find((r) => r.id === activeShardId);
         if (!shardToEdit) return;
@@ -2802,6 +2908,14 @@ const makeDataShardModal = document.getElementById('make-data-shard-modal');
 
     if (modalDeleteBtn) {
       modalDeleteBtn.addEventListener('click', async () => {
+        if (activeAssignmentId && canCreateAssignment()) {
+          const targetAssignmentId = activeAssignmentId;
+          assignments = assignments.filter((a) => String(a.id) !== String(targetAssignmentId));
+          closeReaderModal();
+          renderWorkspace();
+          await deleteListFromCloud(targetAssignmentId);
+          return;
+        }
         if (!activeShardId || !hasStaffPrivileges()) return;
         const targetId = activeShardId;
         records = records.filter((r) => r.id !== targetId);
@@ -3260,18 +3374,21 @@ const makeDataShardModal = document.getElementById('make-data-shard-modal');
       await deleteAccountRequestFromCloud(req.id);
       if (decision === 'DENY') return;
 
+      const isHangAround = decision === 'HANG_AROUND';
       const isProspect = decision === 'PROSPECT';
       const upperUser = String(req.username || 'OPERATIVE').trim().toUpperCase();
       const roleTitle = String(req.role || 'ACTIVE_OPERATIVE').trim().toUpperCase();
       const accId = `acc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
       const nowTs = Date.now();
+      const resolvedAccountType = isHangAround ? 'HANG_AROUND' : isProspect ? 'PROSPECT' : 'MEMBER';
 
       const approvedAcc = {
         id: accId,
         username: upperUser,
         password: req.password || '',
         role: roleTitle,
-        accountType: isProspect ? 'PROSPECT' : 'MEMBER',
+        accountType: resolvedAccountType,
+        isHangAround,
         isProspect,
         isModerator: false,
         isLeadership: false,
@@ -3286,7 +3403,8 @@ const makeDataShardModal = document.getElementById('make-data-shard-modal');
         username: upperUser,
         name: upperUser,
         role: roleTitle,
-        accountType: isProspect ? 'PROSPECT' : 'MEMBER',
+        accountType: resolvedAccountType,
+        isHangAround,
         isProspect,
         isModerator: false,
         isLeadership: false,
@@ -3403,6 +3521,11 @@ const makeDataShardModal = document.getElementById('make-data-shard-modal');
     if (manageAccountRequestModal) {
       manageAccountRequestModal.addEventListener('click', (e) => {
         if (e.target === manageAccountRequestModal) closeManageAccountRequestModal();
+      });
+    }
+    if (acceptHangAroundReqBtn) {
+      acceptHangAroundReqBtn.addEventListener('click', () => {
+        if (managingAccountRequestId) void resolveAccountRequest(managingAccountRequestId, 'HANG_AROUND');
       });
     }
     if (acceptProspectReqBtn) {
@@ -3555,21 +3678,153 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
       });
     }
 
-    const profileEditorModal = document.getElementById('profile-editor-modal');
-    const profileEditorForm = document.getElementById('profile-editor-form');
-    const profileEditorMeta = document.getElementById('profile-editor-meta');
-    const profileEditorTitle = document.getElementById('profile-editor-title');
-    const profileEditorSubmitBtn = document.getElementById('profile-editor-submit-btn');
-    const profileEditorStatus = document.getElementById('profile-editor-status');
-    const profileNameInput = document.getElementById('profile-name-input');
-    const profileAssociationInput = document.getElementById('profile-association-input');
-    const profileRoleInput = document.getElementById('profile-role-input');
-    const profileDescriptionInput = document.getElementById('profile-description-input');
-    const profilePhotoUrlInput = document.getElementById('profile-photo-url-input');
-    const profileSecretWrap = document.getElementById('profile-secret-wrap');
-    const profileSecretInput = document.getElementById('profile-secret-input');
-    const closeProfileEditorBtn = document.getElementById('close-profile-editor-btn');
-    const cancelProfileEditorBtn = document.getElementById('cancel-profile-editor-btn');
+    const newAssignmentModal = document.getElementById('new-assignment-modal');
+    const newAssignmentForm = document.getElementById('new-assignment-form');
+    const closeNewAssignmentBtn = document.getElementById('close-new-assignment-btn');
+    const cancelNewAssignmentBtn = document.getElementById('cancel-new-assignment-btn');
+    const assignmentTitleInput = document.getElementById('assignment-title-input');
+    const assignmentAssigneeSelect = document.getElementById('assignment-assignee-select');
+    const assignmentDescriptionInput = document.getElementById('assignment-description-input');
+    const newAssignmentStatus = document.getElementById('new-assignment-status');
+
+    function canCreateAssignment() {
+      return hasStaffPrivileges();
+    }
+
+    function populateAssignmentRosterSelect() {
+      if (!assignmentAssigneeSelect) return;
+      const names = new Set();
+      rosterMembers.forEach((m) => {
+        const u = String(m.username || m.name || '').trim().toUpperCase();
+        if (u) names.add(u);
+      });
+      approvedAccounts.forEach((a) => {
+        const u = String(a.username || '').trim().toUpperCase();
+        if (u) names.add(u);
+      });
+      assignmentAssigneeSelect.innerHTML = `<option value="General">General</option>` +
+        Array.from(names)
+          .sort()
+          .map((u) => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`)
+          .join('');
+    }
+
+    function openNewAssignmentModal(existingAssignment = null) {
+      if (!newAssignmentModal || !canCreateAssignment()) return;
+      editingAssignmentId = existingAssignment ? existingAssignment.id : null;
+      const modalTitleEl = newAssignmentModal.querySelector('h2');
+      const modalSubmitEl = newAssignmentForm ? newAssignmentForm.querySelector('button[type="submit"]') : null;
+      if (modalTitleEl) modalTitleEl.textContent = editingAssignmentId ? 'EDIT ASSIGNMENT' : 'NEW ASSIGNMENT';
+      if (modalSubmitEl) modalSubmitEl.textContent = editingAssignmentId ? 'SAVE ASSIGNMENT' : 'CREATE ASSIGNMENT';
+      if (assignmentTitleInput) assignmentTitleInput.value = existingAssignment ? existingAssignment.title || '' : '';
+      populateAssignmentRosterSelect();
+      const targetAssignee = existingAssignment && existingAssignment.assignee ? existingAssignment.assignee : 'General';
+      if (assignmentAssigneeSelect) {
+        if (!Array.from(assignmentAssigneeSelect.options).some((opt) => opt.value === targetAssignee)) {
+          const extraOpt = document.createElement('option');
+          extraOpt.value = targetAssignee;
+          extraOpt.textContent = targetAssignee;
+          assignmentAssigneeSelect.appendChild(extraOpt);
+        }
+        assignmentAssigneeSelect.value = targetAssignee;
+      }
+      if (assignmentDescriptionInput) assignmentDescriptionInput.value = existingAssignment ? existingAssignment.description || '' : '';
+      if (newAssignmentStatus) newAssignmentStatus.textContent = '';
+      newAssignmentModal.classList.remove('hidden');
+      if (assignmentTitleInput) assignmentTitleInput.focus();
+    }
+
+    function closeNewAssignmentModal() {
+      editingAssignmentId = null;
+      if (newAssignmentStatus) newAssignmentStatus.textContent = '';
+      if (newAssignmentModal) newAssignmentModal.classList.add('hidden');
+    }
+
+    if (newAssignmentBtn) newAssignmentBtn.addEventListener('click', () => openNewAssignmentModal(null));
+    if (closeNewAssignmentBtn) closeNewAssignmentBtn.addEventListener('click', closeNewAssignmentModal);
+    if (cancelNewAssignmentBtn) cancelNewAssignmentBtn.addEventListener('click', closeNewAssignmentModal);
+    if (newAssignmentModal) {
+      newAssignmentModal.addEventListener('click', (e) => {
+        if (e.target === newAssignmentModal) closeNewAssignmentModal();
+      });
+    }
+    if (newAssignmentForm) {
+      newAssignmentForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!canCreateAssignment()) return;
+        const titleVal = assignmentTitleInput ? assignmentTitleInput.value.trim() : '';
+        const assigneeVal = (assignmentAssigneeSelect ? assignmentAssigneeSelect.value.trim() : '') || 'General';
+        const descVal = assignmentDescriptionInput ? assignmentDescriptionInput.value.trim() : '';
+        if (!titleVal || !descVal) {
+          if (newAssignmentStatus) newAssignmentStatus.textContent = 'TITLE AND DESCRIPTION ARE REQUIRED';
+          return;
+        }
+        const nowTs = Date.now();
+        const normalizedAssignee = assigneeVal.toLowerCase() === 'general' ? 'General' : assigneeVal.toUpperCase();
+
+        if (editingAssignmentId) {
+          const existing = assignments.find((a) => String(a.id) === String(editingAssignmentId));
+          if (!existing) return;
+          const previousAssignee = existing.assignee || 'General';
+          const updatedAssignment = {
+            ...existing,
+            title: titleVal.toUpperCase(),
+            assignee: normalizedAssignee,
+            description: descVal,
+            updatedAt: nowTs
+          };
+          assignments = assignments.map((a) => (String(a.id) === String(existing.id) ? updatedAssignment : a));
+          closeNewAssignmentModal();
+          renderWorkspace();
+
+          const cloudWrites = [saveListToCloud(updatedAssignment)];
+          if (normalizedAssignee !== 'General' && normalizedAssignee !== previousAssignee) {
+            const notifObj = {
+              id: `notif-${nowTs}-${Math.random().toString(36).slice(2, 6)}`,
+              recipient: normalizedAssignee,
+              requestTitle: `ASSIGNMENT // ${updatedAssignment.title}`,
+              status: 'ASSIGNED',
+              actor: currentUser,
+              createdAt: nowTs
+            };
+            userNotifications = [notifObj, ...userNotifications];
+            updateNotificationsBadge();
+            cloudWrites.push(saveUserNotificationToCloud(notifObj));
+          }
+          await Promise.all(cloudWrites);
+          return;
+        }
+
+        const newAssignment = {
+          id: `assign-${nowTs}-${Math.random().toString(36).slice(2, 6)}`,
+          title: titleVal.toUpperCase(),
+          assignee: normalizedAssignee,
+          description: descVal,
+          assignedBy: currentUser,
+          createdAt: nowTs
+        };
+
+        assignments = [newAssignment, ...assignments];
+        closeNewAssignmentModal();
+        renderWorkspace();
+
+        const cloudWrites = [saveListToCloud(newAssignment)];
+        if (normalizedAssignee !== 'General') {
+          const notifObj = {
+            id: `notif-${nowTs}-${Math.random().toString(36).slice(2, 6)}`,
+            recipient: normalizedAssignee,
+            requestTitle: `ASSIGNMENT // ${newAssignment.title}`,
+            status: 'ASSIGNED',
+            actor: currentUser,
+            createdAt: nowTs
+          };
+          userNotifications = [notifObj, ...userNotifications];
+          updateNotificationsBadge();
+          cloudWrites.push(saveUserNotificationToCloud(notifObj));
+        }
+        await Promise.all(cloudWrites);
+      });
+    }
 
     const profileReaderModal = document.getElementById('profile-reader-modal');
     const profileReaderBox = document.getElementById('profile-reader-box');
@@ -3666,6 +3921,22 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
     const editListPersonRenewalBtn = document.getElementById('edit-list-person-renewal-btn');
     const editListPersonDeleteBtn = document.getElementById('edit-list-person-delete-btn');
     const editListPersonStatus = document.getElementById('edit-list-person-status');
+
+    const profileEditorModal = document.getElementById('profile-editor-modal');
+    const profileEditorForm = document.getElementById('profile-editor-form');
+    const profileEditorMeta = document.getElementById('profile-editor-meta');
+    const profileEditorTitle = document.getElementById('profile-editor-title');
+    const closeProfileEditorBtn = document.getElementById('close-profile-editor-btn');
+    const cancelProfileEditorBtn = document.getElementById('cancel-profile-editor-btn');
+    const profileEditorSubmitBtn = document.getElementById('profile-editor-submit-btn');
+    const profileNameInput = document.getElementById('profile-name-input');
+    const profileAssociationInput = document.getElementById('profile-association-input');
+    const profileRoleInput = document.getElementById('profile-role-input');
+    const profilePhotoUrlInput = document.getElementById('profile-photo-url-input');
+    const profileDescriptionInput = document.getElementById('profile-description-input');
+    const profileSecretWrap = document.getElementById('profile-secret-wrap');
+    const profileSecretInput = document.getElementById('profile-secret-input');
+    const profileEditorStatus = document.getElementById('profile-editor-status');
 
     let editingListPersonId = null;
     let editingListPersonColumn = null;
@@ -4372,16 +4643,22 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
     }
 
     function hasStaffPrivileges() {
-      return isAdminAccount() || currentRoleType === 'MODERATOR' || currentRoleType === 'LEADERSHIP' || currentRoleType === 'SECRET_MODERATOR';
+      return (
+        isAdminAccount() ||
+        currentRoleType === 'MODERATOR' ||
+        currentRoleType === 'LEADERSHIP' ||
+        currentRoleType === 'LIEUTENANT' ||
+        currentRoleType === 'SECRET_MODERATOR'
+      );
     }
 
     function isProspectAccount() {
       if (isAdminAccount() || hasStaffPrivileges()) return false;
-      if (currentRoleType === 'PROSPECT') return true;
+      if (currentRoleType === 'PROSPECT' || currentRoleType === 'HANG_AROUND') return true;
       const acc = findCurrentUserAccountRecord();
-      if (acc && (acc.isProspect || String(acc.accountType || '').toUpperCase() === 'PROSPECT')) return true;
+      if (acc && (acc.isProspect || acc.isHangAround || ['PROSPECT', 'HANG_AROUND'].includes(String(acc.accountType || '').toUpperCase()))) return true;
       const member = findCurrentUserRosterMember();
-      if (member && (member.isProspect || String(member.accountType || '').toUpperCase() === 'PROSPECT')) return true;
+      if (member && (member.isProspect || member.isHangAround || ['PROSPECT', 'HANG_AROUND'].includes(String(member.accountType || '').toUpperCase()))) return true;
       return false;
     }
 
@@ -4662,16 +4939,38 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
       managingMemberId = member.id;
       const upperName = String(member.username || member.name || 'OPERATIVE').toUpperCase();
       const matchedAcc = approvedAccounts.find((a) => String(a.username || '').toUpperCase() === upperName);
-      const isProspect = Boolean(member.isProspect || String(member.accountType || '').toUpperCase() === 'PROSPECT' || (matchedAcc && (matchedAcc.isProspect || String(matchedAcc.accountType || '').toUpperCase() === 'PROSPECT')));
+      const isHangAround = Boolean(member.isHangAround || String(member.accountType || '').toUpperCase() === 'HANG_AROUND' || (matchedAcc && (matchedAcc.isHangAround || String(matchedAcc.accountType || '').toUpperCase() === 'HANG_AROUND')));
+      const isProspect = !isHangAround && Boolean(member.isProspect || String(member.accountType || '').toUpperCase() === 'PROSPECT' || (matchedAcc && (matchedAcc.isProspect || String(matchedAcc.accountType || '').toUpperCase() === 'PROSPECT')));
       const isMod = Boolean(member.isModerator || member.isLeadership || (matchedAcc && (matchedAcc.isModerator || matchedAcc.isLeadership)));
+      const isLieutenant = !isMod && Boolean(member.isLieutenant || String(member.accountType || '').toUpperCase() === 'LIEUTENANT' || (matchedAcc && (matchedAcc.isLieutenant || String(matchedAcc.accountType || '').toUpperCase() === 'LIEUTENANT')));
+      const isAgent = !isMod && !isLieutenant && !isProspect && !isHangAround;
       const isSecretMod = Boolean(member.isSecretModerator || (matchedAcc && matchedAcc.isSecretModerator));
 
       if (manageMemberName) manageMemberName.textContent = upperName;
-      if (manageMemberTier) manageMemberTier.textContent = isMod ? 'OTORITE' : isProspect ? 'TIMOUN' : 'OPERATIVE';
+      if (manageMemberTier) manageMemberTier.textContent = isMod ? 'MANBO (LEADER)' : isLieutenant ? 'LAPLAS YO (LIEUTENANT)' : isProspect ? 'INITIATE' : isHangAround ? 'GRENN YO (HANGAROUND)' : 'AGENTS';
       if (manageMemberRoleInput) manageMemberRoleInput.value = member.role || 'ACTIVE_OPERATIVE';
       if (manageProspectInput) manageProspectInput.checked = isProspect;
-      if (manageModeratorWrap) manageModeratorWrap.classList.toggle('hidden', !isAdminAccount());
+      if (manageInitiateInput) manageInitiateInput.checked = isProspect;
+      if (manageAgentInput) manageAgentInput.checked = isAgent;
+      if (manageHangAroundInput) manageHangAroundInput.checked = isHangAround;
+      const canAssignLeaderAndLieutenant = isAdminAccount() || currentRoleType === 'MODERATOR' || currentRoleType === 'LEADERSHIP' || currentRoleType === 'SECRET_MODERATOR';
+      if (manageModeratorWrap) {
+        manageModeratorWrap.classList.toggle('hidden', !canAssignLeaderAndLieutenant);
+        if (manageModeratorInput) {
+          const modLabel = manageModeratorInput.closest('label');
+          if (modLabel) modLabel.classList.toggle('hidden', !canAssignLeaderAndLieutenant);
+        }
+        if (manageSecretModeratorInput) {
+          const secLabel = manageSecretModeratorInput.closest('label');
+          if (secLabel) secLabel.classList.toggle('hidden', !isAdminAccount());
+        }
+      }
+      if (manageLieutenantInput) {
+        const lieuLabel = manageLieutenantInput.closest('label');
+        if (lieuLabel) lieuLabel.classList.toggle('hidden', !canAssignLeaderAndLieutenant);
+      }
       if (manageModeratorInput) manageModeratorInput.checked = isMod;
+      if (manageLieutenantInput) manageLieutenantInput.checked = isLieutenant;
       if (manageSecretModeratorInput) manageSecretModeratorInput.checked = isSecretMod;
       if (manageMemberStatus) manageMemberStatus.textContent = '';
       if (manageConfirmDeleteBtn) manageConfirmDeleteBtn.classList.add('hidden');
@@ -4690,6 +4989,71 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
     if (manageMemberModal) {
       manageMemberModal.addEventListener('click', (e) => {
         if (e.target === manageMemberModal) closeManageMemberModal();
+      });
+    }
+
+    if (manageProspectInput && manageHangAroundInput) {
+      manageProspectInput.addEventListener('change', () => {
+        if (manageProspectInput.checked) manageHangAroundInput.checked = false;
+      });
+      manageHangAroundInput.addEventListener('change', () => {
+        if (manageHangAroundInput.checked) manageProspectInput.checked = false;
+      });
+    }
+    const setExclusiveRankSelection = (activeRank) => {
+      if (activeRank === 'LIEUTENANT') {
+        if (manageLieutenantInput) manageLieutenantInput.checked = true;
+        if (manageAgentInput) manageAgentInput.checked = false;
+        if (manageInitiateInput) manageInitiateInput.checked = false;
+        if (manageProspectInput) manageProspectInput.checked = false;
+        if (manageHangAroundInput) manageHangAroundInput.checked = false;
+      } else if (activeRank === 'AGENT') {
+        if (manageAgentInput) manageAgentInput.checked = true;
+        if (manageLieutenantInput) manageLieutenantInput.checked = false;
+        if (manageInitiateInput) manageInitiateInput.checked = false;
+        if (manageProspectInput) manageProspectInput.checked = false;
+        if (manageHangAroundInput) manageHangAroundInput.checked = false;
+      } else if (activeRank === 'INITIATE') {
+        if (manageInitiateInput) manageInitiateInput.checked = true;
+        if (manageProspectInput) manageProspectInput.checked = true;
+        if (manageLieutenantInput) manageLieutenantInput.checked = false;
+        if (manageAgentInput) manageAgentInput.checked = false;
+        if (manageHangAroundInput) manageHangAroundInput.checked = false;
+      } else if (activeRank === 'HANG_AROUND') {
+        if (manageHangAroundInput) manageHangAroundInput.checked = true;
+        if (manageLieutenantInput) manageLieutenantInput.checked = false;
+        if (manageAgentInput) manageAgentInput.checked = false;
+        if (manageInitiateInput) manageInitiateInput.checked = false;
+        if (manageProspectInput) manageProspectInput.checked = false;
+      }
+    };
+    if (manageLieutenantInput) {
+      manageLieutenantInput.addEventListener('change', () => {
+        if (manageLieutenantInput.checked) setExclusiveRankSelection('LIEUTENANT');
+      });
+    }
+    if (manageAgentInput) {
+      manageAgentInput.addEventListener('change', () => {
+        if (manageAgentInput.checked) setExclusiveRankSelection('AGENT');
+      });
+    }
+    if (manageInitiateInput) {
+      manageInitiateInput.addEventListener('change', () => {
+        if (manageInitiateInput.checked) setExclusiveRankSelection('INITIATE');
+        else if (manageProspectInput) manageProspectInput.checked = false;
+      });
+    }
+    if (manageHangAroundInput) {
+      manageHangAroundInput.addEventListener('change', () => {
+        if (manageHangAroundInput.checked) setExclusiveRankSelection('HANG_AROUND');
+      });
+    }
+    if (manageModeratorInput && manageLieutenantInput) {
+      manageModeratorInput.addEventListener('change', () => {
+        if (manageModeratorInput.checked) manageLieutenantInput.checked = false;
+      });
+      manageLieutenantInput.addEventListener('change', () => {
+        if (manageLieutenantInput.checked) manageModeratorInput.checked = false;
       });
     }
     if (manageDeleteUserBtn && manageConfirmDeleteBtn) {
@@ -4723,17 +5087,40 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
         if (!member) return;
         const upperName = String(member.username || member.name || '').toUpperCase();
         const newRole = (manageMemberRoleInput ? manageMemberRoleInput.value.trim() : '').toUpperCase() || 'ACTIVE_OPERATIVE';
-        const isProspect = Boolean(manageProspectInput && manageProspectInput.checked);
-        const isMod = isAdminAccount() ? Boolean(manageModeratorInput && manageModeratorInput.checked) : Boolean(member.isModerator || member.isLeadership);
+        const canAssignLeaderAndLieutenant = isAdminAccount() || currentRoleType === 'MODERATOR' || currentRoleType === 'LEADERSHIP' || currentRoleType === 'SECRET_MODERATOR';
+        const existingIsMod = Boolean(member.isModerator || member.isLeadership);
+        const existingIsLieu = !existingIsMod && Boolean(member.isLieutenant || String(member.accountType || '').toUpperCase() === 'LIEUTENANT');
+        const isMod = canAssignLeaderAndLieutenant
+          ? Boolean(manageModeratorInput && manageModeratorInput.checked)
+          : existingIsMod;
+        const isLieutenant = canAssignLeaderAndLieutenant
+          ? (!isMod && Boolean(manageLieutenantInput && manageLieutenantInput.checked))
+          : existingIsLieu;
+        const isHangAround = !isMod && !isLieutenant && Boolean(manageHangAroundInput && manageHangAroundInput.checked);
+        const isProspect = !isMod && !isLieutenant && !isHangAround && Boolean(
+          (manageInitiateInput && manageInitiateInput.checked) ||
+          (manageProspectInput && manageProspectInput.checked)
+        );
         const isSecretMod = isAdminAccount() ? Boolean(manageSecretModeratorInput && manageSecretModeratorInput.checked) : Boolean(member.isSecretModerator);
+        const resolvedAccountType = isMod
+          ? 'MODERATOR'
+          : isLieutenant
+          ? 'LIEUTENANT'
+          : isHangAround
+          ? 'HANG_AROUND'
+          : isProspect
+          ? 'PROSPECT'
+          : 'MEMBER';
 
         const updatedMember = {
           ...member,
           role: newRole,
-          accountType: isProspect ? 'PROSPECT' : 'MEMBER',
+          accountType: resolvedAccountType,
+          isHangAround,
           isProspect,
           isModerator: isMod,
           isLeadership: isMod,
+          isLieutenant,
           isSecretModerator: isSecretMod
         };
         rosterMembers = rosterMembers.map((m) => (String(m.id) === String(member.id) ? updatedMember : m));
@@ -4743,10 +5130,12 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
           const updatedAcc = {
             ...matchedAcc,
             role: newRole,
-            accountType: isProspect ? 'PROSPECT' : 'MEMBER',
+            accountType: resolvedAccountType,
+            isHangAround,
             isProspect,
             isModerator: isMod,
             isLeadership: isMod,
+            isLieutenant,
             isSecretModerator: isSecretMod
           };
           approvedAccounts = approvedAccounts.map((a) => (String(a.id) === String(matchedAcc.id) ? updatedAcc : a));
@@ -4939,7 +5328,7 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
             <div class="p-3 border border-[#1d5663] bg-[#040c10] flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <div class="font-mono-tech text-xs text-[#7df9ff] truncate">${escapeHtml(n.requestTitle || 'REQUEST')} — ${escapeHtml(n.status || 'UPDATED')}</div>
-                <div class="font-mono-tech text-[10px] text-[#397c8a] mt-0.5">REVIEWED BY // ${escapeHtml(n.actor || 'STAFF')}</div>
+                <div class="font-mono-tech text-[10px] text-[#397c8a] mt-0.5">${escapeHtml(n.status === 'ASSIGNED' ? 'ASSIGNED BY' : 'REVIEWED BY')} // ${escapeHtml(n.actor || 'STAFF')}</div>
               </div>
               <button type="button" data-dismiss-notif="${escapeHtml(n.id)}" class="font-mono-tech text-xs px-2.5 py-1 border border-[#236978] text-[#48d1e8] hover:text-white cursor-pointer">DISMISS</button>
             </div>
@@ -5327,6 +5716,7 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
       const buttons = [
         { el: filesSubtabArchiveBtn, tab: 'ARCHIVE', visible: true, baseClass: 'text-xs px-2.5 py-2' },
         { el: filesSubtabProfilesBtn, tab: 'PROFILES', visible: canViewProfilesTab(), baseClass: 'text-xs px-2.5 py-2' },
+        { el: filesSubtabAssignmentsBtn, tab: 'ASSIGNMENTS', visible: true, baseClass: 'text-xs px-2.5 py-2' },
         { el: filesSubtabListBtn, tab: 'LIST', visible: true, baseClass: 'text-xs px-2.5 py-2' },
         { el: filesSubtabHiredBtn, tab: 'HIRED', visible: true, baseClass: 'text-xs px-2.5 py-2' },
         { el: filesSubtabLinksBtn, tab: 'LINKS', visible: true, baseClass: 'text-xs px-2.5 py-2' },
@@ -5354,6 +5744,12 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
       filesSubtabProfilesBtn.addEventListener('click', () => {
         if (!canViewProfilesTab()) return;
         filesSubTab = 'PROFILES';
+        renderWorkspace();
+      });
+    }
+    if (filesSubtabAssignmentsBtn) {
+      filesSubtabAssignmentsBtn.addEventListener('click', () => {
+        filesSubTab = 'ASSIGNMENTS';
         renderWorkspace();
       });
     }
@@ -5442,6 +5838,7 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
   const isAnyListSubTab = isListSubTab || isLinksSubTab;
   const isShardsSubTab = isFiles && filesSubTab === 'SHARDS';
   const isProfilesSubTab = isFiles && filesSubTab === 'PROFILES';
+  const isAssignmentsSubTab = isFiles && filesSubTab === 'ASSIGNMENTS';
   const isHiredSubTab = isFiles && filesSubTab === 'HIRED';
 
   if (adminSettingsView) adminSettingsView.classList.toggle('hidden', !isAdminSettings);
@@ -5452,9 +5849,10 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
   if (sortDropdownWrap) sortDropdownWrap.classList.toggle('hidden', !isFiles);
 
   if (addTempMemberBtn) addTempMemberBtn.classList.toggle('hidden', !(isRoster && hasStaffPrivileges()));
-  if (makeDataShardBtn) makeDataShardBtn.classList.toggle('hidden', !(isFiles && !isAnyListSubTab && !isProfilesSubTab && !isHiredSubTab && canCreateDataShard()));
-  if (generateInformantLinkBtn) generateInformantLinkBtn.classList.toggle('hidden', !(isFiles && !isAnyListSubTab && !isShardsSubTab && !isProfilesSubTab && !isHiredSubTab));
+  if (makeDataShardBtn) makeDataShardBtn.classList.toggle('hidden', !(isFiles && !isAnyListSubTab && !isProfilesSubTab && !isAssignmentsSubTab && !isHiredSubTab && canCreateDataShard()));
+  if (generateInformantLinkBtn) generateInformantLinkBtn.classList.toggle('hidden', !(isFiles && !isAnyListSubTab && !isShardsSubTab && !isProfilesSubTab && !isAssignmentsSubTab && !isHiredSubTab));
   if (newProfileBtn) newProfileBtn.classList.toggle('hidden', !(isProfilesSubTab && canViewProfilesTab()));
+  if (newAssignmentBtn) newAssignmentBtn.classList.toggle('hidden', !(isAssignmentsSubTab && canCreateAssignment()));
   if (newListBtn) newListBtn.classList.toggle('hidden', !isListSubTab);
   if (hiredAddPersonBtn) hiredAddPersonBtn.classList.toggle('hidden', !isHiredSubTab);
   if (newLinkBtn) newLinkBtn.classList.toggle('hidden', !isLinksSubTab);
@@ -5481,16 +5879,26 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
         });
 
         const leadership = [];
+        const lieutenants = [];
         const operatives = [];
         const prospects = [];
+        const hangArounds = [];
 
         filteredMembers.forEach((m) => {
           const upperName = String(m.username || m.name || '').toUpperCase();
           const matchedAcc = approvedAccounts.find((a) => String(a.username || '').toUpperCase() === upperName);
           const isLead = Boolean(m.isModerator || m.isLeadership || (matchedAcc && (matchedAcc.isModerator || matchedAcc.isLeadership)));
-          const isProsp = !isLead && Boolean(m.isProspect || String(m.accountType || '').toUpperCase() === 'PROSPECT' || (matchedAcc && (matchedAcc.isProspect || String(matchedAcc.accountType || '').toUpperCase() === 'PROSPECT')));
+          const isLieu = !isLead && Boolean(
+            m.isLieutenant ||
+            String(m.accountType || '').toUpperCase() === 'LIEUTENANT' ||
+            (matchedAcc && (matchedAcc.isLieutenant || String(matchedAcc.accountType || '').toUpperCase() === 'LIEUTENANT'))
+          );
+          const isHang = !isLead && !isLieu && Boolean(m.isHangAround || String(m.accountType || '').toUpperCase() === 'HANG_AROUND' || (matchedAcc && (matchedAcc.isHangAround || String(matchedAcc.accountType || '').toUpperCase() === 'HANG_AROUND')));
+          const isProsp = !isLead && !isLieu && !isHang && Boolean(m.isProspect || String(m.accountType || '').toUpperCase() === 'PROSPECT' || (matchedAcc && (matchedAcc.isProspect || String(matchedAcc.accountType || '').toUpperCase() === 'PROSPECT')));
           if (isLead) leadership.push(m);
+          else if (isLieu) lieutenants.push(m);
           else if (isProsp) prospects.push(m);
+          else if (isHang) hangArounds.push(m);
           else operatives.push(m);
         });
 
@@ -5509,25 +5917,41 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
           const roleText = String(m.role || 'ACTIVE_OPERATIVE').toUpperCase();
           const isTemp = Boolean(m.isTempMember || String(m.id || '').startsWith('temp-'));
           const isLead = variant === 'LEAD';
+          const isLieu = variant === 'LIEUTENANT';
           const isProsp = variant === 'PROSPECT';
+          const isHang = variant === 'HANG_AROUND';
           const cardClasses = isLead
             ? 'border-[#eab308]/70 bg-[#1a1505]/80 hover:border-[#facc15]'
+            : isLieu
+            ? 'border-[#f97316]/70 bg-[#241105]/85 hover:border-[#fb923c]'
             : isProsp
             ? 'prospect-card border-[#22c55e]/65 bg-[#06170e]/85 hover:border-[#4ade80]'
+            : isHang
+            ? 'hang-around-card border-[#14b8a6]/65 bg-[#042f2e]/85 hover:border-[#2dd4bf]'
             : 'border-[#17454f] bg-[#08161c]/75 hover:border-[#48d1e8]';
-          const titleColor = isLead ? 'text-[#fde047]' : isProsp ? 'text-[#86efac]' : 'text-[#7df9ff]';
-          const subColor = isLead ? 'text-[#ca8a04]' : isProsp ? 'text-[#4ade80]' : 'text-[#397c8a]';
-          const badgeHtml = isLead
-            ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-[#eab308] bg-[#292006] text-[#fde047] uppercase">OTORITE</span>'
+          const titleColor = isLead ? 'text-[#fde047]' : isLieu ? 'text-[#fdba74]' : isProsp ? 'text-[#86efac]' : isHang ? 'text-[#5eead4]' : 'text-[#7df9ff]';
+          const subColor = isLead ? 'text-[#ca8a04]' : isLieu ? 'text-[#fb923c]' : isProsp ? 'text-[#4ade80]' : isHang ? 'text-[#2dd4bf]' : 'text-[#397c8a]';
+          const rankBadgeHtml = isLead
+            ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-[#eab308] bg-[#292006] text-[#fde047] uppercase">MANBO</span>'
+            : isLieu
+            ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-[#f97316] bg-[#2c1205] text-[#fdba74] uppercase">LAPLAS</span>'
             : isProsp
             ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-[#22c55e] bg-[#072113] text-[#86efac] uppercase">TIMOUN</span>'
-            : isTemp
-            ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-[#48d1e8] bg-[#0b2731] text-[#7df9ff] uppercase">TEMP</span>'
+            : isHang
+            ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-[#14b8a6] bg-[#042f2e] text-[#5eead4] uppercase">GRENN</span>'
+            : '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-[#48d1e8] bg-[#0b2731] text-[#7df9ff] uppercase">MALFINI</span>';
+          const tempBadgeHtml = isTemp
+            ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-white bg-white/10 text-white uppercase">TEMP</span>'
             : '';
+          const badgeHtml = `${rankBadgeHtml}${tempBadgeHtml}`;
           const manageBtnClasses = isLead
             ? 'border-[#eab308]/80 bg-[#292006]/85 text-[#fde047] hover:border-[#facc15] hover:bg-[#3d3009]'
+            : isLieu
+            ? 'border-[#f97316]/80 bg-[#2c1205]/85 text-[#fdba74] hover:border-[#fb923c] hover:bg-[#421b08]'
             : isProsp
             ? 'border-[#22c55e]/80 bg-[#072113]/85 text-[#86efac] hover:border-[#4ade80] hover:bg-[#0c3620]'
+            : isHang
+            ? 'border-[#14b8a6]/80 bg-[#042f2e]/85 text-[#5eead4] hover:border-[#2dd4bf] hover:bg-[#115e59]'
             : 'border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff]';
 
           return `
@@ -5548,24 +5972,40 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
         if (leadership.length > 0) {
           rosterHtml += `
             <div class="flex flex-col gap-2">
-              <div class="font-mono-tech text-[11px] tracking-[0.22em] text-[#fde047] border-b border-[#eab308]/50 pb-1.5">OTORITE (LEADERSHIP) // ${leadership.length}</div>
+              <div class="font-mono-tech text-[11px] tracking-[0.22em] text-[#fde047] border-b border-[#eab308]/50 pb-1.5">MANBO (LEADER) // ${leadership.length}</div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">${leadership.map((m) => renderMemberCard(m, 'LEAD')).join('')}</div>
+            </div>
+          `;
+        }
+        if (lieutenants.length > 0) {
+          rosterHtml += `
+            <div class="flex flex-col gap-2 ${leadership.length > 0 ? 'mt-2' : ''}">
+              <div class="font-mono-tech text-[11px] tracking-[0.22em] text-[#fb923c] border-b border-[#f97316]/50 pb-1.5">LAPLAS YO (LIEUTENANT) // ${lieutenants.length}</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">${lieutenants.map((m) => renderMemberCard(m, 'LIEUTENANT')).join('')}</div>
             </div>
           `;
         }
         if (operatives.length > 0) {
           rosterHtml += `
-            <div class="flex flex-col gap-2 ${leadership.length > 0 ? 'mt-2' : ''}">
-              <div class="font-mono-tech text-[11px] tracking-[0.22em] text-[#48d1e8] border-b border-[#143d47] pb-1.5">MALFINI (AGENTS) // ${operatives.length}</div>
+            <div class="flex flex-col gap-2 ${(leadership.length > 0 || lieutenants.length > 0) ? 'mt-2' : ''}">
+              <div class="font-mono-tech text-[11px] tracking-[0.22em] text-[#48d1e8] border-b border-[#143d47] pb-1.5">MALFINI YO (AGENTS) // ${operatives.length}</div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">${operatives.map((m) => renderMemberCard(m, 'OPERATIVE')).join('')}</div>
             </div>
           `;
         }
         if (prospects.length > 0) {
           rosterHtml += `
-            <div class="flex flex-col gap-2 ${(leadership.length > 0 || operatives.length > 0) ? 'mt-3 pt-2 border-t border-[#143d47]' : ''}">
+            <div class="flex flex-col gap-2 ${(leadership.length > 0 || lieutenants.length > 0 || operatives.length > 0) ? 'mt-3 pt-2 border-t border-[#143d47]' : ''}">
               <div class="font-mono-tech text-[11px] tracking-[0.22em] text-[#4ade80] border-b border-[#22c55e]/50 pb-1.5">TIMOUN YO (INITIATE) // ${prospects.length}</div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">${prospects.map((m) => renderMemberCard(m, 'PROSPECT')).join('')}</div>
+            </div>
+          `;
+        }
+        if (hangArounds.length > 0) {
+          rosterHtml += `
+            <div class="flex flex-col gap-2 ${(leadership.length > 0 || lieutenants.length > 0 || operatives.length > 0 || prospects.length > 0) ? 'mt-3 pt-2 border-t border-[#143d47]' : ''}">
+              <div class="font-mono-tech text-[11px] tracking-[0.22em] text-[#2dd4bf] border-b border-[#14b8a6]/50 pb-1.5">GRENN YO (HANGAROUND) // ${hangArounds.length}</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">${hangArounds.map((m) => renderMemberCard(m, 'HANG_AROUND')).join('')}</div>
             </div>
           `;
         }
@@ -5632,98 +6072,165 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
         return;
       }
 
-      if (filesSubTab === 'LIST' || filesSubTab === 'LINKS') {
-        const isLinksView = filesSubTab === 'LINKS';
-        if (!isLinksView) {
-          const visibleLists = sortWorkspaceItems(
-            archiveLists.filter((lst) => {
-              if (!lst || lst.isLinksRegistry) return false;
-              if (!queryStr) return true;
-              return String(lst.name || lst.title || '').toLowerCase().includes(queryStr);
-            }),
-            (lst) => lst.name || lst.title || ''
-          );
-          if (recordCount) {
-            recordCount.textContent = `${visibleLists.length} LIST${visibleLists.length === 1 ? '' : 'S'}`;
-          }
-          if (visibleLists.length === 0) {
-            itemsGrid.innerHTML = '';
-            emptyState.textContent = 'NO LISTS FOUND. CLICK + NEW_LIST TO CREATE ONE.';
-            emptyState.classList.remove('hidden');
-            return;
-          }
-          emptyState.classList.add('hidden');
-          itemsGrid.innerHTML = visibleLists
-            .map((lst) => {
-              const permCount = Array.isArray(lst.permanent) ? lst.permanent.length : 0;
-              const tempCount = Array.isArray(lst.temporaty) ? lst.temporaty.length : 0;
-              const banCount = Array.isArray(lst.banned) ? lst.banned.length : 0;
-              return `
-                <div data-open-list-id="${escapeHtml(lst.id)}" class="archive-card justify-between">
-                  <div class="min-w-0 flex-1">
-                    <div class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(lst.name || lst.title || 'UNTITLED_LIST')}</div>
-                    <div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">PERM // ${permCount} // TEMP // ${tempCount} // BANNED // ${banCount}</div>
-                  </div>
-                  <span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">OPEN &gt;</span>
-                </div>
-              `;
-            })
-            .join('');
-          itemsGrid.querySelectorAll('[data-open-list-id]').forEach((card) => {
-            card.addEventListener('click', () => {
-              const targetList = archiveLists.find((l) => String(l.id) === String(card.dataset.openListId));
-              if (targetList) openListBoardModal(targetList, 'ENTRIES');
-            });
-          });
+      if (filesSubTab === 'ASSIGNMENTS') {
+        const visibleAssignments = sortWorkspaceItems(
+          assignments.filter((item) => {
+            if (!item) return false;
+            if (!queryStr) return true;
+            return (
+              String(item.title || '').toLowerCase().includes(queryStr) ||
+              String(item.assignee || '').toLowerCase().includes(queryStr) ||
+              String(item.description || '').toLowerCase().includes(queryStr) ||
+              String(item.assignedBy || '').toLowerCase().includes(queryStr)
+            );
+          }),
+          (item) => item.title || ''
+        );
+        if (recordCount) recordCount.textContent = `${visibleAssignments.length} ASSIGNMENT${visibleAssignments.length === 1 ? '' : 'S'}`;
+        if (visibleAssignments.length === 0) {
+          itemsGrid.innerHTML = '';
+          emptyState.textContent = 'NO ASSIGNMENTS FOUND.';
+          emptyState.classList.remove('hidden');
           return;
         }
-        if (isLinksView) {
-          const visibleLinks = sortWorkspaceItems(
-            standaloneLinks.filter((lnk) => {
-              if (!lnk) return false;
-              if (!queryStr) return true;
-              return (
-                String(lnk.title || lnk.label || lnk.name || '').toLowerCase().includes(queryStr) ||
-                String(lnk.url || lnk.href || '').toLowerCase().includes(queryStr)
-              );
-            }),
-            (lnk) => lnk.title || lnk.label || lnk.name || ''
-          );
-          if (recordCount) {
-            recordCount.textContent = `${visibleLinks.length} LINK${visibleLinks.length === 1 ? '' : 'S'}`;
-          }
-          if (visibleLinks.length === 0) {
-            itemsGrid.innerHTML = '';
-            emptyState.textContent = 'NO LINKS FOUND. CLICK + NEW_LINK TO ADD ONE.';
-            emptyState.classList.remove('hidden');
-            return;
-          }
-          emptyState.classList.add('hidden');
-          itemsGrid.innerHTML = visibleLinks
-          .map((lnk) => {
-            const titleText = String(lnk.title || lnk.label || lnk.name || 'LINK');
-            const urlText = String(lnk.url || lnk.href || '');
+        emptyState.classList.add('hidden');
+        itemsGrid.innerHTML = visibleAssignments
+          .map((item) => {
+            const assigneeLabel = item.assignee || 'General';
             return `
-              <div class="archive-card justify-between">
-                <a href="${escapeHtml(urlText)}" target="_blank" rel="noopener noreferrer" class="min-w-0 flex-1 no-underline">
-                  <div class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(titleText)}</div>
-                </a>
-                <button type="button" data-delete-link-id="${escapeHtml(lnk.id)}" title="Delete Link" aria-label="Delete Link" class="font-mono-tech text-xs px-2 py-0.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] hover:text-white transition-colors shrink-0 cursor-pointer">[X]</button>
+              <div data-open-assignment-id="${escapeHtml(item.id)}" class="archive-card justify-between">
+                <div class="min-w-0 flex-1">
+                  <div class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(item.title || 'UNTITLED_ASSIGNMENT')}</div>
+                  <div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">ASSIGNED // ${escapeHtml(assigneeLabel)}</div>
+                </div>
+                <span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">OPEN &gt;</span>
               </div>
             `;
           })
           .join('');
-          itemsGrid.querySelectorAll('[data-delete-link-id]').forEach((btn) => {
-            btn.addEventListener('click', (e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              const target = standaloneLinks.find((lnk) => String(lnk.id) === String(btn.dataset.deleteLinkId));
-              if (target) openDeleteLinkModal(target);
-            });
+        itemsGrid.querySelectorAll('[data-open-assignment-id]').forEach((card) => {
+          card.addEventListener('click', () => {
+            const target = assignments.find((a) => String(a.id) === String(card.dataset.openAssignmentId));
+            if (!target) return;
+            openReaderModal({
+              id: target.id,
+              title: target.title || 'UNTITLED_ASSIGNMENT',
+              author: target.assignedBy || 'STAFF',
+              date: `ASSIGNED // ${target.assignee || 'General'}`,
+              size: 'DIRECTIVE',
+              hash: target.assignee || 'General',
+              content: `ASSIGNED TO: ${target.assignee || 'General'}\nASSIGNED BY: ${target.assignedBy || 'STAFF'}\n\n${target.description || ''}`
+            }, { isAssignment: true });
           });
+        });
         return;
       }
+
+      if (filesSubTab === 'SHARDS') {
+        const visibleShards = sortWorkspaceItems(
+          records.filter((r) => {
+            if (!(r.tab === 'SHARDS' || r.isDataShard)) return false;
+            if (r.secret && !hasStaffPrivileges()) return false;
+            if (!queryStr) return true;
+            return (
+              String(r.title || '').toLowerCase().includes(queryStr) ||
+              String(r.subtitle || '').toLowerCase().includes(queryStr) ||
+              String(r.content || '').toLowerCase().includes(queryStr)
+            );
+          }),
+          (r) => r.title || ''
+        );
+
+        if (recordCount) recordCount.textContent = `${visibleShards.length} SHARD${visibleShards.length === 1 ? '' : 'S'}`;
+
+        if (visibleShards.length === 0) {
+          itemsGrid.innerHTML = '';
+          emptyState.textContent = 'NO CREATED DATA SHARDS FOUND.';
+          emptyState.classList.remove('hidden');
+          return;
         }
+        emptyState.classList.add('hidden');
+
+        itemsGrid.innerHTML = visibleShards
+          .map((shard) => {
+            const isSec = Boolean(shard.secret);
+            const isLocked = Boolean(shard.encryptionPassword);
+            return `
+              <div data-open-shard-id="${escapeHtml(shard.id)}" class="archive-card ${isSec ? 'secret-card' : ''} ${selectedId === shard.id ? 'selected' : ''} justify-between">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2">
+                    <span class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(shard.title || 'UNTITLED_SHARD')}</span>
+                    ${isSec ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border border-[#ff4d5a] bg-[#4a0d13]/80 text-[#ff9aa2] uppercase shrink-0">SECRET</span>' : ''}
+                    ${isLocked ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border border-[#48d1e8] bg-[#0b2731] text-[#7df9ff] uppercase shrink-0">ENCRYPTED</span>' : ''}
+                  </div>
+                  <div class="font-mono-tech text-[10px] tracking-widest ${isSec ? 'text-[#e05a65]' : 'text-[#397c8a]'} truncate mt-0.5">${escapeHtml(shard.subtitle || '')}</div>
+                </div>
+                <span class="font-mono-tech text-[10px] ${isSec ? 'text-[#ff6b76]' : 'text-[#48d1e8]'} shrink-0">${escapeHtml(shard.date || '')}</span>
+              </div>
+            `;
+          })
+          .join('');
+
+        itemsGrid.querySelectorAll('[data-open-shard-id]').forEach((card) => {
+          card.addEventListener('click', () => {
+            const shard = records.find((r) => String(r.id) === String(card.dataset.openShardId));
+            if (!shard) return;
+            selectedId = shard.id;
+            if (shard.encryptionPassword) {
+              openDatashardUnlockModal(shard);
+            } else {
+              openReaderModal(shard);
+            }
+          });
+        });
+        return;
+      }
+
+      if (filesSubTab === 'LIST') {
+        const visibleLists = sortWorkspaceItems(
+          archiveLists.filter((lst) => {
+            if (!lst) return false;
+            if (!queryStr) return true;
+            return String(lst.name || '').toLowerCase().includes(queryStr);
+          }),
+          (lst) => lst.name || ''
+        );
+
+        if (recordCount) recordCount.textContent = `${visibleLists.length} LIST${visibleLists.length === 1 ? '' : 'S'}`;
+
+        if (visibleLists.length === 0) {
+          itemsGrid.innerHTML = '';
+          emptyState.textContent = 'NO LISTS FOUND IN CURRENT SECTOR.';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        itemsGrid.innerHTML = visibleLists
+          .map((lst) => {
+            const pCount = Array.isArray(lst.permanent) ? lst.permanent.length : 0;
+            const tCount = Array.isArray(lst.temporaty) ? lst.temporaty.length : 0;
+            const bCount = Array.isArray(lst.banned) ? lst.banned.length : 0;
+            return `
+              <div data-open-list-id="${escapeHtml(lst.id)}" class="archive-card justify-between">
+                <div class="min-w-0 flex-1">
+                  <div class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(lst.name || 'UNTITLED_LIST')}</div>
+                  <div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">PERM // ${pCount} // TEMP // ${tCount} // BANNED // ${bCount}</div>
+                </div>
+                <span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">OPEN &gt;</span>
+              </div>
+            `;
+          })
+          .join('');
+
+        itemsGrid.querySelectorAll('[data-open-list-id]').forEach((card) => {
+          card.addEventListener('click', () => {
+            const target = archiveLists.find((l) => String(l.id) === String(card.dataset.openListId));
+            if (target) openListBoardModal(target, 'ENTRIES');
+          });
+        });
+        return;
+      }
 
       if (filesSubTab === 'HIRED') {
         const visibleHired = sortWorkspaceItems(
@@ -5733,42 +6240,95 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
             return (
               String(person.name || '').toLowerCase().includes(queryStr) ||
               String(person.description || '').toLowerCase().includes(queryStr) ||
-              String(person.ratePeriod || '').toLowerCase().includes(queryStr) ||
-              String(person.price ?? '').toLowerCase().includes(queryStr)
+              String(person.ratePeriod || '').toLowerCase().includes(queryStr)
             );
           }),
           (person) => person.name || ''
         );
-        if (recordCount) recordCount.textContent = `${visibleHired.length} HIRED`;
+
+        if (recordCount) recordCount.textContent = `${visibleHired.length} CONTRACT${visibleHired.length === 1 ? '' : 'S'}`;
+
         if (visibleHired.length === 0) {
           itemsGrid.innerHTML = '';
-          emptyState.textContent = 'NO HIRED RECORDS.';
+          emptyState.textContent = 'NO HIRED CONTRACTS FOUND.';
           emptyState.classList.remove('hidden');
           return;
         }
         emptyState.classList.add('hidden');
+
         itemsGrid.innerHTML = visibleHired
           .map((person) => {
-            const nameText = String(person.name || 'UNKNOWN_PERSON').toUpperCase();
-            const descText = String(person.description || '').trim();
-            const priceVal = Number(person.price);
-            const formattedPrice = Number.isFinite(priceVal) ? `${priceVal} EDDIES` : String(person.price || '0');
-            const periodText = String(person.ratePeriod || 'Hourly').toUpperCase();
+            const priceText = person.price !== undefined && person.price !== null && person.price !== ''
+              ? `${escapeHtml(String(person.price))} EDDIES // ${escapeHtml(String(person.ratePeriod || 'HOURLY').toUpperCase())}`
+              : escapeHtml(String(person.ratePeriod || 'CONTRACT').toUpperCase());
+            const descLine = person.description ? ` // ${escapeHtml(person.description)}` : '';
             return `
-              <div data-open-hired-id="${escapeHtml(person.id)}" class="archive-card justify-between">
+              <div data-edit-hired-id="${escapeHtml(person.id)}" class="archive-card justify-between">
                 <div class="min-w-0 flex-1">
-                  <div class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(nameText)}</div>
-                  ${descText ? `<div class="font-mono-tech text-[11px] text-[#9beaf7] truncate mt-0.5">${escapeHtml(descText)}</div>` : ''}
-                  <div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">PAY // ${escapeHtml(formattedPrice)} // ${escapeHtml(periodText)}</div>
+                  <div class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(person.name || 'UNKNOWN_CONTRACTOR')}</div>
+                  <div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">${priceText}${descLine}</div>
                 </div>
-                <span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">OPEN &gt;</span>
+                <span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">EDIT &gt;</span>
               </div>
             `;
           })
           .join('');
-        itemsGrid.querySelectorAll('[data-open-hired-id]').forEach((card) => {
+
+        itemsGrid.querySelectorAll('[data-edit-hired-id]').forEach((card) => {
           card.addEventListener('click', () => {
-            openEditHiredPersonModal(card.dataset.openHiredId);
+            openEditHiredPersonModal(card.dataset.editHiredId);
+          });
+        });
+        return;
+      }
+
+      if (filesSubTab === 'LINKS') {
+        const visibleLinks = sortWorkspaceItems(
+          standaloneLinks.filter((lnk) => {
+            if (!lnk) return false;
+            if (!queryStr) return true;
+            return (
+              String(lnk.title || lnk.label || lnk.name || '').toLowerCase().includes(queryStr) ||
+              String(lnk.url || '').toLowerCase().includes(queryStr)
+            );
+          }),
+          (lnk) => lnk.title || lnk.label || lnk.name || ''
+        );
+
+        if (recordCount) recordCount.textContent = `${visibleLinks.length} LINK${visibleLinks.length === 1 ? '' : 'S'}`;
+
+        if (visibleLinks.length === 0) {
+          itemsGrid.innerHTML = '';
+          emptyState.textContent = 'NO ENDPOINT LINKS FOUND.';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        itemsGrid.innerHTML = visibleLinks
+          .map((lnk) => {
+            const titleText = lnk.title || lnk.label || lnk.name || 'UNTITLED_LINK';
+            const rawUrl = String(lnk.url || '').trim();
+            const safeHref = /^https?:\/\//i.test(rawUrl) ? rawUrl : (rawUrl ? `https://${rawUrl}` : '#');
+            return `
+              <div class="archive-card justify-between">
+                <a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="min-w-0 flex-1 no-underline">
+                  <div class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(titleText)}</div>
+                </a>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" data-delete-link-id="${escapeHtml(lnk.id)}" aria-label="Delete link" class="font-mono-tech text-xs px-2 py-0.5 border border-[#7a2028] text-[#e05a65] hover:border-[#ff4d5a] hover:text-white uppercase cursor-pointer">X</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        itemsGrid.querySelectorAll('[data-delete-link-id]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const target = standaloneLinks.find((l) => String(l.id) === String(btn.dataset.deleteLinkId));
+            if (target) openDeleteLinkModal(target);
           });
         });
         return;
@@ -6045,14 +6605,25 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
             standaloneLinks = registryDoc && Array.isArray(registryDoc.links) ? registryDoc.links : [];
             const hiredDoc = rawDocs.find((d) => d.id === 'hired_people_registry' || d.isHiredRegistry);
             hiredPeople = hiredDoc && Array.isArray(hiredDoc.people) ? hiredDoc.people : [];
+            assignments = rawDocs
+              .filter((d) => String(d.id || '').startsWith('assign-') || (d.title && d.assignee && d.description))
+              .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             archiveLists = rawDocs
-              .filter((d) => d.id !== 'standalone_links_registry' && !d.isLinksRegistry && d.id !== 'hired_people_registry' && !d.isHiredRegistry)
+              .filter(
+                (d) =>
+                  d.id !== 'standalone_links_registry' &&
+                  !d.isLinksRegistry &&
+                  d.id !== 'hired_people_registry' &&
+                  !d.isHiredRegistry &&
+                  !String(d.id || '').startsWith('assign-') &&
+                  !(d.title && d.assignee && d.description)
+              )
               .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             if (activeListId) {
               const updated = archiveLists.find((l) => String(l.id) === String(activeListId));
               if (updated) renderListBoardColumns(updated);
             }
-            if (activeTab === 'FILES' && (filesSubTab === 'LIST' || filesSubTab === 'LINKS' || filesSubTab === 'HIRED')) renderWorkspace();
+            if (activeTab === 'FILES' && (filesSubTab === 'LIST' || filesSubTab === 'LINKS' || filesSubTab === 'HIRED' || filesSubTab === 'ASSIGNMENTS')) renderWorkspace();
           })
         );
       }
@@ -6417,8 +6988,12 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
           }
           const resolvedRole = (matched.isModerator || matched.isLeadership)
             ? 'MODERATOR'
+            : (matched.isLieutenant || String(matched.accountType || '').toUpperCase() === 'LIEUTENANT')
+            ? 'LIEUTENANT'
             : matched.isSecretModerator
             ? 'SECRET_MODERATOR'
+            : (matched.isHangAround || String(matched.accountType || '').toUpperCase() === 'HANG_AROUND')
+            ? 'HANG_AROUND'
             : (matched.isProspect || String(matched.accountType || '').toUpperCase() === 'PROSPECT')
             ? 'PROSPECT'
             : 'OPERATIVE';
@@ -6454,6 +7029,7 @@ if (closeInformantLinkBtn) closeInformantLinkBtn.addEventListener('click', close
           deleteLinkModal,
           profileReaderModal,
           profileEditorModal,
+          newAssignmentModal,
           readerModal,
           createModal,
           manageMemberModal,
