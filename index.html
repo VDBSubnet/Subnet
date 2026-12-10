@@ -305,7 +305,8 @@
           <div id="grid-container" class="flex-1 flex overflow-hidden">
             <aside id="files-sidebar" class="w-32 sm:w-40 border-r border-[#143d47] bg-[#061319]/90 flex flex-col p-2 gap-1.5 shrink-0">
               <div class="font-mono-tech text-[9px] tracking-[0.2em] text-[#397c8a] px-2 pt-1 pb-1 border-b border-[#143d47]">FILES_SUBSYS</div>
-              <button id="files-subtab-archive-btn" type="button" class="w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#48d1e8] bg-[#123844]/80 text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer">ARCHIVE</button>
+              <button id="files-subtab-current-btn" type="button" class="w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#48d1e8] bg-[#123844]/80 text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer">CURRENT</button>
+              <button id="files-subtab-archive-btn" type="button" class="w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer">ARCHIVE</button>
               <button id="files-subtab-profiles-btn" type="button" class="w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer">PROFILES</button>
               <button id="files-subtab-assignments-btn" type="button" class="w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer">ASSIGNMENTS</button>
               <button id="files-subtab-list-btn" type="button" class="w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer">LIST</button>
@@ -319,7 +320,8 @@
                 <button id="sort-entries-btn" type="button" class="font-mono-tech text-[10px] px-2 py-0.5 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-all tracking-wider uppercase cursor-pointer">Sort</button>
                 <div id="sort-entries-menu" class="hidden absolute right-3 sm:right-4 top-full mt-1 w-48 border border-[#48d1e8] bg-[#061319] shadow-[0_0_24px_rgba(72,209,232,0.28)] z-30 flex flex-col">
                   <button type="button" data-sort-mode="DATE_ADDED" class="w-full text-left px-3.5 py-2 font-mono-tech text-xs text-[#7df9ff] bg-[#123844]/80 hover:bg-[#123844]/80 border-b border-[#143d47] uppercase tracking-wider cursor-pointer">Date of Added</button>
-                  <button type="button" data-sort-mode="ALPHABETICAL" class="w-full text-left px-3.5 py-2 font-mono-tech text-xs text-[#7df9ff] hover:bg-[#123844]/80 uppercase tracking-wider cursor-pointer">Alphabetic Order</button>
+                  <button type="button" data-sort-mode="ALPHABETICAL" class="w-full text-left px-3.5 py-2 font-mono-tech text-xs text-[#7df9ff] hover:bg-[#123844]/80 border-b border-[#143d47] uppercase tracking-wider cursor-pointer">Alphabetic Order</button>
+                  <button type="button" data-sort-mode="AFFILIATION" class="hidden w-full text-left px-3.5 py-2 font-mono-tech text-xs text-[#7df9ff] hover:bg-[#123844]/80 uppercase tracking-wider cursor-pointer">Affiliation</button>
                 </div>
               </div>
               <div class="flex-1 overflow-y-auto cp-scroll p-3 sm:p-4 pt-2">
@@ -469,14 +471,19 @@
       <div class="p-5 overflow-y-auto cp-scroll flex-1">
         <pre id="modal-body" class="font-mono-tech text-xs sm:text-sm text-[#9beaf7] whitespace-pre-wrap leading-relaxed"></pre>
         <div id="modal-image-wrap" class="hidden mt-4 pt-3 border-t border-[#143d47]"><div class="font-mono-tech text-[10px] tracking-widest text-[#48d1e8] mb-2">ATTACHED_CAPTURES // CLICK TO ENLARGE</div><div id="modal-images-list" class="flex flex-wrap gap-2.5"></div></div>
+        <div id="modal-video-wrap" class="hidden mt-4 pt-3 border-t border-[#143d47]"><div class="font-mono-tech text-[10px] tracking-widest text-[#48d1e8] mb-2">ATTACHED_VIDEO // CLICK THUMBNAIL TO OPEN</div><div id="modal-video-container" class="w-full max-w-[9rem] aspect-video border border-[#236978] bg-[#040c10] overflow-hidden"></div></div>
       </div>
       <div id="reader-modal-footer" class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
-        <div class="flex items-center gap-2">
-          <button id="modal-delete-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors">DELETE</button>
-          <button id="modal-edit-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] transition-colors">EDIT</button>
+        <div id="reader-footer-left" class="flex items-center gap-2">
           <button id="modal-open-temp-link-btn" type="button" class="hidden font-mono-tech text-xs px-3.5 py-1.5 border border-[#48d1e8] bg-[#0e2e38]/90 text-[#7df9ff] hover:bg-[#184c5c] hover:text-white transition-colors uppercase tracking-wider">OPEN TEMP LINK</button>
         </div>
-        <div class="flex items-center gap-2"><span id="copy-feedback" class="font-mono-tech text-[10px] text-[#7df9ff] tracking-widest opacity-0 transition-opacity">COPIED</span><button id="modal-copy-btn" type="button" class="cp-btn text-xs py-1.5 px-4">COPY TEXT</button></div>
+        <div id="reader-footer-right" class="flex items-center gap-2 ml-auto">
+          <button id="modal-edit-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] transition-colors">EDIT</button>
+          <button id="modal-archive-btn" type="button" class="hidden font-mono-tech text-xs px-3.5 py-1.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] transition-colors uppercase tracking-wider">ARCHIVE</button>
+          <button id="modal-delete-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors">DELETE</button>
+          <span id="copy-feedback" class="font-mono-tech text-[10px] text-[#7df9ff] tracking-widest opacity-0 transition-opacity">COPIED</span>
+          <button id="modal-copy-btn" type="button" class="cp-btn text-xs py-1.5 px-4">COPY TEXT</button>
+        </div>
       </div>
     </div>
   </div>
@@ -490,7 +497,7 @@
       </div>
       <div class="p-5 overflow-y-auto cp-scroll flex-1 flex flex-col gap-3.5">
         <div><label for="create-title" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">SHARD TITLE</label><input id="create-title" type="text" required placeholder="ENTER SHARD DESIGNATION..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" /></div>
-        <div><label for="create-content" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">SHARD PAYLOAD / LOGS</label><textarea id="create-content" rows="6" required placeholder="WRITE ARCHIVE DATA OR INTEL..." class="w-full bg-[#040c10] border border-[#236978] p-3 font-mono-tech text-xs text-[#9beaf7] outline-none focus:border-[#48d1e8]"></textarea></div>
+        <div><label for="create-content" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">SHARD PAYLOAD / LOGS</label><textarea id="create-content" rows="4" required placeholder="WRITE ARCHIVE DATA OR INTEL..." class="w-full bg-[#040c10] border border-[#236978] p-3 font-mono-tech text-xs text-[#9beaf7] outline-none focus:border-[#48d1e8]"></textarea></div>
         <div id="create-classification-wrap" class="hidden pt-1"><label class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 border border-[#7a2028] bg-[#26080c]/75 w-full"><input id="create-secret-input" type="checkbox" class="w-4 h-4 accent-[#ff4d5a] cursor-pointer" /><span class="font-mono-tech text-[11px] tracking-widest text-[#ff9aa2] uppercase">SECRET (ADMINS &amp; MODERATORS ONLY)</span></label></div>
         <div>
           <label for="create-image-url-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ATTACH IMAGES VIA URL (MAX 4)</label>
@@ -498,9 +505,18 @@
           <div id="upload-image-status" class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] mt-1">0 / 4 OPTIC LINKS ATTACHED</div>
           <div id="create-image-preview-wrap" class="hidden mt-2 flex flex-col gap-1.5"></div>
         </div>
+        <div>
+          <label for="create-video-url-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ATTACH VIDEO VIA URL (MAX 1)</label>
+          <input id="create-video-url-input" type="url" placeholder="HTTPS://WWW.YOUTUBE.COM/WATCH?V=..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+          <div id="create-video-status" class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] mt-1">0 / 1 YOUTUBE LINK ATTACHED</div>
+        </div>
         <div id="create-prospect-friendly-wrap" class="pt-1">
           <label id="create-prospect-friendly-checkbox-label" class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 border border-[#1b5e34] bg-[#06170e]/85 w-full"><input id="create-prospect-friendly-input" type="checkbox" class="w-4 h-4 accent-[#4ade80] cursor-pointer" /><span class="font-mono-tech text-[11px] tracking-widest text-[#86efac] uppercase">TIMOUN FRIENDLY</span></label>
           <div id="create-prospect-friendly-notice" class="hidden px-3 py-2 border border-[#4ade80]/60 bg-[#06170e]/85 font-mono-tech text-[11px] tracking-widest text-[#4ade80] uppercase">TIMOUN ACCOUNTS CAN ONLY CREATE TIMOUN FRIENDLY ARCHIVE ENTRIES. THIS ENTRY WILL AUTOMATICALLY BE MARKED TIMOUN FRIENDLY.</div>
+        </div>
+        <div id="create-hangaround-friendly-wrap" class="pt-1">
+          <label id="create-hangaround-friendly-checkbox-label" class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 border border-[#115e59] bg-[#042f2e]/85 w-full"><input id="create-hangaround-friendly-input" type="checkbox" class="w-4 h-4 accent-[#2dd4bf] cursor-pointer" /><span class="font-mono-tech text-[11px] tracking-widest text-[#5eead4] uppercase">GRENN FRIENDLY</span></label>
+          <div id="create-hangaround-friendly-notice" class="hidden px-3 py-2 border border-[#2dd4bf]/60 bg-[#042f2e]/85 font-mono-tech text-[11px] tracking-widest text-[#2dd4bf] uppercase">GRENN ACCOUNTS CAN ONLY CREATE GRENN FRIENDLY ARCHIVE ENTRIES. THIS ENTRY WILL AUTOMATICALLY BE MARKED GRENN FRIENDLY.</div>
         </div>
       </div>
       <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
@@ -1013,7 +1029,7 @@
     const deletedMemberIdsInFlight = new Set();
     let currentUser = 'ADMIN', currentUserAliases = new Set(), openActiveUserDropdownKey = null, searchDebounceTimer = null;
     let globalSiteSettings = { backgroundUrl: '', uiAccentColor: '#48d1e8', uiFillOpacity: 75, uiOutlineOpacity: 100 };
-    let activeTab = 'FILES', filesSubTab = 'ARCHIVE', sortMode = 'DATE_ADDED', messageSubTab = 'PRIVATE';
+    let activeTab = 'FILES', filesSubTab = 'CURRENT', sortMode = 'DATE_ADDED', messageSubTab = 'PRIVATE';
     let selectedId = null, activePmId = null, activeStaffRequestId = null, isRequestReaderMaxed = false;
     let editingShardId = null, editingProfileId = null, activeProfileId = null, activeListId = null, listBoardSection = 'ENTRIES';
     let managingMemberId = null, editingHiredPersonId = null, pendingDeleteLinkObj = null;
@@ -1043,6 +1059,7 @@
     function isAdminAccount(username = currentUser) { return String(username || '').trim().toUpperCase() === 'ADMIN'; }
     function hasStaffPrivileges() { return isAdminAccount() || ['MODERATOR', 'LEADERSHIP', 'LIEUTENANT', 'SECRET_MODERATOR'].includes(String(currentRoleType || '').trim().toUpperCase()); }
     function isProspectAccount() { return !isAdminAccount() && !hasStaffPrivileges() && ['PROSPECT', 'INITIATE'].includes(String(currentRoleType || '').trim().toUpperCase()); }
+    function isHangAroundAccount() { return !isAdminAccount() && !hasStaffPrivileges() && !isProspectAccount() && ['HANG_AROUND'].includes(String(currentRoleType || '').trim().toUpperCase()); }
     function canCreateAssignment() { return hasStaffPrivileges(); }
 
     function getUserIdentitySet(username = currentUser) {
@@ -1157,14 +1174,15 @@
     const publicChatList = byId('public-chat-list'), publicChatForm = byId('public-chat-form'), publicChatInput = byId('public-chat-input');
 
     const readerModal = byId('reader-modal'), readerModalBox = byId('reader-modal-box'), readerModalHeader = byId('reader-modal-header'), readerModalFooter = byId('reader-modal-footer');
+    const readerFooterLeft = byId('reader-footer-left'), readerFooterRight = byId('reader-footer-right');
     const modalMetaTop = byId('modal-meta-top'), modalTitle = byId('modal-title'), modalMetaStrip = byId('modal-meta-strip'), modalBody = byId('modal-body');
-    const modalImageWrap = byId('modal-image-wrap'), modalImagesList = byId('modal-images-list'), closeReaderBtn = byId('close-reader-btn'), modalDeleteBtn = byId('modal-delete-btn'), modalEditBtn = byId('modal-edit-btn'), modalOpenTempLinkBtn = byId('modal-open-temp-link-btn'), modalCopyBtn = byId('modal-copy-btn'), copyFeedback = byId('copy-feedback');
+    const modalImageWrap = byId('modal-image-wrap'), modalImagesList = byId('modal-images-list'), closeReaderBtn = byId('close-reader-btn'), modalDeleteBtn = byId('modal-delete-btn'), modalEditBtn = byId('modal-edit-btn'), modalArchiveBtn = byId('modal-archive-btn'), modalOpenTempLinkBtn = byId('modal-open-temp-link-btn'), modalCopyBtn = byId('modal-copy-btn'), copyFeedback = byId('copy-feedback');
 
     const createModal = byId('create-modal'), createForm = byId('create-form'), createModalMeta = byId('create-modal-meta'), createModalTitle = byId('create-modal-title'), createClassificationWrap = byId('create-classification-wrap');
     const closeCreateBtn = byId('close-create-btn'), cancelCreateBtn = byId('cancel-create-btn'), createSubmitBtn = byId('create-submit-btn'), createDeleteBtn = byId('create-delete-btn'), createImageUrlInput = byId('create-image-url-input'), addImageUrlBtn = byId('add-image-url-btn');
-    const uploadImageStatus = byId('upload-image-status'), createImagePreviewWrap = byId('create-image-preview-wrap'), createTitleInput = byId('create-title'), createContentInput = byId('create-content'), createSecretInput = byId('create-secret-input');
+    const uploadImageStatus = byId('upload-image-status'), createImagePreviewWrap = byId('create-image-preview-wrap'), createVideoUrlInput = byId('create-video-url-input'), createVideoStatus = byId('create-video-status'), createTitleInput = byId('create-title'), createContentInput = byId('create-content'), createSecretInput = byId('create-secret-input');
     const createProspectFriendlyWrap = byId('create-prospect-friendly-wrap'), createProspectFriendlyCheckboxLabel = byId('create-prospect-friendly-checkbox-label'), createProspectFriendlyNotice = byId('create-prospect-friendly-notice'), createProspectFriendlyInput = byId('create-prospect-friendly-input');
-
+    const createHangaroundFriendlyWrap = byId('create-hangaround-friendly-wrap'), createHangaroundFriendlyCheckboxLabel = byId('create-hangaround-friendly-checkbox-label'), createHangaroundFriendlyNotice = byId('create-hangaround-friendly-notice'), createHangaroundFriendlyInput = byId('create-hangaround-friendly-input');
     const manageMemberModal = byId('manage-member-modal'), manageMemberForm = byId('manage-member-form'), closeManageMemberBtn = byId('close-manage-member-btn'), cancelManageMemberBtn = byId('cancel-manage-member-btn');
     const manageMemberStatus = byId('manage-member-status'), manageGiveAccessBtn = byId('manage-give-access-btn'), manageDeleteUserBtn = byId('manage-delete-user-btn'), manageConfirmDeleteBtn = byId('manage-confirm-delete-btn');
     const manageMemberName = byId('manage-member-name'), manageMemberTier = byId('manage-member-tier'), manageMemberRoleInput = byId('manage-member-role-input'), manageProspectWrap = byId('manage-prospect-wrap');
@@ -1205,7 +1223,7 @@
 
     const lightboxModal = byId('lightbox-modal'), lightboxImg = byId('lightbox-img'), lightboxTitle = byId('lightbox-title'), closeLightboxBtn = byId('close-lightbox-btn');
     const itemsGrid = byId('items-grid'), emptyState = byId('empty-state'), gridContainer = byId('grid-container'), filesSidebar = byId('files-sidebar');
-    const filesSubtabArchiveBtn = byId('files-subtab-archive-btn'), filesSubtabProfilesBtn = byId('files-subtab-profiles-btn'), filesSubtabAssignmentsBtn = byId('files-subtab-assignments-btn');
+    const filesSubtabCurrentBtn = byId('files-subtab-current-btn'), filesSubtabArchiveBtn = byId('files-subtab-archive-btn'), filesSubtabProfilesBtn = byId('files-subtab-profiles-btn'), filesSubtabAssignmentsBtn = byId('files-subtab-assignments-btn');
     const filesSubtabListBtn = byId('files-subtab-list-btn'), filesSubtabHiredBtn = byId('files-subtab-hired-btn'), filesSubtabLinksBtn = byId('files-subtab-links-btn'), filesSubtabShardsBtn = byId('files-subtab-shards-btn');
     const newProfileBtn = byId('new-profile-btn'), newAssignmentBtn = byId('new-assignment-btn'), newListBtn = byId('new-list-btn'), hiredAddPersonBtn = byId('hired-add-person-btn'), newLinkBtn = byId('new-link-btn');
     const messagesBoard = byId('messages-board'), searchBoxWrap = byId('search-box-wrap'), sortDropdownWrap = byId('sort-dropdown-wrap'), sortEntriesBtn = byId('sort-entries-btn'), sortEntriesMenu = byId('sort-entries-menu');
@@ -1215,10 +1233,19 @@
     const tempMemberNameInput = byId('temp-member-name-input'), tempMemberRoleInput = byId('temp-member-role-input');
 
     const makeDataShardModal = byId('make-data-shard-modal'), makeDataShardForm = byId('make-data-shard-form'), closeMakeDataShardBtn = byId('close-make-data-shard-btn'), concludeMakeDataShardBtn = byId('conclude-make-data-shard-btn'), cancelMakeDataShardBtn = byId('cancel-make-data-shard-btn');
+    const dataShardTitleInput = byId('data-shard-title-input'), dataShardSelectedCount = byId('data-shard-selected-count'), dataShardAddBtn = byId('data-shard-add-btn');
+    const dataShardSectionMenu = byId('data-shard-section-menu'), dataShardPickArchiveBtn = byId('data-shard-pick-archive-btn'), dataShardPickProfilesBtn = byId('data-shard-pick-profiles-btn');
+    const dataShardSelectedList = byId('data-shard-selected-list'), dataShardPickerPanel = byId('data-shard-picker-panel'), dataShardPickerHeading = byId('data-shard-picker-heading');
+    const closeDataShardPickerBtn = byId('close-data-shard-picker-btn'), dataShardPickerList = byId('data-shard-picker-list'), makeDataShardStatus = byId('make-data-shard-status');
     const encryptConfirmOverlay = byId('encrypt-confirm-overlay'), encryptChoiceYesBtn = byId('encrypt-choice-yes-btn'), encryptChoiceNoBtn = byId('encrypt-choice-no-btn'), encryptChoiceCancelBtn = byId('encrypt-choice-cancel-btn');
 
     const datashardResultModal = byId('datashard-result-modal'), datashardResultHeading = byId('datashard-result-heading'), datashardGeneratedPasswordWrap = byId('datashard-generated-password-wrap'), datashardGeneratedPassword = byId('datashard-generated-password');
     const datashardTempLinkWrap = byId('datashard-temp-link-wrap'), datashardTempLinkInput = byId('datashard-temp-link-input'), datashardCopyTempLinkBtn = byId('datashard-copy-temp-link-btn'), datashardOpenTempPageBtn = byId('datashard-open-temp-page-btn'), datashardResultOkayBtn = byId('datashard-result-okay-btn');
+
+    const datashardUnlockModal = byId('datashard-unlock-modal'), datashardUnlockForm = byId('datashard-unlock-form'), datashardUnlockTitle = byId('datashard-unlock-title');
+    const datashardUnlockInput = byId('datashard-unlock-input'), datashardUnlockStatus = byId('datashard-unlock-status'), closeDatashardUnlockBtn = byId('close-datashard-unlock-btn');
+    const cancelDatashardUnlockBtn = byId('cancel-datashard-unlock-btn'), datashardUnlockDeleteBtn = byId('datashard-unlock-delete-btn');
+    let pendingUnlockShard = null, pendingUnlockCallback = null;
 
     const TEMP_SHARD_TTL_MS = 24 * 60 * 60 * 1000;
     const temporaryShardStore = new Map();
@@ -1242,19 +1269,51 @@
       return collected.slice(0, MAX_IMAGES);
     }
 
-    const dataShardTitleInput = byId('data-shard-title-input'), dataShardSelectedCount = byId('data-shard-selected-count'), dataShardSelectedList = byId('data-shard-selected-list');
-    const dataShardAddBtn = byId('data-shard-add-btn'), dataShardSectionMenu = byId('data-shard-section-menu'), dataShardPickArchiveBtn = byId('data-shard-pick-archive-btn'), dataShardPickProfilesBtn = byId('data-shard-pick-profiles-btn');
-    const dataShardPickerPanel = byId('data-shard-picker-panel'), dataShardPickerHeading = byId('data-shard-picker-heading'), closeDataShardPickerBtn = byId('close-data-shard-picker-btn'), dataShardPickerList = byId('data-shard-picker-list'), makeDataShardStatus = byId('make-data-shard-status');
+    function extractYouTubeVideoId(rawUrl) {
+      const text = String(rawUrl || '').trim();
+      if (!text) return '';
+      const candidate = /^https?:\/\//i.test(text) ? text : `https://${text}`;
+      try {
+        const parsed = new URL(candidate);
+        const host = parsed.hostname.replace(/^www\./i, '').toLowerCase();
+        if (host === 'youtu.be') {
+          const id = parsed.pathname.replace(/^\/+/, '').split('/')[0] || '';
+          return /^[a-zA-Z0-9_-]{6,20}$/.test(id) ? id : '';
+        }
+        if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com' || host === 'youtube-nocookie.com') {
+          const vParam = parsed.searchParams.get('v') || '';
+          if (/^[a-zA-Z0-9_-]{6,20}$/.test(vParam)) return vParam;
+          const parts = parsed.pathname.split('/').filter(Boolean);
+          if (parts.length >= 2 && ['embed', 'v', 'shorts', 'live'].includes(parts[0].toLowerCase())) {
+            const id = parts[1];
+            return /^[a-zA-Z0-9_-]{6,20}$/.test(id) ? id : '';
+          }
+        }
+      } catch (_) {}
+      return '';
+    }
 
-    const datashardUnlockModal = byId('datashard-unlock-modal'), datashardUnlockForm = byId('datashard-unlock-form'), datashardUnlockTitle = byId('datashard-unlock-title');
-    const datashardUnlockInput = byId('datashard-unlock-input'), datashardUnlockStatus = byId('datashard-unlock-status'), closeDatashardUnlockBtn = byId('close-datashard-unlock-btn'), cancelDatashardUnlockBtn = byId('cancel-datashard-unlock-btn'), datashardUnlockDeleteBtn = byId('datashard-unlock-delete-btn');
-    let pendingUnlockShard = null, pendingUnlockCallback = null;
+    function syncCreateVideoStatus() {
+      if (!createVideoUrlInput || !createVideoStatus) return;
+      const raw = createVideoUrlInput.value.trim();
+      if (!raw) {
+        createVideoStatus.textContent = '0 / 1 YOUTUBE LINK ATTACHED';
+        createVideoStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#397c8a] mt-1';
+        return;
+      }
+      const ytId = extractYouTubeVideoId(raw);
+      if (ytId) {
+        createVideoStatus.textContent = `1 / 1 YOUTUBE LINK READY // ID: ${ytId}`;
+        createVideoStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#7df9ff] mt-1';
+      } else {
+        createVideoStatus.textContent = 'INVALID YOUTUBE URL';
+        createVideoStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#ff6b76] mt-1';
+      }
+    }
 
-    function generateShardPassword(length = 12) {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789!@#$%';
-      let out = '';
-      for (let i = 0; i < length; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
-      return out;
+    if (createVideoUrlInput) {
+      createVideoUrlInput.addEventListener('input', syncCreateVideoStatus);
+      createVideoUrlInput.addEventListener('change', syncCreateVideoStatus);
     }
 
     function openDatashardUnlockModal(shard, onUnlock = null) {
@@ -2063,18 +2122,32 @@
       if (!createModal) return;
       editingShardId = existingShard ? existingShard.id : null;
       pendingImages = existingShard ? [...getShardImages(existingShard)] : [];
+      const isCurrentTab = existingShard ? Boolean(existingShard.isCurrentEntry || existingShard.subTab === 'CURRENT') : (activeTab === 'FILES' && filesSubTab === 'CURRENT');
+      const hangAroundNewEntry = isHangAroundAccount() && !existingShard;
       const prospectOnly = isProspectAccount() && !existingShard;
-      if (createModalMeta) createModalMeta.textContent = editingShardId ? `SYS.ARCHIVE // EDIT_${String(editingShardId).slice(-4).toUpperCase()}` : 'SYS.ARCHIVE // WRITE_SHARD';
-      if (createModalTitle) createModalTitle.textContent = editingShardId ? 'EDIT ARCHIVE ENTRY' : 'NEW ARCHIVE ENTRY';
+      if (createModalMeta) createModalMeta.textContent = editingShardId
+        ? `SYS.${isCurrentTab ? 'CURRENT' : 'ARCHIVE'} // EDIT_${String(editingShardId).slice(-4).toUpperCase()}`
+        : `SYS.${isCurrentTab ? 'CURRENT' : 'ARCHIVE'} // WRITE_SHARD`;
+      if (createModalTitle) createModalTitle.textContent = editingShardId
+        ? (isCurrentTab ? 'EDIT CURRENT ENTRY' : 'EDIT ARCHIVE ENTRY')
+        : (isCurrentTab ? 'New Entry' : 'NEW ARCHIVE ENTRY');
       if (createSubmitBtn) createSubmitBtn.textContent = editingShardId ? 'Update' : 'Create';
       if (createDeleteBtn) createDeleteBtn.classList.toggle('hidden', !editingShardId);
       if (createTitleInput) createTitleInput.value = existingShard ? existingShard.title || '' : '';
       if (createContentInput) createContentInput.value = existingShard ? existingShard.content || '' : '';
       if (createImageUrlInput) createImageUrlInput.value = '';
-      showEl(createProspectFriendlyWrap);
-      if (createProspectFriendlyCheckboxLabel) createProspectFriendlyCheckboxLabel.classList.toggle('hidden', prospectOnly);
-      if (createProspectFriendlyNotice) createProspectFriendlyNotice.classList.toggle('hidden', !prospectOnly);
-      if (createProspectFriendlyInput) createProspectFriendlyInput.checked = prospectOnly ? true : Boolean(existingShard && existingShard.prospectFriendly);
+      if (createVideoUrlInput) createVideoUrlInput.value = existingShard ? (existingShard.videoUrl || '') : '';
+      syncCreateVideoStatus();
+      if (createProspectFriendlyWrap) createProspectFriendlyWrap.classList.toggle('hidden', hangAroundNewEntry);
+      if (createProspectFriendlyCheckboxLabel) createProspectFriendlyCheckboxLabel.classList.toggle('hidden', prospectOnly || hangAroundNewEntry);
+      if (createProspectFriendlyNotice) createProspectFriendlyNotice.classList.toggle('hidden', !prospectOnly || hangAroundNewEntry);
+      if (createProspectFriendlyInput) createProspectFriendlyInput.checked = hangAroundNewEntry ? false : (prospectOnly ? true : Boolean(existingShard && existingShard.prospectFriendly));
+      if (createHangaroundFriendlyWrap) {
+        showEl(createHangaroundFriendlyWrap);
+        if (createHangaroundFriendlyCheckboxLabel) createHangaroundFriendlyCheckboxLabel.classList.toggle('hidden', hangAroundNewEntry);
+        if (createHangaroundFriendlyNotice) createHangaroundFriendlyNotice.classList.toggle('hidden', !hangAroundNewEntry);
+        if (createHangaroundFriendlyInput) createHangaroundFriendlyInput.checked = hangAroundNewEntry ? true : Boolean(existingShard && existingShard.hangAroundFriendly);
+      }
       if (createClassificationWrap && createSecretInput) {
         if (hasStaffPrivileges()) { showEl(createClassificationWrap); createSecretInput.checked = Boolean(existingShard && existingShard.secret); }
         else { hideEl(createClassificationWrap); createSecretInput.checked = false; }
@@ -2088,7 +2161,10 @@
       editingShardId = null;
       pendingImages = [];
       if (createImageUrlInput) createImageUrlInput.value = '';
+      if (createVideoUrlInput) createVideoUrlInput.value = '';
+      syncCreateVideoStatus();
       if (createProspectFriendlyInput) createProspectFriendlyInput.checked = false;
+      if (createHangaroundFriendlyInput) createHangaroundFriendlyInput.checked = false;
       renderPendingImagesPreview();
       hideEl(createModal);
     }
@@ -2122,21 +2198,26 @@
         const content = createContentInput ? createContentInput.value.trim() : '';
         if (!title || !content) return;
         const isSecret = hasStaffPrivileges() ? Boolean(createSecretInput && createSecretInput.checked) : false;
-        const isProspectFriendly = isProspectAccount() ? true : Boolean(createProspectFriendlyInput && createProspectFriendlyInput.checked);
+        const isHangAroundFriendly = isHangAroundAccount() ? true : Boolean(createHangaroundFriendlyInput && createHangaroundFriendlyInput.checked);
+        const isProspectFriendly = isHangAroundAccount() ? false : (isProspectAccount() ? true : Boolean(createProspectFriendlyInput && createProspectFriendlyInput.checked));
         const now = new Date();
         const dateStr = `2077.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
         const randHex = () => Math.floor(Math.random() * 0xffff).toString(16).toUpperCase().padStart(4, '0');
         const byteSize = new Blob([content]).size;
         const sizeStr = byteSize >= 1024 ? `${(byteSize / 1024).toFixed(1)} KB` : `${byteSize} B`;
         const imgs = pendingImages.slice(0, MAX_IMAGES);
+        const rawVideo = createVideoUrlInput ? createVideoUrlInput.value.trim() : '';
+        const videoId = extractYouTubeVideoId(rawVideo);
+        const videoUrl = videoId ? `https://www.youtube.com/watch?v=${videoId}` : '';
 
         if (editingShardId) {
           const existing = records.find((r) => r.id === editingShardId);
           if (!existing) return;
+          const isCurrent = Boolean(existing.isCurrentEntry || existing.subTab === 'CURRENT');
           const updated = {
-            ...existing, title: title.toUpperCase().replace(/\s+/g, '_'), secret: isSecret, prospectFriendly: isProspectFriendly,
-            subtitle: isSecret ? `CLASSIFIED_SHARD // ${existing.author || currentUser}` : `CUSTOM_SHARD // ${existing.author || currentUser}`,
-            size: sizeStr, content, images: imgs, image: imgs[0] || null
+            ...existing, title: title.toUpperCase().replace(/\s+/g, '_'), secret: isSecret, prospectFriendly: isProspectFriendly, hangAroundFriendly: isHangAroundFriendly,
+            subtitle: isSecret ? `CLASSIFIED_SHARD // ${existing.author || currentUser}` : `${isCurrent ? 'CURRENT_SHARD' : 'CUSTOM_SHARD'} // ${existing.author || currentUser}`,
+            size: sizeStr, content, images: imgs, image: imgs[0] || null, videoUrl
           };
           records = records.map((r) => (r.id === existing.id ? updated : r));
           selectedId = updated.id;
@@ -2146,10 +2227,11 @@
           return;
         }
 
+        const isCurrentEntry = activeTab === 'FILES' && filesSubTab === 'CURRENT';
         const newShard = {
-          id: `shard-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, tab: 'FILES', secret: isSecret, prospectFriendly: isProspectFriendly,
-          title: title.toUpperCase().replace(/\s+/g, '_'), subtitle: isSecret ? `CLASSIFIED_SHARD // ${currentUser}` : `CUSTOM_SHARD // ${currentUser}`,
-          date: dateStr, author: currentUser, size: sizeStr, hash: `0x${randHex()}...${randHex()}`, content, images: imgs, image: imgs[0] || null, createdAt: Date.now()
+          id: `shard-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, tab: 'FILES', subTab: isCurrentEntry ? 'CURRENT' : 'ARCHIVE', isCurrentEntry, secret: isSecret, prospectFriendly: isProspectFriendly, hangAroundFriendly: isHangAroundFriendly,
+          title: title.toUpperCase().replace(/\s+/g, '_'), subtitle: isSecret ? `CLASSIFIED_SHARD // ${currentUser}` : `${isCurrentEntry ? 'CURRENT_SHARD' : 'CUSTOM_SHARD'} // ${currentUser}`,
+          date: dateStr, author: currentUser, size: sizeStr, hash: `0x${randHex()}...${randHex()}`, content, images: imgs, image: imgs[0] || null, videoUrl, createdAt: Date.now()
         };
         records = [newShard, ...records];
         selectedId = newShard.id;
@@ -2169,11 +2251,14 @@
     function closeLightbox() { if (!lightboxModal) return; if (lightboxImg) lightboxImg.src = ''; hideEl(lightboxModal); }
 
     let activeReaderRecord = null, activeReaderIsAssignment = false;
+    const modalVideoWrap = byId('modal-video-wrap'), modalVideoContainer = byId('modal-video-container');
 
     function closeReaderModal() {
       activeReaderRecord = null; activeReaderIsAssignment = false; activeShardId = null; activeAssignmentId = null;
       if (modalImagesList) modalImagesList.innerHTML = '';
       hideEl(modalImageWrap);
+      if (modalVideoContainer) modalVideoContainer.innerHTML = '';
+      hideEl(modalVideoWrap);
       hideEl(readerModal);
     }
 
@@ -2186,15 +2271,23 @@
       activeAssignmentId = isAssignment ? shard.id : null;
 
       const isSecret = Boolean(!isAssignment && shard.secret);
+      const isCurrentEntry = Boolean(!isAssignment && (shard.isCurrentEntry || shard.subTab === 'CURRENT'));
       const canModify = isAssignment ? canCreateAssignment() : (hasStaffPrivileges() || isSameUserIdentity(shard.author));
 
       if (readerModalBox) readerModalBox.className = isSecret ? 'w-full max-w-2xl border border-[#ff4d5a] bg-[#0b0507] shadow-[0_0_45px_rgba(255,77,90,0.32)] chamfer-md flex flex-col max-h-[88vh] hud-enter' : 'w-full max-w-2xl border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col max-h-[88vh] hud-enter';
       if (readerModalHeader) readerModalHeader.className = isSecret ? 'flex items-center justify-between px-5 py-3 border-b border-[#6e171e] bg-[#24070b]' : 'flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]';
       if (readerModalFooter) readerModalFooter.className = isSecret ? 'flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#6e171e] bg-[#1a0508]' : 'flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]';
+      if (readerFooterLeft && readerFooterRight && modalEditBtn && modalArchiveBtn && modalDeleteBtn) {
+        if (isCurrentEntry) {
+          readerFooterRight.append(modalEditBtn, modalArchiveBtn, modalDeleteBtn);
+        } else {
+          readerFooterLeft.prepend(modalDeleteBtn, modalEditBtn);
+        }
+      }
       if (closeReaderBtn) closeReaderBtn.className = isSecret ? 'font-mono-tech text-xs px-3 py-1.5 border border-[#7a2028] bg-[#26080c]/80 text-[#ff9aa2] hover:border-[#ff4d5a] hover:text-white transition-colors shrink-0' : 'font-mono-tech text-xs px-3 py-1.5 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76] transition-colors shrink-0';
       if (modalMetaTop) {
         modalMetaTop.className = isSecret ? 'font-mono-tech text-[10px] tracking-[0.2em] text-[#ff6b76] uppercase' : 'font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8] uppercase';
-        modalMetaTop.textContent = isAssignment ? 'DIRECTIVE // ACTIVE_ASSIGNMENT' : isSecret ? 'CLASSIFIED_SHARD // EYES_ONLY' : 'DATASHARD // DECRYPTED';
+        modalMetaTop.textContent = isAssignment ? 'DIRECTIVE // ACTIVE_ASSIGNMENT' : isSecret ? 'CLASSIFIED_SHARD // EYES_ONLY' : isCurrentEntry ? 'CURRENT_SHARD // DECRYPTED' : 'DATASHARD // DECRYPTED';
       }
       if (modalTitle) {
         modalTitle.className = isSecret ? 'font-hud font-bold text-xl sm:text-2xl tracking-wider text-[#ff9aa2] mt-0.5 truncate' : 'font-hud font-bold text-xl sm:text-2xl tracking-wider text-[#7df9ff] mt-0.5 truncate';
@@ -2224,10 +2317,25 @@
         }
       }
 
+      const ytVideoId = !isAssignment ? extractYouTubeVideoId(shard.videoUrl || '') : '';
+      if (modalVideoWrap && modalVideoContainer) {
+        if (ytVideoId) {
+          showEl(modalVideoWrap);
+          const rawVideoUrl = String(shard.videoUrl || '').trim();
+          const watchHref = /^https?:\/\//i.test(rawVideoUrl) ? rawVideoUrl : `https://www.youtube.com/watch?v=${ytVideoId}`;
+          const thumbUrl = `https://img.youtube.com/vi/${encodeURIComponent(ytVideoId)}/hqdefault.jpg`;
+          modalVideoContainer.innerHTML = `<a href="${escapeHtml(watchHref)}" target="_blank" rel="noopener noreferrer" title="Open video on YouTube" class="relative block w-full h-full group no-underline"><img src="${escapeHtml(thumbUrl)}" alt="YouTube video thumbnail" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${encodeURIComponent(ytVideoId)}/mqdefault.jpg';" class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.02]" /><span class="absolute inset-0 bg-black/25 group-hover:bg-black/15 transition-colors flex items-center justify-center"><span class="px-3.5 py-1.5 border border-[#48d1e8] bg-[#061319]/90 font-mono-tech text-xs tracking-widest text-[#7df9ff] group-hover:text-white group-hover:border-[#7df9ff] uppercase">OPEN VIDEO &gt;</span></span></a>`;
+        } else {
+          modalVideoContainer.innerHTML = '';
+          hideEl(modalVideoWrap);
+        }
+      }
+
       if (modalEditBtn) modalEditBtn.className = `${!isAssignment && canModify ? '' : 'hidden '}font-mono-tech text-xs px-3.5 py-1.5 border ${isSecret ? 'border-[#7a2028] bg-[#26080c]/80 text-[#ff9aa2] hover:border-[#ff4d5a] hover:text-white' : 'border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff]'} transition-colors uppercase tracking-wider`;
+      if (modalArchiveBtn) modalArchiveBtn.className = `${isCurrentEntry && canModify ? '' : 'hidden '}font-mono-tech text-xs px-3.5 py-1.5 border ${isSecret ? 'border-[#7a2028] bg-[#26080c]/80 text-[#ff9aa2] hover:border-[#ff4d5a] hover:text-white' : 'border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff]'} transition-colors uppercase tracking-wider`;
       if (modalDeleteBtn) modalDeleteBtn.className = `${canModify ? '' : 'hidden '}font-mono-tech text-xs px-3.5 py-1.5 border ${isSecret ? 'border-[#8f242f] bg-[#2c090e]/85 text-[#ff8a94] hover:bg-[#5c1118]/70 hover:border-[#ff4d5a] hover:text-white' : 'border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a]'} transition-colors uppercase tracking-wider`;
-      if (modalCopyBtn) modalCopyBtn.className = isSecret ? 'font-mono-tech text-xs font-bold tracking-[0.2em] uppercase py-1.5 px-4 border border-[#ff4d5a] bg-[#4a0d13]/85 text-[#ff9aa2] hover:bg-[#6e171e] hover:text-white transition-colors cursor-pointer' : 'cp-btn text-xs py-1.5 px-4';
-      if (copyFeedback) copyFeedback.className = `font-mono-tech text-[10px] ${isSecret ? 'text-[#ff9aa2]' : 'text-[#7df9ff]'} tracking-widest opacity-0 transition-opacity`;
+      if (modalCopyBtn) modalCopyBtn.className = `${isCurrentEntry ? 'hidden ' : ''}${isSecret ? 'font-mono-tech text-xs font-bold tracking-[0.2em] uppercase py-1.5 px-4 border border-[#ff4d5a] bg-[#4a0d13]/85 text-[#ff9aa2] hover:bg-[#6e171e] hover:text-white transition-colors cursor-pointer' : 'cp-btn text-xs py-1.5 px-4'}`;
+      if (copyFeedback) copyFeedback.className = `${isCurrentEntry ? 'hidden ' : ''}font-mono-tech text-[10px] ${isSecret ? 'text-[#ff9aa2]' : 'text-[#7df9ff]'} tracking-widest opacity-0 transition-opacity`;
       if (modalOpenTempLinkBtn) {
         const linkedTemp = !isAssignment ? getSavedTempShardForArchiveShard(shard) : null;
         modalOpenTempLinkBtn.classList.toggle('hidden', !linkedTemp);
@@ -2252,6 +2360,23 @@
       const target = records.find((r) => String(r.id) === String(activeReaderRecord.id)) || activeReaderRecord;
       closeReaderModal();
       openCreateModal(target);
+    });
+    bindClick(modalArchiveBtn, async () => {
+      if (!activeReaderRecord || activeReaderIsAssignment) return;
+      const target = records.find((r) => String(r.id) === String(activeReaderRecord.id)) || activeReaderRecord;
+      const archivedEntry = {
+        ...target,
+        subTab: 'ARCHIVE_ONLY',
+        isCurrentEntry: false,
+        subtitle: target.secret
+          ? (target.subtitle || `CLASSIFIED_SHARD // ${target.author || currentUser}`)
+          : String(target.subtitle || '').replace(/^CURRENT_SHARD\b/, 'CUSTOM_SHARD') || `CUSTOM_SHARD // ${target.author || currentUser}`
+      };
+      records = records.map((r) => (String(r.id) === String(archivedEntry.id) ? archivedEntry : r));
+      if (selectedId === archivedEntry.id) selectedId = null;
+      closeReaderModal();
+      renderWorkspace();
+      await saveShardToCloud(archivedEntry);
     });
     bindClick(modalDeleteBtn, async () => {
       if (!activeReaderRecord) return;
@@ -2443,7 +2568,7 @@
     bindClick(doneActiveUsersBtn, closeActiveUsersModal);
     bindModalClose(activeUsersModal, closeActiveUsersModal);
 
-    const canViewProfilesTab = () => !isProspectAccount();
+    const canViewProfilesTab = () => !isProspectAccount() && !isHangAroundAccount();
     const canViewSecretProfiles = () => hasStaffPrivileges();
     const canViewShardsTab = () => hasStaffPrivileges();
     const canCreateDataShard = () => !isProspectAccount();
@@ -2458,7 +2583,7 @@
     }
 
     function openProfileEditorModal(existingProfile = null) {
-      if (!profileEditorModal || isProspectAccount()) return;
+      if (!profileEditorModal || isProspectAccount() || isHangAroundAccount()) return;
       editingProfileId = existingProfile ? existingProfile.id : null;
       if (profileEditorMeta) profileEditorMeta.textContent = editingProfileId ? `SYS.PROFILES // EDIT_${String(editingProfileId).slice(-4).toUpperCase()}` : 'SYS.PROFILES // CREATE_DOSSIER';
       if (profileEditorTitle) profileEditorTitle.textContent = editingProfileId ? 'EDIT INVESTIGATION PROFILE' : 'NEW INVESTIGATION PROFILE';
@@ -2487,7 +2612,7 @@
     if (profileEditorForm) {
       profileEditorForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (isProspectAccount()) return;
+        if (isProspectAccount() || isHangAroundAccount()) return;
         const nameVal = profileNameInput ? profileNameInput.value.trim() : '';
         const descVal = profileDescriptionInput ? profileDescriptionInput.value.trim() : '';
         if (!nameVal || !descVal) { if (profileEditorStatus) profileEditorStatus.textContent = 'NAME AND NOTES ARE REQUIRED'; return; }
@@ -2511,7 +2636,7 @@
     }
 
     function openProfileReaderModal(profile) {
-      if (!profile || !profileReaderModal || isProspectAccount() || (profile.secret && !canViewSecretProfiles())) return;
+      if (!profile || !profileReaderModal || isProspectAccount() || isHangAroundAccount() || (profile.secret && !canViewSecretProfiles())) return;
       activeProfileId = profile.id;
       const isSecret = Boolean(profile.secret);
       const canModify = hasStaffPrivileges() || isSameUserIdentity(profile.addedBy);
@@ -3158,6 +3283,7 @@
 
     function syncFilesSubtabButtons() {
       const buttons = [
+        { el: filesSubtabCurrentBtn, tab: 'CURRENT', visible: true },
         { el: filesSubtabArchiveBtn, tab: 'ARCHIVE', visible: true },
         { el: filesSubtabProfilesBtn, tab: 'PROFILES', visible: canViewProfilesTab() },
         { el: filesSubtabAssignmentsBtn, tab: 'ASSIGNMENTS', visible: true },
@@ -3175,6 +3301,7 @@
     }
 
     [
+      [filesSubtabCurrentBtn, 'CURRENT', () => true],
       [filesSubtabArchiveBtn, 'ARCHIVE', () => true],
       [filesSubtabProfilesBtn, 'PROFILES', canViewProfilesTab],
       [filesSubtabAssignmentsBtn, 'ASSIGNMENTS', () => true],
@@ -3182,11 +3309,21 @@
       [filesSubtabHiredBtn, 'HIRED', () => true],
       [filesSubtabLinksBtn, 'LINKS', () => true],
       [filesSubtabShardsBtn, 'SHARDS', canViewShardsTab]
-    ].forEach(([btn, tabName, canOpen]) => bindClick(btn, () => { if (canOpen()) { filesSubTab = tabName; renderWorkspace(); } }));
+    ].forEach(([btn, tabName, canOpen]) => bindClick(btn, () => {
+      if (canOpen()) {
+        filesSubTab = tabName;
+        if (tabName === 'PROFILES') sortMode = 'AFFILIATION';
+        syncSortMenuSelection();
+        renderWorkspace();
+      }
+    }));
 
     function syncSortMenuSelection() {
       if (!sortEntriesMenu) return;
+      const isProfiles = activeTab === 'FILES' && filesSubTab === 'PROFILES';
+      if (!isProfiles && sortMode === 'AFFILIATION') sortMode = 'DATE_ADDED';
       sortEntriesMenu.querySelectorAll('[data-sort-mode]').forEach((btn) => {
+        if (btn.dataset.sortMode === 'AFFILIATION') btn.classList.toggle('hidden', !isProfiles);
         const isSelected = btn.dataset.sortMode === sortMode;
         btn.classList.toggle('bg-[#123844]/80', isSelected);
         btn.classList.toggle('text-[#7df9ff]', isSelected);
@@ -3194,10 +3331,18 @@
       });
     }
 
-    function sortWorkspaceItems(items, labelGetter) {
+    function sortWorkspaceItems(items, labelGetter, affiliationGetter = null) {
       const copy = [...items];
-      if (sortMode === 'ALPHABETICAL') copy.sort((a, b) => String(labelGetter(a) || '').localeCompare(String(labelGetter(b) || ''), undefined, { sensitivity: 'base' }));
-      else copy.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+      if (sortMode === 'AFFILIATION' && typeof affiliationGetter === 'function') {
+        copy.sort((a, b) => {
+          const affCmp = String(affiliationGetter(a) || 'NONE').localeCompare(String(affiliationGetter(b) || 'NONE'), undefined, { sensitivity: 'base' });
+          return affCmp !== 0 ? affCmp : String(labelGetter(a) || '').localeCompare(String(labelGetter(b) || ''), undefined, { sensitivity: 'base' });
+        });
+      } else if (sortMode === 'ALPHABETICAL') {
+        copy.sort((a, b) => String(labelGetter(a) || '').localeCompare(String(labelGetter(b) || ''), undefined, { sensitivity: 'base' }));
+      } else {
+        copy.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+      }
       return copy;
     }
 
@@ -3214,6 +3359,7 @@
       const isFiles = activeTab === 'FILES', isRoster = activeTab === 'ROSTER', isMessages = activeTab === 'MESSAGES', isAdminSettings = activeTab === 'ADMIN_SETTINGS';
       const isListSubTab = isFiles && filesSubTab === 'LIST', isLinksSubTab = isFiles && filesSubTab === 'LINKS', isAnyListSubTab = isListSubTab || isLinksSubTab;
       const isShardsSubTab = isFiles && filesSubTab === 'SHARDS', isProfilesSubTab = isFiles && filesSubTab === 'PROFILES', isAssignmentsSubTab = isFiles && filesSubTab === 'ASSIGNMENTS', isHiredSubTab = isFiles && filesSubTab === 'HIRED';
+      const isArchiveSubTab = isFiles && filesSubTab === 'ARCHIVE', isCurrentSubTab = isFiles && filesSubTab === 'CURRENT';
 
       if (adminSettingsView) adminSettingsView.classList.toggle('hidden', !isAdminSettings);
       if (messagesBoard) messagesBoard.classList.toggle('hidden', !isMessages);
@@ -3223,14 +3369,17 @@
       if (sortDropdownWrap) sortDropdownWrap.classList.toggle('hidden', !isFiles);
 
       if (addTempMemberBtn) addTempMemberBtn.classList.toggle('hidden', !(isRoster && hasStaffPrivileges()));
-      if (makeDataShardBtn) makeDataShardBtn.classList.toggle('hidden', !(isFiles && !isAnyListSubTab && !isProfilesSubTab && !isAssignmentsSubTab && !isHiredSubTab && canCreateDataShard()));
-      if (generateInformantLinkBtn) generateInformantLinkBtn.classList.toggle('hidden', !(isFiles && !isAnyListSubTab && !isShardsSubTab && !isProfilesSubTab && !isAssignmentsSubTab && !isHiredSubTab));
+      if (makeDataShardBtn) makeDataShardBtn.classList.toggle('hidden', !((isCurrentSubTab || isShardsSubTab) && canCreateDataShard()));
+      if (generateInformantLinkBtn) generateInformantLinkBtn.classList.toggle('hidden', !isCurrentSubTab);
       if (newProfileBtn) newProfileBtn.classList.toggle('hidden', !(isProfilesSubTab && canViewProfilesTab()));
       if (newAssignmentBtn) newAssignmentBtn.classList.toggle('hidden', !(isAssignmentsSubTab && canCreateAssignment()));
       if (newListBtn) newListBtn.classList.toggle('hidden', !isListSubTab);
       if (hiredAddPersonBtn) hiredAddPersonBtn.classList.toggle('hidden', !isHiredSubTab);
       if (newLinkBtn) newLinkBtn.classList.toggle('hidden', !isLinksSubTab);
-      if (newEntryBtn) newEntryBtn.classList.toggle('hidden', !(isFiles && filesSubTab === 'ARCHIVE'));
+      if (newEntryBtn) {
+        newEntryBtn.classList.toggle('hidden', !isCurrentSubTab);
+        newEntryBtn.textContent = '+ New_Entry';
+      }
 
       if (isAdminSettings) { if (recordCount) recordCount.textContent = 'SYSTEM CONFIG'; return; }
       if (isMessages) { renderMessagesView(); return; }
@@ -3294,24 +3443,55 @@
         return;
       }
 
-      if (filesSubTab === 'PROFILES' && !canViewProfilesTab()) filesSubTab = 'ARCHIVE';
-      if (filesSubTab === 'SHARDS' && !canViewShardsTab()) filesSubTab = 'ARCHIVE';
+      if (filesSubTab === 'PROFILES' && !canViewProfilesTab()) filesSubTab = 'CURRENT';
+      if (filesSubTab === 'SHARDS' && !canViewShardsTab()) filesSubTab = 'CURRENT';
       syncFilesSubtabButtons();
       itemsGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3';
 
       if (filesSubTab === 'PROFILES') {
+        if (!canViewProfilesTab()) { showEmpty('ACCESS RESTRICTED FOR GRENN (HANGAROUND) ACCOUNTS.'); return; }
         const allowSecret = canViewSecretProfiles();
         const visibleProfiles = sortWorkspaceItems(profiles.filter((p) => {
           if (p.secret && !allowSecret) return false;
           return !queryStr || [p.name, p.association, p.role, p.description].some((v) => String(v || '').toLowerCase().includes(queryStr));
-        }), (p) => p.name || '');
+        }), (p) => p.name || '', (p) => p.association || 'NONE');
         if (recordCount) recordCount.textContent = `${visibleProfiles.length} PROFILE${visibleProfiles.length === 1 ? '' : 'S'}`;
         if (visibleProfiles.length === 0) { showEmpty('NO INVESTIGATION PROFILES FOUND.'); return; }
         hideEl(emptyState);
-        itemsGrid.innerHTML = visibleProfiles.map((prof) => {
+
+        const renderProfileCard = (prof) => {
           const isSec = Boolean(prof.secret);
           return `<div data-open-profile-id="${escapeHtml(prof.id)}" class="archive-card ${isSec ? 'secret-card' : ''} justify-between"><div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(prof.name || 'UNKNOWN_SUBJECT')}</span>${isSec ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border border-[#ff4d5a] bg-[#4a0d13]/80 text-[#ff9aa2] uppercase shrink-0">SECRET</span>' : ''}</div><div class="font-mono-tech text-[10px] tracking-widest ${isSec ? 'text-[#e05a65]' : 'text-[#397c8a]'} truncate mt-0.5">ROLE // ${escapeHtml(prof.role || 'UNKNOWN')} // AFFIL // ${escapeHtml(prof.association || 'NONE')}</div></div><span class="font-mono-tech text-[10px] ${isSec ? 'text-[#ff6b76]' : 'text-[#48d1e8]'} shrink-0">OPEN &gt;</span></div>`;
-        }).join('');
+        };
+
+        if (sortMode === 'AFFILIATION') {
+          itemsGrid.className = 'flex flex-col gap-3';
+          const groupedByAffil = new Map();
+          visibleProfiles.forEach((prof) => {
+            const rawAffil = String(prof.association || '').trim().toUpperCase();
+            const key = rawAffil || 'NONE';
+            if (!groupedByAffil.has(key)) groupedByAffil.set(key, []);
+            groupedByAffil.get(key).push(prof);
+          });
+
+          const sortedAffilKeys = Array.from(groupedByAffil.keys()).sort((a, b) => {
+            if (a === 'NONE') return 1;
+            if (b === 'NONE') return -1;
+            return a.localeCompare(b, undefined, { sensitivity: 'base' });
+          });
+
+          let groupedHtml = '', hasPriorGroup = false;
+          for (const affilKey of sortedAffilKeys) {
+            const groupList = groupedByAffil.get(affilKey) || [];
+            if (groupList.length === 0) continue;
+            groupedHtml += `<div class="flex flex-col gap-2 ${hasPriorGroup ? 'mt-2 pt-1 border-t border-[#143d47]/60' : ''}"><div class="font-mono-tech text-[11px] tracking-[0.22em] text-[#48d1e8] border-b border-[#143d47] pb-1.5">${escapeHtml(affilKey)} // ${groupList.length}</div><div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">${groupList.map(renderProfileCard).join('')}</div></div>`;
+            hasPriorGroup = true;
+          }
+          itemsGrid.innerHTML = groupedHtml;
+        } else {
+          itemsGrid.innerHTML = visibleProfiles.map(renderProfileCard).join('');
+        }
+
         itemsGrid.querySelectorAll('[data-open-profile-id]').forEach((card) => card.addEventListener('click', () => { const prof = profiles.find((p) => String(p.id) === String(card.dataset.openProfileId)); if (prof) openProfileReaderModal(prof); }));
         return;
       }
@@ -3389,18 +3569,24 @@
       }
 
       const prospectRestricted = isProspectAccount();
+      const hangAroundRestricted = isHangAroundAccount();
+      const isCurrentView = filesSubTab === 'CURRENT';
       const visibleRecords = sortWorkspaceItems(records.filter((r) => {
-        if (r.tab === 'SHARDS' || r.isDataShard || (r.secret && !hasStaffPrivileges()) || (prospectRestricted && !r.prospectFriendly)) return false;
+        if (r.tab === 'SHARDS' || r.isDataShard || (r.secret && !hasStaffPrivileges())) return false;
+        if (prospectRestricted && !r.prospectFriendly && !r.hangAroundFriendly) return false;
+        if (hangAroundRestricted && !r.hangAroundFriendly) return false;
+        const recordIsCurrent = Boolean(r.isCurrentEntry || r.subTab === 'CURRENT');
+        if (isCurrentView !== recordIsCurrent) return false;
         return !queryStr || [r.title, r.subtitle, r.content].some((v) => String(v || '').toLowerCase().includes(queryStr));
       }), (r) => r.title || '');
 
       if (recordCount) recordCount.textContent = `${visibleRecords.length} RECORD${visibleRecords.length === 1 ? '' : 'S'}`;
-      if (visibleRecords.length === 0) { showEmpty('NO MATCHING DATA SHARDS FOUND IN CURRENT SECTOR.'); return; }
+      if (visibleRecords.length === 0) { showEmpty(hangAroundRestricted ? 'NO GRENN FRIENDLY RECORDS IN THIS SECTOR.' : (isCurrentView ? 'NO CURRENT RECORDS FOUND IN THIS SECTOR.' : 'NO MATCHING DATA SHARDS FOUND IN CURRENT SECTOR.')); return; }
       hideEl(emptyState);
 
       itemsGrid.innerHTML = visibleRecords.map((shard) => {
-        const isSec = Boolean(shard.secret), isPf = Boolean(shard.prospectFriendly);
-        return `<div data-open-archive-id="${escapeHtml(shard.id)}" class="archive-card ${isSec ? 'secret-card' : ''} ${selectedId === shard.id ? 'selected' : ''} justify-between"><div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(shard.title || 'UNTITLED_SHARD')}</span>${isSec ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border border-[#ff4d5a] bg-[#4a0d13]/80 text-[#ff9aa2] uppercase shrink-0">SECRET</span>' : ''}${isPf ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border border-[#22c55e] bg-[#072113] text-[#86efac] uppercase shrink-0">TIMOUN FRIENDLY</span>' : ''}</div><div class="font-mono-tech text-[10px] tracking-widest ${isSec ? 'text-[#e05a65]' : 'text-[#397c8a]'} truncate mt-0.5">${escapeHtml(shard.subtitle || '')}</div></div><span class="font-mono-tech text-[10px] ${isSec ? 'text-[#ff6b76]' : 'text-[#48d1e8]'} shrink-0">${escapeHtml(shard.date || '')}</span></div>`;
+        const isSec = Boolean(shard.secret), isPf = Boolean(shard.prospectFriendly), isHf = Boolean(shard.hangAroundFriendly);
+        return `<div data-open-archive-id="${escapeHtml(shard.id)}" class="archive-card ${isSec ? 'secret-card' : ''} ${selectedId === shard.id ? 'selected' : ''} justify-between"><div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(shard.title || 'UNTITLED_SHARD')}</span>${isSec ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border border-[#ff4d5a] bg-[#4a0d13]/80 text-[#ff9aa2] uppercase shrink-0">SECRET</span>' : ''}${isPf ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border border-[#22c55e] bg-[#072113] text-[#86efac] uppercase shrink-0">TIMOUN FRIENDLY</span>' : ''}${isHf ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border border-[#14b8a6] bg-[#042f2e] text-[#5eead4] uppercase shrink-0">GRENN FRIENDLY</span>' : ''}</div><div class="font-mono-tech text-[10px] tracking-widest ${isSec ? 'text-[#e05a65]' : 'text-[#397c8a]'} truncate mt-0.5">${escapeHtml(shard.subtitle || '')}</div></div><span class="font-mono-tech text-[10px] ${isSec ? 'text-[#ff6b76]' : 'text-[#48d1e8]'} shrink-0">${escapeHtml(shard.date || '')}</span></div>`;
       }).join('');
 
       itemsGrid.querySelectorAll('[data-open-archive-id]').forEach((card) => card.addEventListener('click', () => {
@@ -3424,27 +3610,45 @@
 
     const saveShardToCloud = (shard) => writeCloudDoc(shardsCollection, shard?.id, shard, 'Save shard');
     const deleteShardFromCloud = (shardId) => removeCloudDoc(shardsCollection, shardId, 'Delete shard');
-    const saveProfileToCloud = (profile) => writeCloudDoc(profilesCollection, profile?.id, profile, 'Save profile');
-    const deleteProfileFromCloud = (profileId) => removeCloudDoc(profilesCollection, profileId, 'Delete profile');
+    const saveProfileToCloud = (prof) => writeCloudDoc(profilesCollection, prof?.id, prof, 'Save profile');
+    const deleteProfileFromCloud = (profId) => removeCloudDoc(profilesCollection, profId, 'Delete profile');
     const saveMemberToCloud = (member) => writeCloudDoc(rosterCollection, member?.id, member, 'Save member');
     const deleteMemberFromCloud = (memberId) => removeCloudDoc(rosterCollection, memberId, 'Delete member');
-    const saveApprovedAccountToCloud = (account) => writeCloudDoc(approvedAccountsCollection, account?.id, account, 'Save approved account');
-    const deleteApprovedAccountFromCloud = (accountId) => removeCloudDoc(approvedAccountsCollection, accountId, 'Delete approved account');
+    const saveApprovedAccountToCloud = (acc) => writeCloudDoc(approvedAccountsCollection, acc?.id, acc, 'Save approved account');
+    const deleteApprovedAccountFromCloud = (accId) => removeCloudDoc(approvedAccountsCollection, accId, 'Delete approved account');
     const deleteAccountRequestFromCloud = (reqId) => removeCloudDoc(accountRequestsCollection, reqId, 'Delete account request');
-    const saveUserRequestToCloud = (reqObj) => writeCloudDoc(userRequestsCollection, reqObj?.id, reqObj, 'Save user request');
+    const saveUserRequestToCloud = (req) => writeCloudDoc(userRequestsCollection, req?.id, req, 'Save user request');
     const deleteUserRequestFromCloud = (reqId) => removeCloudDoc(userRequestsCollection, reqId, 'Delete user request');
-    const saveUserNotificationToCloud = (notifObj) => writeCloudDoc(userNotificationsCollection, notifObj?.id, notifObj, 'Save notification');
+    const saveUserNotificationToCloud = (notif) => writeCloudDoc(userNotificationsCollection, notif?.id, notif, 'Save notification');
     const deleteUserNotificationFromCloud = (notifId) => removeCloudDoc(userNotificationsCollection, notifId, 'Delete notification');
-    const savePrivateMessageToCloud = (pmObj) => writeCloudDoc(privateMessagesCollection, pmObj?.id, pmObj, 'Save PM');
+    const savePrivateMessageToCloud = (pm) => writeCloudDoc(privateMessagesCollection, pm?.id, pm, 'Save PM');
     const deletePrivateMessageFromCloud = (pmId) => removeCloudDoc(privateMessagesCollection, pmId, 'Delete PM');
-    const savePublicChatMessageToCloud = (chatObj) => writeCloudDoc(publicChatCollection, chatObj?.id, chatObj, 'Save public chat');
+    const savePublicChatMessageToCloud = (msg) => writeCloudDoc(publicChatCollection, msg?.id, msg, 'Save chat message');
 
     function startCloudSync() {
       stopCloudSync();
-      if (!db) { if (cloudSyncBadge) cloudSyncBadge.textContent = 'CLOUD // LOCAL_MODE'; return; }
-      if (cloudSyncBadge) cloudSyncBadge.textContent = 'CLOUD // ONLINE';
-
-      if (shardsCollection) firestoreUnsubscribers.push(onSnapshot(shardsCollection, (snap) => { records = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); if (activeTab === 'FILES') renderWorkspace(); }));
+      if (cloudSyncBadge) cloudSyncBadge.textContent = db ? 'CLOUD // ONLINE' : 'CLOUD // OFFLINE';
+      if (shardsCollection) firestoreUnsubscribers.push(onSnapshot(shardsCollection, (snap) => {
+        const toMigrate = [];
+        records = snap.docs.map((d) => {
+          const item = { id: d.id, ...d.data() };
+          if (item.tab !== 'SHARDS' && !item.isDataShard && item.subTab !== 'ARCHIVE_ONLY' && !(item.isCurrentEntry || item.subTab === 'CURRENT')) {
+            const migrated = {
+              ...item,
+              subTab: 'CURRENT',
+              isCurrentEntry: true,
+              subtitle: item.secret
+                ? (item.subtitle || `CLASSIFIED_SHARD // ${item.author || 'UNKNOWN'}`)
+                : String(item.subtitle || '').replace(/^CUSTOM_SHARD\b/, 'CURRENT_SHARD') || `CURRENT_SHARD // ${item.author || 'UNKNOWN'}`
+            };
+            toMigrate.push(migrated);
+            return migrated;
+          }
+          return item;
+        }).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        if (toMigrate.length > 0) Promise.all(toMigrate.map((entry) => saveShardToCloud(entry)));
+        if (activeTab === 'FILES') renderWorkspace();
+      }));
       if (profilesCollection) firestoreUnsubscribers.push(onSnapshot(profilesCollection, (snap) => { profiles = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); if (activeTab === 'FILES' && filesSubTab === 'PROFILES') renderWorkspace(); }));
       if (listsCollection) {
         firestoreUnsubscribers.push(onSnapshot(listsCollection, (snap) => {
@@ -3579,7 +3783,7 @@
       clockIntervalId = setInterval(updateHudClock, 15000);
 
       hideEl(loginScreen); showEl(desktopScreen);
-      activeTab = 'FILES'; filesSubTab = 'ARCHIVE';
+      activeTab = 'FILES'; filesSubTab = 'CURRENT';
       navModules.forEach((b) => b.classList.toggle('active', b.dataset.tab === 'FILES'));
       if (activeSectorLabel) activeSectorLabel.textContent = 'SECTOR_01 // ARCHIVE_ROOT';
 
