@@ -1060,6 +1060,8 @@
     function hasStaffPrivileges() { return isAdminAccount() || ['MODERATOR', 'LEADERSHIP', 'LIEUTENANT', 'SECRET_MODERATOR'].includes(String(currentRoleType || '').trim().toUpperCase()); }
     function isProspectAccount() { return !isAdminAccount() && !hasStaffPrivileges() && ['PROSPECT', 'INITIATE'].includes(String(currentRoleType || '').trim().toUpperCase()); }
     function isHangAroundAccount() { return !isAdminAccount() && !hasStaffPrivileges() && !isProspectAccount() && ['HANG_AROUND'].includes(String(currentRoleType || '').trim().toUpperCase()); }
+    function canArchiveEntries() { return !isProspectAccount() && !isHangAroundAccount(); }
+    function canEditEntries() { return !isProspectAccount() && !isHangAroundAccount(); }
     function canCreateAssignment() { return hasStaffPrivileges(); }
 
     function getUserIdentitySet(username = currentUser) {
@@ -2273,7 +2275,8 @@
       const isSecret = Boolean(!isAssignment && shard.secret);
       const isCurrentEntry = Boolean(!isAssignment && (shard.isCurrentEntry || shard.subTab === 'CURRENT'));
       const canModify = isAssignment ? canCreateAssignment() : (hasStaffPrivileges() || isSameUserIdentity(shard.author));
-
+      const canEdit = !isAssignment && (canModify || canEditEntries());
+      const canArchive = isCurrentEntry && (canModify || canArchiveEntries());
       if (readerModalBox) readerModalBox.className = isSecret ? 'w-full max-w-2xl border border-[#ff4d5a] bg-[#0b0507] shadow-[0_0_45px_rgba(255,77,90,0.32)] chamfer-md flex flex-col max-h-[88vh] hud-enter' : 'w-full max-w-2xl border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col max-h-[88vh] hud-enter';
       if (readerModalHeader) readerModalHeader.className = isSecret ? 'flex items-center justify-between px-5 py-3 border-b border-[#6e171e] bg-[#24070b]' : 'flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]';
       if (readerModalFooter) readerModalFooter.className = isSecret ? 'flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#6e171e] bg-[#1a0508]' : 'flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]';
@@ -2331,8 +2334,8 @@
         }
       }
 
-      if (modalEditBtn) modalEditBtn.className = `${!isAssignment && canModify ? '' : 'hidden '}font-mono-tech text-xs px-3.5 py-1.5 border ${isSecret ? 'border-[#7a2028] bg-[#26080c]/80 text-[#ff9aa2] hover:border-[#ff4d5a] hover:text-white' : 'border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff]'} transition-colors uppercase tracking-wider`;
-      if (modalArchiveBtn) modalArchiveBtn.className = `${isCurrentEntry && canModify ? '' : 'hidden '}font-mono-tech text-xs px-3.5 py-1.5 border ${isSecret ? 'border-[#7a2028] bg-[#26080c]/80 text-[#ff9aa2] hover:border-[#ff4d5a] hover:text-white' : 'border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff]'} transition-colors uppercase tracking-wider`;
+      if (modalEditBtn) modalEditBtn.className = `${canEdit ? '' : 'hidden '}font-mono-tech text-xs px-3.5 py-1.5 border ${isSecret ? 'border-[#7a2028] bg-[#26080c]/80 text-[#ff9aa2] hover:border-[#ff4d5a] hover:text-white' : 'border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff]'} transition-colors uppercase tracking-wider`;
+      if (modalArchiveBtn) modalArchiveBtn.className = `${canArchive ? '' : 'hidden '}font-mono-tech text-xs px-3.5 py-1.5 border ${isSecret ? 'border-[#7a2028] bg-[#26080c]/80 text-[#ff9aa2] hover:border-[#ff4d5a] hover:text-white' : 'border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff]'} transition-colors uppercase tracking-wider`;
       if (modalDeleteBtn) modalDeleteBtn.className = `${canModify ? '' : 'hidden '}font-mono-tech text-xs px-3.5 py-1.5 border ${isSecret ? 'border-[#8f242f] bg-[#2c090e]/85 text-[#ff8a94] hover:bg-[#5c1118]/70 hover:border-[#ff4d5a] hover:text-white' : 'border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a]'} transition-colors uppercase tracking-wider`;
       if (modalCopyBtn) modalCopyBtn.className = `${isCurrentEntry ? 'hidden ' : ''}${isSecret ? 'font-mono-tech text-xs font-bold tracking-[0.2em] uppercase py-1.5 px-4 border border-[#ff4d5a] bg-[#4a0d13]/85 text-[#ff9aa2] hover:bg-[#6e171e] hover:text-white transition-colors cursor-pointer' : 'cp-btn text-xs py-1.5 px-4'}`;
       if (copyFeedback) copyFeedback.className = `${isCurrentEntry ? 'hidden ' : ''}font-mono-tech text-[10px] ${isSecret ? 'text-[#ff9aa2]' : 'text-[#7df9ff]'} tracking-widest opacity-0 transition-opacity`;
@@ -2364,6 +2367,7 @@
     bindClick(modalArchiveBtn, async () => {
       if (!activeReaderRecord || activeReaderIsAssignment) return;
       const target = records.find((r) => String(r.id) === String(activeReaderRecord.id)) || activeReaderRecord;
+      if (!(hasStaffPrivileges() || isSameUserIdentity(target.author) || canArchiveEntries())) return;
       const archivedEntry = {
         ...target,
         subTab: 'ARCHIVE_ONLY',
