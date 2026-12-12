@@ -936,7 +936,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, getDocs, query, where, arrayUnion } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCoa87CgsnJlua6Pz3Lrq8W5tm4ouXR1FU",
@@ -950,7 +950,7 @@
 
     let db = null, shardsCollection = null, profilesCollection = null, listsCollection = null, rosterCollection = null;
     let accountRequestsCollection = null, approvedAccountsCollection = null, privateMessagesCollection = null, publicChatCollection = null;
-    let userRequestsCollection = null, userNotificationsCollection = null, tempShardsCollection = null, activeSessionsCollection = null, siteSettingsDocRef = null;
+    let userRequestsCollection = null, userNotificationsCollection = null, loggedLoginIpsCollection = null, tempShardsCollection = null, activeSessionsCollection = null, siteSettingsDocRef = null;
 
     try {
       const firebaseApp = initializeApp(firebaseConfig);
@@ -965,6 +965,7 @@
       publicChatCollection = collection(db, "public_chat_messages");
       userRequestsCollection = collection(db, "user_requests");
       userNotificationsCollection = collection(db, "user_notifications");
+      loggedLoginIpsCollection = collection(db, "logged_login_ips");
       tempShardsCollection = collection(db, "temporary_shards");
       activeSessionsCollection = collection(db, "active_sessions");
       siteSettingsDocRef = doc(db, "site_settings", "global");
@@ -1023,8 +1024,8 @@
     drawStaticBackdrop();
 
     let records = [], profiles = [], assignments = [], archiveLists = [], standaloneLinks = [], hiredPeople = [], rosterMembers = [];
-    let accountRequests = [], approvedAccounts = [], privateMessages = [], publicChatMessages = [], userRequests = [], userNotifications = [], activeSessions = [];
-    let currentSessionId = null, currentUserIp = '', sessionHeartbeatIntervalId = null, sessionPruneIntervalId = null;
+    let accountRequests = [], approvedAccounts = [], privateMessages = [], publicChatMessages = [], userRequests = [], userNotifications = [], activeSessions = [], loggedLoginIps = [];
+    let currentSessionId = null, currentUserIp = '', sessionHeartbeatIntervalId = null, sessionPruneIntervalId = null, hasCheckedLoginIpThisSession = false;
     const ACTIVE_SESSION_TTL_MS = 45 * 1000, SESSION_HEARTBEAT_MS = 15 * 1000;
     const deletedMemberIdsInFlight = new Set();
     let currentUser = 'ADMIN', currentUserAliases = new Set(), openActiveUserDropdownKey = null, searchDebounceTimer = null;
@@ -1035,7 +1036,13 @@
     let managingMemberId = null, editingHiredPersonId = null, pendingDeleteLinkObj = null;
     const MAX_IMAGES = 4;
     let currentRoleType = 'ADMIN', pendingImages = [], draftDataShardItems = [], activeDataShardPickerKind = null;
-    let activeShardId = null, activeAssignmentId = null, dismissedNotificationKeys = new Set();
+    let activeShardId = null, activeAssignmentId = null, dismissedNotificationKeys = new Set(), dismissedIpNotificationSignatures = new Set();
+    const STALE_IP_NOTIF_PREFIXES = ['NEW LOGIN IP // MALICE'];
+    const DISMISSED_IP_NOTIF_STORAGE_KEY = 'vdb_dismissed_ip_notifs_v1';
+    try {
+      const savedDismissedSigs = JSON.parse(localStorage.getItem(DISMISSED_IP_NOTIF_STORAGE_KEY) || '[]');
+      if (Array.isArray(savedDismissedSigs)) savedDismissedSigs.forEach((s) => { if (s) dismissedIpNotificationSignatures.add(String(s)); });
+    } catch (_) {}
     let firestoreUnsubscribers = [], globalSettingsUnsubscriber = null, clockIntervalId = null, isSubmittingRequest = false;
 
     function copyTextToClipboard(text) {
@@ -2964,40 +2971,145 @@
       makeRequestForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (isSubmittingRequest) return;
-        const titleVal = makeRequestTitleInput ? makeRequestTitleInput.value.trim() : '', bodyVal = makeRequestBodyInput ? makeRequestBodyInput.value.trim() : '';
+        const titleVal = makeRequestTitleInput ? makeRequestTitleInput.value.trim() : '';
+        const bodyVal = makeRequestBodyInput ? makeRequestBodyInput.value.trim() : '';
         if (!titleVal || !bodyVal) return;
+
         isSubmittingRequest = true;
-        const reqObj = { id: `ureq-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, title: titleVal.toUpperCase(), body: bodyVal, sender: currentUser || 'OPERATIVE', status: 'PENDING', archived: false, createdAt: Date.now() };
-        userRequests = [reqObj, ...userRequests];
-        updateRequestsBadge(); hideEl(makeRequestModal);
-        try { await saveUserRequestToCloud(reqObj); } finally { isSubmittingRequest = false; }
+        try {
+          const nowMs = Date.now();
+          const reqObj = {
+            id: `ureq-${nowMs}-${Math.random().toString(36).slice(2, 6)}`,
+            sender: currentUser,
+            title: titleVal.toUpperCase(),
+            body: bodyVal,
+            status: 'PENDING',
+            archived: false,
+            isIntel: false,
+            createdAt: nowMs
+          };
+          userRequests = [reqObj, ...userRequests];
+          updateRequestsBadge();
+          if (requestsModal && !requestsModal.classList.contains('hidden')) renderRequestsModal();
+          hideEl(makeRequestModal);
+          await saveUserRequestToCloud(reqObj);
+        } finally {
+          isSubmittingRequest = false;
+        }
       });
+    }
+
+    function getIpNotificationSignature(n) {
+      const titleKey = String(n?.requestTitle || '').trim().toUpperCase();
+      if (!titleKey.startsWith('NEW LOGIN IP //')) return '';
+      const ipPart = String(n?.status || '').split('(')[0].trim();
+      return `${titleKey}::${ipPart}`;
+    }
+
+    function isStaleMaliceIpNotification(n) {
+      const titleKey = String(n?.requestTitle || '').trim().toUpperCase();
+      const actorKey = String(n?.actor || '').trim().toUpperCase();
+      return (
+        STALE_IP_NOTIF_PREFIXES.some((prefix) => titleKey === prefix || titleKey.startsWith(`${prefix} `)) ||
+        (titleKey.startsWith('NEW LOGIN IP //') && actorKey === 'MALICE')
+      );
+    }
+
+    function purgeStaleMaliceIpNotifications() {
+      const staleIds = userNotifications
+        .filter((n) => isStaleMaliceIpNotification(n))
+        .map((n) => String(n?.id || '').trim())
+        .filter(Boolean);
+      if (staleIds.length === 0) return;
+      const staleIdSet = new Set(staleIds);
+      userNotifications = userNotifications.filter((n) => !staleIdSet.has(String(n?.id || '').trim()));
+      staleIds.forEach((id) => {
+        dismissedNotificationKeys.add(id);
+        void deleteUserNotificationFromCloud(id);
+      });
+    }
+
+    function isNewIpNotification(n) {
+      return Boolean(getIpNotificationSignature(n));
+    }
+
+    function persistDismissedIpSignature(sig) {
+      if (!sig) return;
+      dismissedIpNotificationSignatures.add(sig);
+      try {
+        localStorage.setItem(DISMISSED_IP_NOTIF_STORAGE_KEY, JSON.stringify(Array.from(dismissedIpNotificationSignatures).slice(-500)));
+      } catch (_) {}
     }
 
     function updateNotificationsBadge() {
       if (!notificationsBadge) return;
-      const count = userNotifications.filter((n) => isSameUserIdentity(n.recipient) && !dismissedNotificationKeys.has(String(n.id))).length;
+      const seenKeys = new Set();
+      const count = userNotifications.filter((n) => {
+        if (isStaleMaliceIpNotification(n)) return false;
+        if (!isSameUserIdentity(n.recipient) || dismissedNotificationKeys.has(String(n.id))) return false;
+        const ipSig = getIpNotificationSignature(n);
+        if (ipSig) {
+          if (dismissedIpNotificationSignatures.has(ipSig) || seenKeys.has(ipSig)) return false;
+          seenKeys.add(ipSig);
+        }
+        return true;
+      }).length;
       if (count > 0) { notificationsBadge.textContent = String(count); showEl(notificationsBadge); } else { hideEl(notificationsBadge); }
     }
 
     function renderNotificationsModal() {
       if (!notificationsList) return;
-      const myNotifs = userNotifications.filter((n) => isSameUserIdentity(n.recipient) && !dismissedNotificationKeys.has(String(n.id))).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      if (myNotifs.length === 0) { notificationsList.innerHTML = `<div class="py-8 text-center font-mono-tech text-xs text-[#397c8a] tracking-widest">NO ACTIVE NOTIFICATIONS.</div>`; return; }
+      const seenKeys = new Set();
+      const myNotifs = userNotifications
+        .filter((n) => !isStaleMaliceIpNotification(n) && isSameUserIdentity(n.recipient) && !dismissedNotificationKeys.has(String(n.id)))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+        .filter((n) => {
+          const ipSig = getIpNotificationSignature(n);
+          if (ipSig) {
+            if (dismissedIpNotificationSignatures.has(ipSig) || seenKeys.has(ipSig)) return false;
+            seenKeys.add(ipSig);
+          }
+          return true;
+        });
+      if (myNotifs.length === 0) {
+        notificationsList.innerHTML = `<div class="py-8 text-center font-mono-tech text-xs text-[#397c8a] tracking-widest">NO ACTIVE NOTIFICATIONS.</div>`;
+        return;
+      }
 
       notificationsList.innerHTML = myNotifs.map((n) => {
-        const isAccepted = String(n.status || '').toUpperCase() === 'ACCEPTED';
-        const badgeCls = isAccepted ? 'border-[#4ade80] bg-[#062113] text-[#86efac]' : 'border-[#ff4d5a] bg-[#4a0d13]/80 text-[#ff9aa2]';
-        return `<div class="p-3 border border-[#1d5663] bg-[#040c10] flex items-center justify-between gap-3"><div class="min-w-0"><div class="flex items-center gap-2"><span class="font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(n.requestTitle || 'REQUEST UPDATE')}</span><span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.2 border ${badgeCls} uppercase shrink-0">${escapeHtml(maskIpsInNotificationText(n.status || 'UPDATE'))}</span></div><div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">REVIEWED BY // ${escapeHtml(n.actor || 'STAFF')}</div></div><button type="button" data-dismiss-notif-id="${escapeHtml(n.id)}" class="font-mono-tech text-[10px] px-2.5 py-1 border border-[#236978] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76] uppercase tracking-wider shrink-0 cursor-pointer">DISMISS</button></div>`;
+        const titleText = maskIpsInNotificationText(n.requestTitle || 'SYSTEM ALERT');
+        const statusText = maskIpsInNotificationText(n.status || '');
+        const actorText = n.actor ? `LOGGED BY // ${escapeHtml(n.actor)}` : '';
+        return `
+          <div class="p-3 border border-[#1d5663] bg-[#040c10] flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(titleText)}</span>
+                ${statusText ? `<span class="font-mono-tech text-[10px] tracking-widest px-2 py-0.5 border border-[#7a2028] bg-[#26080c]/80 text-[#ff9aa2] uppercase">${escapeHtml(statusText)}</span>` : ''}
+              </div>
+              ${actorText ? `<div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-1">${actorText}</div>` : ''}
+            </div>
+            <button type="button" data-dismiss-notif-id="${escapeHtml(n.id)}" class="font-mono-tech text-xs px-3 py-1.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] transition-colors uppercase tracking-wider shrink-0 cursor-pointer">DISMISS</button>
+          </div>`;
       }).join('');
 
       notificationsList.querySelectorAll('[data-dismiss-notif-id]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const id = String(btn.dataset.dismissNotifId || '');
           if (!id) return;
-          dismissedNotificationKeys.add(id);
-          userNotifications = userNotifications.filter((item) => String(item.id) !== id);
-          updateNotificationsBadge(); renderNotificationsModal(); await deleteUserNotificationFromCloud(id);
+          const targetNotif = userNotifications.find((item) => String(item.id) === id);
+          const targetSig = getIpNotificationSignature(targetNotif);
+          if (targetSig) persistDismissedIpSignature(targetSig);
+          const matchingIds = targetSig
+            ? userNotifications
+                .filter((item) => isSameUserIdentity(item.recipient) && getIpNotificationSignature(item) === targetSig)
+                .map((item) => String(item.id))
+            : [id];
+          matchingIds.forEach((mId) => dismissedNotificationKeys.add(mId));
+          userNotifications = userNotifications.filter((item) => !matchingIds.includes(String(item.id)));
+          updateNotificationsBadge();
+          renderNotificationsModal();
+          await Promise.all(matchingIds.map((mId) => deleteUserNotificationFromCloud(mId)));
         });
       });
     }
@@ -3108,18 +3220,24 @@
       showEl(pmReaderModal);
     }
 
-    function closePmReaderModal() { activePmId = null; hideEl(pmReplyForm); hideEl(pmReaderModal); }
+    function closePmReaderModal() {
+      activePmId = null;
+      hideEl(pmReplyForm);
+      if (pmReplyInput) pmReplyInput.value = '';
+      hideEl(pmReaderModal);
+    }
 
-    bindClick(openSendPmBtn, () => {
-      if (!sendPmModal) return;
-      resetPmRecipientPicker(true);
-      if (pmSubjectInput) pmSubjectInput.value = '';
-      if (pmBodyInput) pmBodyInput.value = '';
-      showEl(sendPmModal);
-    });
+    if (openSendPmBtn && sendPmModal) {
+      openSendPmBtn.addEventListener('click', () => {
+        resetPmRecipientPicker(false);
+        if (pmSubjectInput) pmSubjectInput.value = '';
+        if (pmBodyInput) pmBodyInput.value = '';
+        showEl(sendPmModal);
+        if (pmSubjectInput) pmSubjectInput.focus();
+      });
+    }
     if (pmRecipientPickerToggle) {
       pmRecipientPickerToggle.addEventListener('click', (e) => {
-        e.preventDefault();
         e.stopPropagation();
         isPmRecipientDropdownOpen = !isPmRecipientDropdownOpen;
         renderPmRecipientPicker();
@@ -3430,8 +3548,14 @@
           const matchedAcc = approvedAccounts.find((a) => String(a.username || '').trim().toUpperCase() === upperName);
           const isAccessCut = Boolean((matchedAcc && matchedAcc.accessCut) || m.accessCut);
           const isTemp = Boolean(m.isTempMember || String(m.id || '').startsWith('temp-'));
+          const ipStatus = getMemberIpStatus(m, matchedAcc);
+          const ipCheckBadge = ipStatus.hasLoggedIp
+            ? (ipStatus.isNewIp
+              ? '<span title="New IP Detected" aria-label="New IP Detected" class="inline-flex items-center justify-center font-mono-tech text-[7px] font-bold leading-none text-[#ff4d5a] shrink-0">✕</span>'
+              : '<span title="IP Logged" aria-label="IP Logged" class="inline-flex items-center justify-center font-mono-tech text-[7px] font-bold leading-none text-[#4ade80] shrink-0">✓</span>')
+            : '';
           const badges = `${st.badge}${isTemp ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-white bg-white/10 text-white uppercase">TEMP</span>' : ''}${isAccessCut ? '<span class="font-mono-tech text-[9px] tracking-widest px-1.5 py-0.5 border border-[#ff4d5a] bg-[#4a0d13]/85 text-[#ff9aa2] uppercase">Locked</span>' : ''}`;
-          return `<div class="p-3 border ${st.card} flex items-center justify-between gap-3 transition-colors"><div class="min-w-0"><div class="flex items-center gap-2"><span class="font-hud font-bold text-base tracking-wider ${st.title} truncate">${escapeHtml(upperName)}</span>${badges}</div><div class="font-mono-tech text-[10px] tracking-widest ${st.sub} truncate mt-0.5">ROLE // ${escapeHtml(String(m.role || 'ACTIVE_OPERATIVE').toUpperCase())}</div></div>${hasStaffPrivileges() ? `<button type="button" data-manage-member-id="${escapeHtml(m.id)}" class="font-mono-tech text-[10px] px-2.5 py-1 border ${st.btn} uppercase tracking-wider shrink-0 cursor-pointer">MANAGE</button>` : ''}</div>`;
+          return `<div class="p-3 border ${st.card} flex items-center justify-between gap-3 transition-colors"><div class="min-w-0"><div class="flex items-center gap-1.5"><span class="font-hud font-bold text-base tracking-wider ${st.title} truncate">${escapeHtml(upperName)}</span>${ipCheckBadge}${badges}</div><div class="font-mono-tech text-[10px] tracking-widest ${st.sub} truncate mt-0.5">ROLE // ${escapeHtml(String(m.role || 'ACTIVE_OPERATIVE').toUpperCase())}</div></div>${hasStaffPrivileges() ? `<button type="button" data-manage-member-id="${escapeHtml(m.id)}" class="font-mono-tech text-[10px] px-2.5 py-1 border ${st.btn} uppercase tracking-wider shrink-0 cursor-pointer">MANAGE</button>` : ''}</div>`;
         };
 
         let rosterHtml = '', hasPriorSection = false;
@@ -3629,30 +3753,98 @@
     const deletePrivateMessageFromCloud = (pmId) => removeCloudDoc(privateMessagesCollection, pmId, 'Delete PM');
     const savePublicChatMessageToCloud = (msg) => writeCloudDoc(publicChatCollection, msg?.id, msg, 'Save chat message');
 
+    // Only return true when a member has a recorded or logged IP entry
+    function hasCheckedIpForMember(member = null, matchedAcc = null) {
+      return Boolean(getMemberIpStatus(member, matchedAcc).hasLoggedIp);
+    }
+
+    // Determine whether a member with a prior logged IP has logged in from a new IP
+    function getMemberIpStatus(member = null, matchedAcc = null) {
+      const candidateNames = new Set();
+      const addName = (val) => {
+        const clean = String(val || '').trim().toUpperCase();
+        if (clean) candidateNames.add(clean);
+      };
+
+      addName(member?.username);
+      addName(member?.name);
+      addName(matchedAcc?.username);
+
+      if (candidateNames.size === 0) return { hasLoggedIp: false, isNewIp: false };
+
+      const recordedIps = new Set();
+      const addRecordedIp = (ipVal) => {
+        const cleanIp = String(ipVal || '').trim();
+        if (cleanIp && cleanIp !== 'UNKNOWN_IP' && cleanIp !== 'DETECTING_IP...') {
+          recordedIps.add(cleanIp);
+        }
+      };
+
+      if (Array.isArray(matchedAcc?.knownIps)) matchedAcc.knownIps.forEach(addRecordedIp);
+      addRecordedIp(matchedAcc?.lastIp);
+
+      let latestLoggedIp = '';
+      let latestLoggedAt = -1;
+      loggedLoginIps.forEach((entry) => {
+        const entryUser = String(entry?.username || '').trim().toUpperCase();
+        const entryIp = String(entry?.ip || '').trim();
+        if (entryIp && entryIp !== 'UNKNOWN_IP' && entryIp !== 'DETECTING_IP...' && candidateNames.has(entryUser)) {
+          recordedIps.add(entryIp);
+          const ts = Number(entry?.updatedAt || entry?.createdAt || 0);
+          if (ts >= latestLoggedAt) {
+            latestLoggedAt = ts;
+            latestLoggedIp = entryIp;
+          }
+        }
+      });
+
+      let latestSessionIp = '';
+      let latestSessionAt = -1;
+      activeSessions.forEach((sess) => {
+        const sessUser = String(sess?.username || '').trim().toUpperCase();
+        const sessIp = String(sess?.ip || '').trim();
+        if (sessIp && sessIp !== 'UNKNOWN_IP' && sessIp !== 'DETECTING_IP...' && candidateNames.has(sessUser)) {
+          const ts = Number(sess?.lastSeen || sess?.loggedInAt || 0);
+          if (ts >= latestSessionAt) {
+            latestSessionAt = ts;
+            latestSessionIp = sessIp;
+          }
+        }
+      });
+
+      const hasNewIpAlert = userNotifications.some((notif) => {
+        const title = String(notif?.requestTitle || '').trim().toUpperCase();
+        const actor = String(notif?.actor || '').trim().toUpperCase();
+        if (!title.startsWith('NEW LOGIN IP //')) return false;
+        const alertUser = title.replace(/^NEW LOGIN IP \/\/\s*/, '').trim();
+        return candidateNames.has(alertUser) || candidateNames.has(actor);
+      });
+
+      const hasLoggedIp = recordedIps.size > 0 || Boolean(latestSessionIp) || hasNewIpAlert;
+      if (!hasLoggedIp) return { hasLoggedIp: false, isNewIp: false };
+
+      const lastKnownIp = String(matchedAcc?.lastIp || '').trim();
+      const activeIp = latestSessionIp || (recordedIps.size === 1 ? Array.from(recordedIps)[0] : '');
+      const hasMultipleRecordedIps = recordedIps.size > 1;
+      const differsFromLastIp = Boolean(activeIp && lastKnownIp && activeIp !== lastKnownIp);
+      const differsFromRecordedIps = Boolean(activeIp && recordedIps.size > 0 && !recordedIps.has(activeIp));
+      const differsFromLatestLogged = Boolean(activeIp && latestLoggedIp && activeIp !== latestLoggedIp);
+
+      const isNewIp = hasNewIpAlert || hasMultipleRecordedIps || differsFromLastIp || differsFromRecordedIps || differsFromLatestLogged;
+      return { hasLoggedIp: true, isNewIp };
+    }
+
     function startCloudSync() {
       stopCloudSync();
-      if (cloudSyncBadge) cloudSyncBadge.textContent = db ? 'CLOUD // ONLINE' : 'CLOUD // OFFLINE';
-      if (shardsCollection) firestoreUnsubscribers.push(onSnapshot(shardsCollection, (snap) => {
-        const toMigrate = [];
-        records = snap.docs.map((d) => {
-          const item = { id: d.id, ...d.data() };
-          if (item.tab !== 'SHARDS' && !item.isDataShard && item.subTab !== 'ARCHIVE_ONLY' && !(item.isCurrentEntry || item.subTab === 'CURRENT')) {
-            const migrated = {
-              ...item,
-              subTab: 'CURRENT',
-              isCurrentEntry: true,
-              subtitle: item.secret
-                ? (item.subtitle || `CLASSIFIED_SHARD // ${item.author || 'UNKNOWN'}`)
-                : String(item.subtitle || '').replace(/^CUSTOM_SHARD\b/, 'CURRENT_SHARD') || `CURRENT_SHARD // ${item.author || 'UNKNOWN'}`
-            };
-            toMigrate.push(migrated);
-            return migrated;
-          }
-          return item;
-        }).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        if (toMigrate.length > 0) Promise.all(toMigrate.map((entry) => saveShardToCloud(entry)));
-        if (activeTab === 'FILES') renderWorkspace();
-      }));
+      if (shardsCollection) {
+        firestoreUnsubscribers.push(onSnapshot(shardsCollection, (snap) => {
+          records = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          if (activeTab === 'FILES' && ['CURRENT', 'ARCHIVE', 'SHARDS'].includes(filesSubTab)) renderWorkspace();
+        }, (err) => console.error('Archive shards listener error:', err)));
+      }
+      if (userNotificationsCollection) firestoreUnsubscribers.push(onSnapshot(userNotificationsCollection, (snap) => { userNotifications = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); purgeStaleMaliceIpNotifications(); updateNotificationsBadge(); if (activeTab === 'ROSTER') renderWorkspace(); if (notificationsModal && !notificationsModal.classList.contains('hidden')) renderNotificationsModal(); }));
+      if (loggedLoginIpsCollection) firestoreUnsubscribers.push(onSnapshot(loggedLoginIpsCollection, (snap) => { loggedLoginIps = snap.docs.map((d) => ({ id: d.id, ...d.data() })); if (activeTab === 'ROSTER') renderWorkspace(); }));
+      if (privateMessagesCollection) firestoreUnsubscribers.push(onSnapshot(privateMessagesCollection, (snap) => { privateMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() })); if (activeTab === 'MESSAGES' && messageSubTab === 'PRIVATE') renderMessagesView(); }));
       if (profilesCollection) firestoreUnsubscribers.push(onSnapshot(profilesCollection, (snap) => { profiles = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); if (activeTab === 'FILES' && filesSubTab === 'PROFILES') renderWorkspace(); }));
       if (listsCollection) {
         firestoreUnsubscribers.push(onSnapshot(listsCollection, (snap) => {
@@ -3674,7 +3866,6 @@
       }));
       if (accountRequestsCollection) firestoreUnsubscribers.push(onSnapshot(accountRequestsCollection, (snap) => { accountRequests = snap.docs.map((d) => ({ id: d.id, ...d.data() })); updateRequestsBadge(); if (requestsModal && !requestsModal.classList.contains('hidden')) renderRequestsModal(); }));
       if (userRequestsCollection) firestoreUnsubscribers.push(onSnapshot(userRequestsCollection, (snap) => { userRequests = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); updateRequestsBadge(); if (requestsModal && !requestsModal.classList.contains('hidden')) renderRequestsModal(); }));
-      if (userNotificationsCollection) firestoreUnsubscribers.push(onSnapshot(userNotificationsCollection, (snap) => { userNotifications = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); updateNotificationsBadge(); }));
       if (privateMessagesCollection) firestoreUnsubscribers.push(onSnapshot(privateMessagesCollection, (snap) => { privateMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() })); if (activeTab === 'MESSAGES' && messageSubTab === 'PRIVATE') renderMessagesView(); }));
       if (publicChatCollection) firestoreUnsubscribers.push(onSnapshot(publicChatCollection, (snap) => { publicChatMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() })); if (activeTab === 'MESSAGES' && messageSubTab === 'PUBLIC') renderMessagesView(); }));
       if (activeSessionsCollection) {
@@ -3689,6 +3880,7 @@
             const myStillActive = activeSessions.some((s) => isSameUserIdentity(s.username) && (!currentSessionId || String(s.id) === String(currentSessionId)));
             if (!myStillActive && findCurrentUserAccountRecord()?.accessCut) { exitDesktop(); return; }
           }
+          if (activeTab === 'ROSTER') renderWorkspace();
           if (activeUsersModal && !activeUsersModal.classList.contains('hidden')) renderActiveUsersModal();
         }, (err) => console.error('Active sessions listener error:', err)));
       }
@@ -3705,56 +3897,182 @@
 
     function getSecretModeratorRecipients(excludeUsername = '') {
       const recipients = new Set(['ADMIN']), upperExclude = String(excludeUsername || '').trim().toUpperCase();
-      approvedAccounts.forEach((acc) => { if (acc?.isSecretModerator && acc.username) recipients.add(String(acc.username).trim().toUpperCase()); });
-      rosterMembers.forEach((member) => { if (member?.isSecretModerator && (member.username || member.name)) recipients.add(String(member.username || member.name).trim().toUpperCase()); });
+      approvedAccounts.forEach((acc) => {
+        if ((acc?.isSecretModerator || acc?.isModerator || acc?.isLeadership || acc?.isLieutenant) && acc.username) {
+          recipients.add(String(acc.username).trim().toUpperCase());
+        }
+      });
+      rosterMembers.forEach((member) => {
+        if ((member?.isSecretModerator || member?.isModerator || member?.isLeadership || member?.isLieutenant) && (member.username || member.name)) {
+          recipients.add(String(member.username || member.name).trim().toUpperCase());
+        }
+      });
       if (upperExclude) recipients.delete(upperExclude);
       return Array.from(recipients);
     }
 
     async function notifySecretModeratorsOfNewIp(username, newIp, previousIp = '') {
-      const upperUser = String(username || '').trim().toUpperCase(), cleanIp = String(newIp || '').trim();
-      if (!upperUser || !cleanIp || ['UNKNOWN_IP', 'DETECTING_IP...'].includes(cleanIp)) return;
-      const recipients = getSecretModeratorRecipients(upperUser);
+      const cleanUser = String(username || '').trim().toUpperCase();
+      const cleanIp = String(newIp || '').trim();
+      if (!cleanUser || !cleanIp || cleanIp === 'UNKNOWN_IP') return;
+
+      const recipients = getSecretModeratorRecipients(cleanUser);
       if (recipients.length === 0) return;
-      const now = Date.now(), prevLabel = previousIp && previousIp !== 'UNKNOWN_IP' ? ` (PREVIOUS: ${previousIp})` : ' (FIRST RECORDED IP)';
-      const notifs = recipients.map((recipient, idx) => ({ id: `notif-ip-${now}-${idx}-${Math.random().toString(36).slice(2, 6)}`, recipient, requestTitle: `NEW LOGIN IP // ${upperUser}`, status: `${cleanIp}${prevLabel}`, actor: upperUser, createdAt: now }));
-      userNotifications = [...notifs, ...userNotifications];
+
+      const safeIpKey = cleanIp.replace(/[^a-zA-Z0-9]/g, '_');
+      const safeUserKey = cleanUser.replace(/[^a-zA-Z0-9]/g, '_');
+      const ledgerId = `ip-log-${safeUserKey}-${safeIpKey}`;
+      const statusLabel = previousIp ? `${cleanIp} (PREVIOUS: ${previousIp})` : `${cleanIp} (FIRST RECORDED IP)`;
+      const ipSig = `NEW LOGIN IP // ${cleanUser}::${cleanIp}`;
+
+      if (dismissedIpNotificationSignatures.has(ipSig)) return;
+      if (loggedLoginIps.some((entry) => String(entry.id || '') === ledgerId || (String(entry.username || '').trim().toUpperCase() === cleanUser && String(entry.ip || '').trim() === cleanIp))) {
+        return;
+      }
+
+      const now = Date.now();
+      const ledgerDoc = {
+        id: ledgerId,
+        username: cleanUser,
+        ip: cleanIp,
+        previousIp: previousIp || '',
+        updatedAt: now
+      };
+      loggedLoginIps = [ledgerDoc, ...loggedLoginIps.filter((e) => String(e.id || '') !== ledgerId)];
+      await writeCloudDoc(loggedLoginIpsCollection, ledgerId, ledgerDoc, 'Save logged login IP', true);
+
+      for (const recipient of recipients) {
+        const notifId = `notif-ip-${safeUserKey}-${safeIpKey}-${recipient.replace(/[^a-zA-Z0-9]/g, '_')}`;
+        const existingNotif = userNotifications.find((n) => String(n.id || '') === notifId);
+        if (existingNotif && dismissedNotificationKeys.has(String(existingNotif.id))) continue;
+        const notif = {
+          id: notifId,
+          recipient,
+          requestTitle: `NEW LOGIN IP // ${cleanUser}`,
+          status: statusLabel,
+          actor: cleanUser,
+          createdAt: now
+        };
+        userNotifications = [notif, ...userNotifications.filter((n) => String(n.id || '') !== notifId)];
+        await saveUserNotificationToCloud(notif);
+      }
       updateNotificationsBadge();
-      if (notificationsModal && !notificationsModal.classList.contains('hidden')) renderNotificationsModal();
-      await Promise.all(notifs.map((n) => saveUserNotificationToCloud(n)));
     }
 
-    async function registerOrHeartbeatSession() {
+    async function migrateIpLogsOnUsernameChange(oldUsername, newUsername) {
+      const prevName = String(oldUsername || '').trim().toUpperCase();
+      const nextName = String(newUsername || '').trim().toUpperCase();
+      if (!prevName || !nextName || prevName === nextName) return;
+
+      const now = Date.now();
+      const safePrevKey = prevName.replace(/[^a-zA-Z0-9]/g, '_');
+      const safeNextKey = nextName.replace(/[^a-zA-Z0-9]/g, '_');
+      const cloudTasks = [];
+
+      const matchingLedger = loggedLoginIps.filter((entry) => String(entry.username || entry.id || '').toUpperCase().includes(prevName));
+      const collectedIps = new Set();
+
+      matchingLedger.forEach((entry) => {
+        const ipVal = String(entry.ip || '').trim();
+        if (ipVal) collectedIps.add(ipVal);
+        const oldId = String(entry.id || '');
+        const newId = oldId ? oldId.replace(`ip-log-${safePrevKey}-`, `ip-log-${safeNextKey}-`) : `ip-log-${safeNextKey}-${ipVal.replace(/[^a-zA-Z0-9]/g, '_')}`;
+        const migratedEntry = { ...entry, id: newId, username: nextName, previousUsername: prevName, updatedAt: now };
+        loggedLoginIps = [migratedEntry, ...loggedLoginIps.filter((e) => String(e.id || '') !== oldId && String(e.id || '') !== newId)];
+        cloudTasks.push(writeCloudDoc(loggedLoginIpsCollection, newId, migratedEntry, 'Migrate logged login IP', true));
+        if (oldId && oldId !== newId) {
+          loggedLoginIps = loggedLoginIps.filter((e) => String(e.id || '') !== oldId);
+          cloudTasks.push(removeCloudDoc(loggedLoginIpsCollection, oldId, 'Remove old logged login IP'));
+        }
+      });
+
+      const accRecord = approvedAccounts.find((a) => String(a.username || '').trim().toUpperCase() === nextName || String(a.username || '').trim().toUpperCase() === prevName);
+      if (accRecord) {
+        if (Array.isArray(accRecord.knownIps)) accRecord.knownIps.forEach((ip) => { if (ip) collectedIps.add(String(ip).trim()); });
+        if (accRecord.lastIp) collectedIps.add(String(accRecord.lastIp).trim());
+        const updatedAcc = {
+          ...accRecord,
+          username: nextName,
+          knownIps: Array.from(collectedIps),
+          lastIp: accRecord.lastIp || Array.from(collectedIps).slice(-1)[0] || ''
+        };
+        approvedAccounts = approvedAccounts.map((a) => (String(a.id) === String(accRecord.id) ? updatedAcc : a));
+        cloudTasks.push(saveApprovedAccountToCloud(updatedAcc));
+      }
+
+      for (const ipVal of collectedIps) {
+        const newLedgerId = `ip-log-${safeNextKey}-${ipVal.replace(/[^a-zA-Z0-9]/g, '_')}`;
+        if (!loggedLoginIps.some((e) => String(e.id || '') === newLedgerId)) {
+          const entry = { id: newLedgerId, username: nextName, ip: ipVal, previousUsername: prevName, updatedAt: now };
+          loggedLoginIps = [entry, ...loggedLoginIps];
+          cloudTasks.push(writeCloudDoc(loggedLoginIpsCollection, newLedgerId, entry, 'Ensure migrated login IP', true));
+        }
+      }
+
+      const oldTitle = `NEW LOGIN IP // ${prevName}`;
+      const newTitle = `NEW LOGIN IP // ${nextName}`;
+      userNotifications = userNotifications.map((n) => {
+        if (String(n.requestTitle || '').trim().toUpperCase() === oldTitle || String(n.actor || '').trim().toUpperCase() === prevName) {
+          const updatedNotif = {
+            ...n,
+            requestTitle: String(n.requestTitle || '').trim().toUpperCase() === oldTitle ? newTitle : n.requestTitle,
+            actor: String(n.actor || '').trim().toUpperCase() === prevName ? nextName : n.actor
+          };
+          cloudTasks.push(saveUserNotificationToCloud(updatedNotif));
+          return updatedNotif;
+        }
+        return n;
+      });
+
+      if (cloudTasks.length > 0) await Promise.all(cloudTasks);
+      updateNotificationsBadge();
+    }
+
+    async function registerOrHeartbeatSession(isInitialLogin = false) {
       if (!activeSessionsCollection || !currentUser) return;
       if (!currentSessionId) currentSessionId = `sess-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       const ipAddress = await fetchClientIpAddress(), now = Date.now();
-      const sessionPayload = { id: currentSessionId, username: String(currentUser).trim().toUpperCase(), roleType: String(currentRoleType || 'OPERATIVE').toUpperCase(), ip: ipAddress, lastSeen: now, loggedInAt: now };
+      const upperCurrent = String(currentUser).trim().toUpperCase();
+      const sessionPayload = { id: currentSessionId, username: upperCurrent, roleType: String(currentRoleType || 'OPERATIVE').toUpperCase(), ip: ipAddress, lastSeen: now, loggedInAt: now };
       activeSessions = [sessionPayload, ...activeSessions.filter((s) => String(s.id) !== String(currentSessionId))];
-      const matchedAcc = approvedAccounts.find((a) => isSameUserIdentity(a.username));
-      const previousIp = String(matchedAcc?.lastIp || '').trim();
-      const isNewLoginIp = ipAddress && !['UNKNOWN_IP', 'DETECTING_IP...'].includes(ipAddress) && previousIp !== ipAddress;
-
-      if (matchedAcc && previousIp !== ipAddress) {
-        const updatedAcc = { ...matchedAcc, lastIp: ipAddress, lastLoginAt: now };
-        approvedAccounts = approvedAccounts.map((a) => (String(a.id) === String(matchedAcc.id) ? updatedAcc : a));
-        void saveApprovedAccountToCloud(updatedAcc);
-      }
       try { await setDoc(doc(activeSessionsCollection, String(currentSessionId)), sessionPayload, { merge: true }); } catch (err) { console.error('Session presence error:', err); }
-      if (isNewLoginIp) void notifySecretModeratorsOfNewIp(currentUser, ipAddress, previousIp);
-    }
 
-    function removeCurrentSessionFromCloud() {
-      if (sessionHeartbeatIntervalId) { clearInterval(sessionHeartbeatIntervalId); sessionHeartbeatIntervalId = null; }
-      if (sessionPruneIntervalId) { clearInterval(sessionPruneIntervalId); sessionPruneIntervalId = null; }
-      const targetSessId = currentSessionId;
-      currentSessionId = null;
-      if (targetSessId) {
-        activeSessions = activeSessions.filter((s) => String(s.id) !== String(targetSessId));
-        if (activeSessionsCollection) {
-          deleteDoc(doc(activeSessionsCollection, String(targetSessId))).catch(() => {});
-          if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function' && firebaseConfig?.projectId) {
-            try { navigator.sendBeacon(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firebaseConfig.projectId)}/databases/(default)/documents/active_sessions/${encodeURIComponent(String(targetSessId))}?key=${encodeURIComponent(firebaseConfig.apiKey || '')}`, ''); } catch (_) {}
+      if ((isInitialLogin || !hasCheckedLoginIpThisSession) && ipAddress && ipAddress !== 'UNKNOWN_IP') {
+        hasCheckedLoginIpThisSession = true;
+        const knownSet = new Set();
+        let previousIp = '';
+
+        const matchedAcc = approvedAccounts.find((a) => isSameUserIdentity(a.username, upperCurrent));
+        if (matchedAcc) {
+          if (Array.isArray(matchedAcc.knownIps)) matchedAcc.knownIps.forEach((ip) => { if (ip) knownSet.add(String(ip).trim()); });
+          if (matchedAcc.lastIp) { previousIp = String(matchedAcc.lastIp).trim(); knownSet.add(previousIp); }
+        }
+
+        loggedLoginIps.forEach((entry) => {
+          const entryUser = String(entry.username || '').trim().toUpperCase();
+          if (entryUser === upperCurrent || isSameUserIdentity(entryUser, upperCurrent)) {
+            if (entry.ip) knownSet.add(String(entry.ip).trim());
           }
+        });
+
+        const safeIpKey = ipAddress.replace(/[^a-zA-Z0-9]/g, '_');
+        const safeUserKey = upperCurrent.replace(/[^a-zA-Z0-9]/g, '_');
+        const ledgerId = `ip-log-${safeUserKey}-${safeIpKey}`;
+        const alreadyLogged = knownSet.has(ipAddress) || loggedLoginIps.some((e) => String(e.id || '') === ledgerId);
+
+        if (!alreadyLogged) {
+          await notifySecretModeratorsOfNewIp(upperCurrent, ipAddress, previousIp);
+        } else if (!loggedLoginIps.some((e) => String(e.id || '') === ledgerId)) {
+          const ledgerDoc = { id: ledgerId, username: upperCurrent, ip: ipAddress, previousIp: previousIp || '', updatedAt: now };
+          loggedLoginIps = [ledgerDoc, ...loggedLoginIps];
+          await writeCloudDoc(loggedLoginIpsCollection, ledgerId, ledgerDoc, 'Record known login IP', true);
+        }
+
+        if (matchedAcc && approvedAccountsCollection) {
+          const nextKnown = Array.from(new Set([...knownSet, ipAddress]));
+          const updatedAcc = { ...matchedAcc, username: upperCurrent, lastIp: ipAddress, knownIps: nextKnown };
+          approvedAccounts = approvedAccounts.map((a) => (String(a.id) === String(matchedAcc.id) ? updatedAcc : a));
+          await setDoc(doc(approvedAccountsCollection, String(matchedAcc.id)), { username: upperCurrent, lastIp: ipAddress, knownIps: arrayUnion(ipAddress) }, { merge: true }).catch(() => {});
         }
       }
     }
@@ -3775,6 +4093,7 @@
       currentUser = String(username || 'ADMIN').trim().toUpperCase();
       currentRoleType = isAdminAccount(currentUser) ? 'ADMIN' : String(roleType || 'OPERATIVE').toUpperCase();
       currentUserAliases = new Set([currentUser, ...aliases.map((a) => String(a || '').trim().toUpperCase()).filter(Boolean)]);
+      hasCheckedLoginIpThisSession = false;
 
       if (hudUser) hudUser.textContent = `USR // ${currentUser}`;
       if (adminSettingsBtn) adminSettingsBtn.classList.toggle('hidden', !isAdminAccount());
@@ -3792,21 +4111,28 @@
       if (activeSectorLabel) activeSectorLabel.textContent = 'SECTOR_01 // ARCHIVE_ROOT';
 
       startCloudSync();
-      void registerOrHeartbeatSession();
+      void registerOrHeartbeatSession(true);
       if (sessionHeartbeatIntervalId) clearInterval(sessionHeartbeatIntervalId);
-      sessionHeartbeatIntervalId = setInterval(() => void registerOrHeartbeatSession(), SESSION_HEARTBEAT_MS);
+      sessionHeartbeatIntervalId = setInterval(() => { void registerOrHeartbeatSession(false); }, SESSION_HEARTBEAT_MS);
       if (sessionPruneIntervalId) clearInterval(sessionPruneIntervalId);
-      sessionPruneIntervalId = setInterval(() => {
-        void pruneExpiredSessionsFromCloud();
-        if (activeUsersModal && !activeUsersModal.classList.contains('hidden')) renderActiveUsersModal();
-      }, SESSION_HEARTBEAT_MS);
+      sessionPruneIntervalId = setInterval(() => { void pruneExpiredSessionsFromCloud(); }, ACTIVE_SESSION_TTL_MS);
       renderWorkspace();
+    }
+
+    function removeCurrentSessionFromCloud() {
+      if (sessionHeartbeatIntervalId) { clearInterval(sessionHeartbeatIntervalId); sessionHeartbeatIntervalId = null; }
+      if (sessionPruneIntervalId) { clearInterval(sessionPruneIntervalId); sessionPruneIntervalId = null; }
+      if (!activeSessionsCollection || !currentSessionId) return;
+      const sessId = String(currentSessionId);
+      currentSessionId = null;
+      activeSessions = activeSessions.filter((s) => String(s.id) !== sessId);
+      deleteDoc(doc(activeSessionsCollection, sessId)).catch(() => {});
     }
 
     function exitDesktop() {
       removeCurrentSessionFromCloud(); stopCloudSync();
       if (clockIntervalId) { clearInterval(clockIntervalId); clockIntervalId = null; }
-      currentUser = ''; currentRoleType = 'OPERATIVE'; currentUserAliases.clear();
+      currentUser = ''; currentRoleType = 'OPERATIVE'; currentUserAliases.clear(); hasCheckedLoginIpThisSession = false;
       closeActiveUsersModal();
       hideEl(desktopScreen); showEl(loginScreen);
       if (loginUsername) loginUsername.value = '';
@@ -3885,7 +4211,8 @@
         }
         if (accountStatus) accountStatus.textContent = 'ACCOUNT UPDATED';
         if (cloudTasks.length > 0) await Promise.all(cloudTasks);
-        void registerOrHeartbeatSession();
+        if (previousUser !== nextUsername) await migrateIpLogsOnUsernameChange(previousUser, nextUsername);
+        void registerOrHeartbeatSession(true);
         if (activeTab === 'ROSTER') renderWorkspace();
         closeAccountModal();
       });
