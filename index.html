@@ -168,7 +168,7 @@
   <!-- Main Archive Desktop -->
   <div id="desktop-screen" class="hidden relative z-10 min-h-screen w-full flex flex-col justify-between py-4 md:py-7 px-2 sm:px-5 md:px-8">
     <header class="w-full max-w-[1380px] mx-auto">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 px-1 sm:px-6 md:px-14">
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-4 px-1 sm:px-6 md:px-14">
         <button data-tab="FILES" class="nav-module active text-left" type="button">
           <div class="icon-bracket"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span><svg class="w-6 h-6 text-[#48d1e8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="7,3 17,5 17,21 7,19" fill="rgba(72,209,232,0.18)" /><polyline points="10,2 20,4 20,20" /><line x1="10" y1="8" x2="14" y2="8.8" /><line x1="10" y1="11.5" x2="14" y2="12.3" /></svg></div>
           <div class="min-w-0 flex-1"><div class="font-hud font-bold text-base sm:text-lg tracking-[0.14em] text-[#7df9ff] leading-none">FILES</div><div class="font-mono-tech text-[9px] tracking-widest text-[#397c8a] mt-1 truncate">SYS.ARCHIVE // DB_01</div></div>
@@ -184,6 +184,10 @@
         <button id="meetings-nav-btn" type="button" class="nav-module text-left">
           <div class="icon-bracket"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span><svg class="w-6 h-6 text-[#48d1e8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="15" rx="1" fill="rgba(72,209,232,0.14)" /><line x1="3" y1="10" x2="21" y2="10" /><line x1="8" y1="3" x2="8" y2="7" /><line x1="16" y1="3" x2="16" y2="7" /></svg></div>
           <div class="min-w-0 flex-1"><div class="font-hud font-bold text-base sm:text-lg tracking-[0.14em] text-[#7df9ff] leading-none truncate">MEETINGS</div><div class="font-mono-tech text-[9px] tracking-widest text-[#397c8a] mt-1 truncate">SUMMIT // SCHEDULE</div></div>
+        </button>
+        <button id="daemons-db-nav-btn" type="button" class="nav-module text-left">
+          <div class="icon-bracket"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span><svg class="w-6 h-6 text-[#48d1e8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="12" cy="6" rx="7" ry="3" fill="rgba(72,209,232,0.16)" /><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" /><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" /></svg></div>
+          <div class="min-w-0 flex-1"><div class="font-hud font-bold text-base sm:text-lg tracking-[0.14em] text-[#7df9ff] leading-none truncate">DAEMONS</div><div class="font-mono-tech text-[9px] tracking-widest text-[#397c8a] mt-1 truncate">DATABASE</div></div>
         </button>
       </div>
 
@@ -546,6 +550,10 @@
         <div id="manage-moderator-wrap" class="hidden pt-1 flex flex-col gap-2">
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none"><input id="manage-moderator-input" type="checkbox" class="w-4 h-4 accent-[#facc15] bg-[#040c10] border border-[#236978] cursor-pointer" /><span class="font-mono-tech text-[11px] text-[#fde047] tracking-widest uppercase">MANBO (LEADER)</span></label>
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none"><input id="manage-secret-moderator-input" type="checkbox" class="w-4 h-4 accent-[#48d1e8] bg-[#040c10] border border-[#236978] cursor-pointer" /><span class="font-mono-tech text-[11px] text-[#7df9ff] tracking-widest uppercase">SECRET MODERATION</span></label>
+        </div>
+        <div id="manage-ip-access-wrap" class="pt-2 border-t border-[#143d47] flex flex-wrap items-center gap-2">
+          <button id="manage-confirm-ip-btn" type="button" class="font-mono-tech text-xs px-3 py-1.5 border border-[#4ade80] bg-[#062113]/85 text-[#86efac] hover:bg-[#0c3620] hover:text-white transition-colors uppercase tracking-wider cursor-pointer">Confirm IP</button>
+          <button id="manage-deny-access-btn" type="button" class="font-mono-tech text-xs px-3 py-1.5 border border-[#ff4d5a] bg-[#4a0d13]/85 text-[#ff9aa2] hover:bg-[#6e171e] hover:text-white transition-colors uppercase tracking-wider cursor-pointer">Deny Access</button>
         </div>
         <div id="manage-member-status" class="font-mono-tech text-[10px] tracking-widest text-[#ff6b76] min-h-4"></div>
       </div>
@@ -1166,9 +1174,9 @@
     const requestReaderSender = byId('request-reader-sender'), requestReaderStatusBadge = byId('request-reader-status-badge'), requestReaderBody = byId('request-reader-body');
     const requestReaderImagesWrap = byId('request-reader-images-wrap'), requestReaderImagesList = byId('request-reader-images-list'), requestReaderExpandBtn = byId('request-reader-expand-btn'), closeRequestReaderBtn = byId('close-request-reader-btn');
     const requestReaderDenyBtn = byId('request-reader-deny-btn'), requestReaderAcceptBtn = byId('request-reader-accept-btn'), requestReaderSecretWrap = byId('request-reader-secret-wrap'), requestReaderSecretCheckbox = byId('request-reader-secret-checkbox'), requestReaderArchiveBtn = byId('request-reader-archive-btn');
-
-    const recordCount = byId('record-count'), searchInput = byId('search-input'), navModules = document.querySelectorAll('.nav-module[data-tab]'), meetingsNavBtn = byId('meetings-nav-btn');
+    const recordCount = byId('record-count'), searchInput = byId('search-input'), navModules = document.querySelectorAll('.nav-module[data-tab]'), meetingsNavBtn = byId('meetings-nav-btn'), daemonsDbNavBtn = byId('daemons-db-nav-btn');
     if (meetingsNavBtn) meetingsNavBtn.addEventListener('click', () => window.open('https://rabbitholemalice.github.io/Schedular/', '_blank', 'noopener,noreferrer'));
+    if (daemonsDbNavBtn) daemonsDbNavBtn.addEventListener('click', () => window.open('https://rabbitholemalice.github.io/Raising-Hell/', '_blank', 'noopener,noreferrer'));
 
     const notificationsBtn = byId('notifications-btn'), notificationsBadge = byId('notifications-badge'), notificationsModal = byId('notifications-modal'), closeNotificationsBtn = byId('close-notifications-btn'), notificationsList = byId('notifications-list');
     const msgModePrivateBtn = byId('msg-mode-private-btn'), msgModePublicBtn = byId('msg-mode-public-btn'), privateMessagesView = byId('private-messages-view'), publicChatView = byId('public-chat-view'), openSendPmBtn = byId('open-send-pm-btn'), privateMessagesList = byId('private-messages-list');
@@ -1193,7 +1201,7 @@
     const createProspectFriendlyWrap = byId('create-prospect-friendly-wrap'), createProspectFriendlyCheckboxLabel = byId('create-prospect-friendly-checkbox-label'), createProspectFriendlyNotice = byId('create-prospect-friendly-notice'), createProspectFriendlyInput = byId('create-prospect-friendly-input');
     const createHangaroundFriendlyWrap = byId('create-hangaround-friendly-wrap'), createHangaroundFriendlyCheckboxLabel = byId('create-hangaround-friendly-checkbox-label'), createHangaroundFriendlyNotice = byId('create-hangaround-friendly-notice'), createHangaroundFriendlyInput = byId('create-hangaround-friendly-input');
     const manageMemberModal = byId('manage-member-modal'), manageMemberForm = byId('manage-member-form'), closeManageMemberBtn = byId('close-manage-member-btn'), cancelManageMemberBtn = byId('cancel-manage-member-btn');
-    const manageMemberStatus = byId('manage-member-status'), manageGiveAccessBtn = byId('manage-give-access-btn'), manageDeleteUserBtn = byId('manage-delete-user-btn'), manageConfirmDeleteBtn = byId('manage-confirm-delete-btn');
+    const manageMemberStatus = byId('manage-member-status'), manageIpAccessWrap = byId('manage-ip-access-wrap'), manageConfirmIpBtn = byId('manage-confirm-ip-btn'), manageDenyAccessBtn = byId('manage-deny-access-btn'), manageGiveAccessBtn = byId('manage-give-access-btn'), manageDeleteUserBtn = byId('manage-delete-user-btn'), manageConfirmDeleteBtn = byId('manage-confirm-delete-btn');
     const manageMemberName = byId('manage-member-name'), manageMemberTier = byId('manage-member-tier'), manageMemberRoleInput = byId('manage-member-role-input'), manageProspectWrap = byId('manage-prospect-wrap');
     const manageAgentInput = byId('manage-agent-input'), manageInitiateInput = byId('manage-initiate-input'), manageHangAroundInput = byId('manage-hang-around-input');
     const manageModeratorWrap = byId('manage-moderator-wrap'), manageModeratorInput = byId('manage-moderator-input'), manageLieutenantInput = byId('manage-lieutenant-input'), manageSecretModeratorInput = byId('manage-secret-moderator-input');
@@ -1779,13 +1787,24 @@
       if (listColTemporatyCount) listColTemporatyCount.textContent = String(temp.length);
       if (listColBannedCount) listColBannedCount.textContent = String(ban.length);
 
+      const formatDueDate = (entry, fallbackBaseMs = 0) => {
+        if (!entry || typeof entry !== 'object') return '';
+        const daysNum = Number(entry.days);
+        if (!Number.isFinite(daysNum) || daysNum <= 0) return '';
+        const baseMs = Number(entry.dueFrom ?? entry.renewedAt ?? entry.addedAt ?? fallbackBaseMs) || Date.now();
+        const dueDate = new Date(baseMs + daysNum * 24 * 60 * 60 * 1000);
+        if (Number.isNaN(dueDate.getTime())) return '';
+        const monthShort = dueDate.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+        return `DUE ${monthShort} ${dueDate.getDate()}, ${dueDate.getFullYear()}`;
+      };
+
       const renderColItems = (arr, colKey) => {
         if (!arr || arr.length === 0) return `<div class="py-6 text-center font-mono-tech text-[10px] text-[#397c8a] tracking-widest uppercase">EMPTY</div>`;
         return arr.map((entry, idx) => {
           const pName = typeof entry === 'string' ? entry : (entry?.name || 'UNKNOWN');
-          const eddies = typeof entry === 'object' && entry?.eddies !== undefined && entry?.eddies !== '' ? `${entry.eddies} EDDIES` : '';
           const days = typeof entry === 'object' && entry?.days ? `${entry.days} DAYS` : '';
-          const metaLine = [eddies, days].filter(Boolean).join(' // ');
+          const dueLabel = formatDueDate(entry, listObj.updatedAt || listObj.createdAt || Date.now());
+          const metaLine = [days, dueLabel].filter(Boolean).join(' // ');
           return `
             <div data-edit-list-col="${escapeHtml(colKey)}" data-edit-list-idx="${idx}" class="p-2.5 border border-[#17454f] hover:border-[#48d1e8] bg-[#061319] cursor-pointer transition-colors">
               <div class="font-hud font-bold text-sm tracking-wider text-[#7df9ff] truncate">${escapeHtml(String(pName).toUpperCase())}</div>
@@ -1858,10 +1877,13 @@
         const pName = listPersonNameInput ? listPersonNameInput.value.trim() : '';
         if (!targetList || !pName) return;
         const cat = listPersonCategorySelect ? listPersonCategorySelect.value : 'Permanent';
+        const nowMs = Date.now();
         const entryObj = {
           name: pName.toUpperCase(),
           eddies: cat === 'Temporary' && listPersonEddiesInput ? listPersonEddiesInput.value : '',
-          days: cat === 'Temporary' && listPersonDaysInput ? listPersonDaysInput.value : ''
+          days: cat === 'Temporary' && listPersonDaysInput ? listPersonDaysInput.value : '',
+          addedAt: nowMs,
+          dueFrom: nowMs
         };
         const updatedList = { ...targetList, permanent: [...(targetList.permanent || [])], temporaty: [...(targetList.temporaty || [])], banned: [...(targetList.banned || [])] };
         if (cat === 'Temporary') updatedList.temporaty.push(entryObj);
@@ -1926,12 +1948,20 @@
         const { listId, arrKey, idx } = editingListPersonEntry;
         const lst = archiveLists.find((l) => String(l.id) === String(listId));
         if (!lst) return;
+        const existingItem = Array.isArray(lst[arrKey]) ? lst[arrKey][idx] : null;
+        const prevDays = typeof existingItem === 'object' ? String(existingItem?.days ?? '') : '';
         const nextCol = editListPersonCategorySelect ? editListPersonCategorySelect.value : 'Permanent';
         const nextArrKey = nextCol === 'Temporary' ? 'temporaty' : nextCol === 'Banned' ? 'banned' : 'permanent';
+        const nextDays = nextCol === 'Temporary' && editListPersonDaysInput ? editListPersonDaysInput.value : '';
+        const nowMs = Date.now();
+        const baseAnchor = typeof existingItem === 'object' ? (existingItem?.dueFrom ?? existingItem?.addedAt ?? nowMs) : nowMs;
+        const nextDueFrom = (nextDays !== prevDays || nextCol === 'Temporary') ? nowMs : baseAnchor;
         const nextEntry = {
           name: (editListPersonNameInput ? editListPersonNameInput.value.trim().toUpperCase() : '') || 'UNKNOWN',
           eddies: nextCol === 'Temporary' && editListPersonEddiesInput ? editListPersonEddiesInput.value : '',
-          days: nextCol === 'Temporary' && editListPersonDaysInput ? editListPersonDaysInput.value : ''
+          days: nextDays,
+          addedAt: typeof existingItem === 'object' && existingItem?.addedAt ? existingItem.addedAt : nowMs,
+          dueFrom: nextDueFrom
         };
         const updatedList = { ...lst, permanent: [...(lst.permanent || [])], temporaty: [...(lst.temporaty || [])], banned: [...(lst.banned || [])] };
         updatedList[arrKey] = updatedList[arrKey].filter((_, i) => i !== idx);
@@ -2747,6 +2777,8 @@
       if (manageModeratorInput) manageModeratorInput.checked = isMod;
       if (manageLieutenantInput) manageLieutenantInput.checked = isLieutenant;
       if (manageSecretModeratorInput) manageSecretModeratorInput.checked = isSecretMod;
+      if (manageIpAccessWrap) manageIpAccessWrap.classList.toggle('hidden', isAdminAccount(upperName));
+      if (manageDenyAccessBtn) manageDenyAccessBtn.classList.toggle('hidden', isAccessCut);
       if (manageMemberStatus) manageMemberStatus.textContent = '';
       if (manageGiveAccessBtn) manageGiveAccessBtn.classList.toggle('hidden', !isAccessCut);
       hideEl(manageConfirmDeleteBtn);
@@ -2759,82 +2791,82 @@
     bindClick(cancelManageMemberBtn, closeManageMemberModal);
     bindModalClose(manageMemberModal, closeManageMemberModal);
 
-    const setExclusiveRankSelection = (activeRank) => {
-      const rankMap = { LIEUTENANT: manageLieutenantInput, AGENT: manageAgentInput, INITIATE: manageInitiateInput, HANG_AROUND: manageHangAroundInput };
-      Object.entries(rankMap).forEach(([key, inputEl]) => { if (inputEl) inputEl.checked = key === activeRank; });
-    };
-
-    if (manageLieutenantInput) manageLieutenantInput.addEventListener('change', () => { if (manageLieutenantInput.checked) { setExclusiveRankSelection('LIEUTENANT'); if (manageModeratorInput) manageModeratorInput.checked = false; } });
-    bindClick(manageGiveAccessBtn, async () => {
+    async function confirmMemberIpFromModal() {
       if (!managingMemberId || !hasStaffPrivileges()) return;
       const member = rosterMembers.find((m) => String(m.id) === String(managingMemberId));
       if (!member) return;
-      const upperName = String(member.username || member.name || '').toUpperCase();
-      const now = Date.now(), updatedMember = { ...member, accessCut: false, accessRestoredAt: now };
-      rosterMembers = rosterMembers.map((m) => (String(m.id) === String(member.id) ? updatedMember : m));
+      const upperName = String(member.username || member.name || '').trim().toUpperCase();
+      if (!upperName || isAdminAccount(upperName)) return;
+
       const matchedAcc = approvedAccounts.find((a) => String(a.username || '').trim().toUpperCase() === upperName);
-      const cloudTasks = [saveMemberToCloud(updatedMember)];
-      if (matchedAcc) {
-        const updatedAcc = { ...matchedAcc, accessCut: false, accessRestoredAt: now };
-        approvedAccounts = approvedAccounts.map((a) => (String(a.id) === String(matchedAcc.id) ? updatedAcc : a));
-        cloudTasks.push(saveApprovedAccountToCloud(updatedAcc));
-      }
-      hideEl(manageGiveAccessBtn);
-      if (manageMemberStatus) manageMemberStatus.textContent = 'ACCESS RESTORED';
-      renderWorkspace();
-      await Promise.all(cloudTasks);
-    });
-    if (manageAgentInput) manageAgentInput.addEventListener('change', () => { if (manageAgentInput.checked) setExclusiveRankSelection('AGENT'); });
-    if (manageInitiateInput) manageInitiateInput.addEventListener('change', () => { if (manageInitiateInput.checked) setExclusiveRankSelection('INITIATE'); });
-    if (manageHangAroundInput) manageHangAroundInput.addEventListener('change', () => { if (manageHangAroundInput.checked) setExclusiveRankSelection('HANG_AROUND'); });
-    if (manageModeratorInput && manageLieutenantInput) manageModeratorInput.addEventListener('change', () => { if (manageModeratorInput.checked) manageLieutenantInput.checked = false; });
-    bindClick(manageDeleteUserBtn, () => showEl(manageConfirmDeleteBtn));
-    bindClick(manageConfirmDeleteBtn, async () => {
-      if (!managingMemberId || !hasStaffPrivileges()) return;
-      const member = rosterMembers.find((m) => String(m.id) === String(managingMemberId));
-      if (!member) return;
-      const upperName = String(member.username || member.name || '').toUpperCase();
-      deletedMemberIdsInFlight.add(String(member.id));
-      rosterMembers = rosterMembers.filter((m) => String(m.id) !== String(member.id));
-      const matchedAcc = approvedAccounts.find((a) => String(a.username || '').toUpperCase() === upperName);
-      if (matchedAcc) approvedAccounts = approvedAccounts.filter((a) => String(a.id) !== String(matchedAcc.id));
-      closeManageMemberModal(); renderWorkspace(); await deleteMemberFromCloud(member.id);
-      if (matchedAcc) await deleteApprovedAccountFromCloud(matchedAcc.id);
-    });
+      const now = Date.now();
+      const cloudTasks = [];
 
-    if (manageMemberForm) {
-      manageMemberForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!managingMemberId || !hasStaffPrivileges()) return;
-        const member = rosterMembers.find((m) => String(m.id) === String(managingMemberId));
-        if (!member) return;
-        const isMod = Boolean(manageModeratorInput && manageModeratorInput.checked);
-        const isLieutenant = !isMod && Boolean(manageLieutenantInput && manageLieutenantInput.checked);
-        const isHangAround = !isMod && !isLieutenant && Boolean(manageHangAroundInput && manageHangAroundInput.checked);
-        const isProspect = !isMod && !isLieutenant && !isHangAround && Boolean(manageInitiateInput && manageInitiateInput.checked);
-        const isSecretMod = isAdminAccount() ? Boolean(manageSecretModeratorInput && manageSecretModeratorInput.checked) : Boolean(member.isSecretModerator);
-        const accountType = isMod ? 'MODERATOR' : isLieutenant ? 'LIEUTENANT' : isHangAround ? 'HANG_AROUND' : isProspect ? 'PROSPECT' : 'MEMBER';
-        const nextRole = (manageMemberRoleInput && manageMemberRoleInput.value.trim().toUpperCase()) || member.role || 'ACTIVE_OPERATIVE';
-        const roleFields = { role: nextRole, accountType, isProspect, isHangAround, isModerator: isMod, isLeadership: isMod, isLieutenant, isSecretModerator: isSecretMod };
-        const updatedMember = { ...member, ...roleFields };
-        rosterMembers = rosterMembers.map((m) => (String(m.id) === String(member.id) ? updatedMember : m));
-        const upperName = String(member.username || member.name || '').trim().toUpperCase();
-        const matchedAcc = approvedAccounts.find((a) => String(a.username || '').trim().toUpperCase() === upperName);
-        const cloudTasks = [saveMemberToCloud(updatedMember)];
+      const activeIpEntry = [...activeSessions]
+        .filter((s) => String(s?.username || '').trim().toUpperCase() === upperName && s?.ip && s.ip !== 'UNKNOWN_IP' && s.ip !== 'DETECTING_IP...')
+        .sort((a, b) => Number(b.lastSeen || b.loggedInAt || 0) - Number(a.lastSeen || a.loggedInAt || 0))[0];
+
+      const latestLedgerEntry = [...loggedLoginIps]
+        .filter((e) => String(e?.username || '').trim().toUpperCase() === upperName && e?.ip && e.ip !== 'UNKNOWN_IP' && e.ip !== 'DETECTING_IP...')
+        .sort((a, b) => Number(b.updatedAt || b.createdAt || 0) - Number(a.updatedAt || a.createdAt || 0))[0];
+
+      const confirmedIp = String(activeIpEntry?.ip || latestLedgerEntry?.ip || matchedAcc?.lastIp || (Array.isArray(matchedAcc?.knownIps) ? matchedAcc.knownIps.slice(-1)[0] : '') || '').trim();
+
+      if (confirmedIp) {
+        const safeUserKey = upperName.replace(/[^a-zA-Z0-9]/g, '_');
+        const safeIpKey = confirmedIp.replace(/[^a-zA-Z0-9]/g, '_');
+        const ledgerId = `ip-log-${safeUserKey}-${safeIpKey}`;
+
+        const staleLedgerIds = loggedLoginIps
+          .filter((e) => String(e?.username || '').trim().toUpperCase() === upperName && String(e?.ip || '').trim() !== confirmedIp && e?.id)
+          .map((e) => String(e.id));
+
+        loggedLoginIps = loggedLoginIps.filter((e) => String(e?.username || '').trim().toUpperCase() !== upperName);
+        staleLedgerIds.forEach((oldId) => cloudTasks.push(removeCloudDoc(loggedLoginIpsCollection, oldId, 'Remove unconfirmed IP log')));
+
+        const confirmedDoc = { id: ledgerId, username: upperName, ip: confirmedIp, previousIp: '', confirmedBy: currentUser, confirmedAt: now, updatedAt: now };
+        loggedLoginIps = [confirmedDoc, ...loggedLoginIps.filter((e) => String(e.id || '') !== ledgerId)];
+        cloudTasks.push(writeCloudDoc(loggedLoginIpsCollection, ledgerId, confirmedDoc, 'Confirm member IP', true));
+
         if (matchedAcc) {
-          const updatedAcc = { ...matchedAcc, ...roleFields };
+          const updatedAcc = { ...matchedAcc, lastIp: confirmedIp, knownIps: [confirmedIp], ipConfirmedAt: now };
           approvedAccounts = approvedAccounts.map((a) => (String(a.id) === String(matchedAcc.id) ? updatedAcc : a));
           cloudTasks.push(saveApprovedAccountToCloud(updatedAcc));
         }
-        if (manageMemberStatus) manageMemberStatus.textContent = 'ROLE UPDATED';
-        renderWorkspace(); await Promise.all(cloudTasks); closeManageMemberModal();
-      });
+      }
+
+      const titlePrefix = `NEW LOGIN IP // ${upperName}`;
+      const matchingNotifs = userNotifications.filter((n) => String(n?.requestTitle || '').trim().toUpperCase() === titlePrefix);
+      if (matchingNotifs.length > 0) {
+        const matchingIds = matchingNotifs.map((n) => String(n.id)).filter(Boolean);
+        userNotifications = userNotifications.filter((n) => !matchingIds.includes(String(n.id)));
+        matchingIds.forEach((nId) => {
+          dismissedNotificationKeys.add(nId);
+          cloudTasks.push(deleteUserNotificationFromCloud(nId));
+        });
+        updateNotificationsBadge();
+      }
+
+      if (manageMemberStatus) manageMemberStatus.textContent = 'IP CONFIRMED';
+      renderWorkspace();
+      if (cloudTasks.length > 0) await Promise.all(cloudTasks);
     }
 
-    bindClick(notificationsBtn, () => { renderNotificationsModal(); showEl(notificationsModal); });
-    bindClick(closeNotificationsBtn, () => hideEl(notificationsModal));
-    bindModalClose(notificationsModal, () => hideEl(notificationsModal));
+    async function denyMemberAccessFromModal() {
+      if (!managingMemberId || !hasStaffPrivileges()) return;
+      const member = rosterMembers.find((m) => String(m.id) === String(managingMemberId));
+      if (!member) return;
+      const upperName = String(member.username || member.name || '').trim().toUpperCase();
+      if (!upperName || isAdminAccount(upperName)) return;
 
+      await cutUserAccess(upperName);
+      if (manageDenyAccessBtn) showEl(manageDenyAccessBtn) && hideEl(manageDenyAccessBtn);
+      if (manageGiveAccessBtn) showEl(manageGiveAccessBtn);
+      if (manageMemberStatus) manageMemberStatus.textContent = 'ACCESS DENIED';
+    }
+
+    bindClick(manageConfirmIpBtn, () => void confirmMemberIpFromModal());
+    bindClick(manageDenyAccessBtn, () => void denyMemberAccessFromModal());
     function closeManageAccountRequestModal() { managingAccountRequestId = null; if (manageAccountReqName) manageAccountReqName.textContent = 'OPERATIVE'; if (manageAccountReqRole) manageAccountReqRole.textContent = 'ACTIVE_OPERATIVE'; hideEl(manageAccountRequestModal); }
 
     function openManageAccountRequestModal(reqId) {
