@@ -68,21 +68,26 @@
     .nav-module:hover .icon-bracket span { border-color: var(--cyan-bright); }
     .nav-module.active { border-color: var(--cyan-bright); background: linear-gradient(180deg, rgba(20, 62, 74, 0.65) 0%, rgba(8, 24, 30, 0.92) 100%); box-shadow: 0 0 18px rgba(72, 209, 232, 0.22), inset 0 0 14px rgba(72, 209, 232, 0.12); }
 
-    .icon-bracket { position: relative; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .icon-bracket span { position: absolute; width: 5px; height: 5px; border-color: var(--border-mid); transition: border-color 0.2s ease; }
-    .nav-module.active .icon-bracket span { border-color: var(--cyan-bright); }
-    .icon-bracket .tl { top: 0; left: 0; border-top: 1.5px solid; border-left: 1.5px solid; }
-    .icon-bracket .tr { top: 0; right: 0; border-top: 1.5px solid; border-right: 1.5px solid; }
-    .icon-bracket .bl { bottom: 0; left: 0; border-bottom: 1.5px solid; border-left: 1.5px solid; }
-    .icon-bracket .br { bottom: 0; right: 0; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+    /* Darkening overlay for unimplemented secondary modules */
+    .nav-module-disabled { position: relative; overflow: hidden; opacity: 0.78; filter: saturate(0.72) brightness(0.88); }
+    .nav-module-disabled::after { content: ''; position: absolute; inset: 0; background: rgba(2, 6, 9, 0.28); pointer-events: none; z-index: 2; }
+    .nav-module-disabled:hover { border-color: var(--border-dim); background: rgba(6, 16, 20, 0.72); box-shadow: none; }
 
-    .archive-card { position: relative; background: var(--bg-card); border: 1px solid var(--border-dim); padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.9rem; cursor: pointer; content-visibility: auto; contain-intrinsic-size: 62px; transition: border-color 0.14s ease, background-color 0.14s ease; }
+    .icon-bracket { position: relative; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .archive-card { position: relative; background: var(--bg-card); border: 1px solid var(--border-dim); padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.9rem; cursor: pointer; content-visibility: auto; contain-intrinsic-size: 62px; transition: border-color 0.14s ease, background-color 0.14s ease; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+    .archive-card::before { content: ''; position: absolute; top: 0; right: 0; width: 14px; height: 1px; background: var(--border-mid); transform: rotate(45deg); transform-origin: top right; pointer-events: none; transition: background-color 0.14s ease; }
+    .archive-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 14px; height: 1px; background: var(--border-mid); transform: rotate(45deg); transform-origin: bottom left; pointer-events: none; transition: background-color 0.14s ease; }
     .archive-card:hover { border-color: var(--border-mid); background: rgba(13, 36, 45, 0.82); }
+    .archive-card:hover::before, .archive-card:hover::after { background: var(--cyan-bright); }
     .archive-card.selected { background: var(--bg-card-active); border-color: var(--cyan-bright); box-shadow: 0 0 16px rgba(72, 209, 232, 0.22), inset 0 0 18px rgba(72, 209, 232, 0.14); }
+    .archive-card.selected::before, .archive-card.selected::after { background: var(--cyan-glow); }
     .archive-card.selected .card-title { color: var(--cyan-glow); text-shadow: 0 0 8px rgba(125, 249, 255, 0.45); }
     .archive-card.secret-card { background: rgba(34, 8, 12, 0.78); border-color: #6e171e; }
+    .archive-card.secret-card::before, .archive-card.secret-card::after { background: #b8323c; }
     .archive-card.secret-card:hover { border-color: #b8323c; background: rgba(54, 12, 18, 0.86); }
+    .archive-card.secret-card:hover::before, .archive-card.secret-card:hover::after { background: #ff4d5a; }
     .archive-card.secret-card.selected { background: rgba(74, 14, 22, 0.86); border-color: #ff4d5a; box-shadow: 0 0 16px rgba(255, 77, 90, 0.28), inset 0 0 18px rgba(255, 77, 90, 0.16); }
+    .archive-card.secret-card.selected::before, .archive-card.secret-card.selected::after { background: #ff9aa2; }
     .archive-card.secret-card .card-title { color: #ff6b76; }
     .archive-card.secret-card.selected .card-title { color: #ff9aa2; text-shadow: 0 0 8px rgba(255, 77, 90, 0.55); }
 
@@ -167,31 +172,55 @@
 
   <!-- Main Archive Desktop -->
   <div id="desktop-screen" class="hidden relative z-10 min-h-screen w-full flex flex-col justify-between py-4 md:py-7 px-2 sm:px-5 md:px-8">
-    <header class="w-full max-w-[1380px] mx-auto">
-      <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-4 px-1 sm:px-6 md:px-14">
-        <button data-tab="FILES" class="nav-module active text-left" type="button">
+    <header class="w-full max-w-[1220px] mx-auto">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 w-full">
+        <button data-tab="FILES" class="nav-module active text-center justify-center" type="button">
           <div class="icon-bracket"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span><svg class="w-6 h-6 text-[#48d1e8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="7,3 17,5 17,21 7,19" fill="rgba(72,209,232,0.18)" /><polyline points="10,2 20,4 20,20" /><line x1="10" y1="8" x2="14" y2="8.8" /><line x1="10" y1="11.5" x2="14" y2="12.3" /></svg></div>
-          <div class="min-w-0 flex-1"><div class="font-hud font-bold text-base sm:text-lg tracking-[0.14em] text-[#7df9ff] leading-none">FILES</div><div class="font-mono-tech text-[9px] tracking-widest text-[#397c8a] mt-1 truncate">SYS.ARCHIVE // DB_01</div></div>
+          <div class="min-w-0"><div class="font-hud font-bold text-base sm:text-lg tracking-[0.14em] text-[#7df9ff] leading-none">FILES</div><div class="font-mono-tech text-[9px] tracking-widest text-[#397c8a] mt-1 truncate">SYS.ARCHIVE // DB_01</div></div>
         </button>
-        <button data-tab="ROSTER" class="nav-module text-left" type="button">
+        <button data-tab="ROSTER" class="nav-module text-center justify-center" type="button">
           <div class="icon-bracket"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span><svg class="w-6 h-6 text-[#48d1e8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8.5" r="3.5" fill="rgba(72,209,232,0.16)" /><path d="M5 19.5c0-3.5 3.1-6 7-6s7 2.5 7 6" /></svg></div>
-          <div class="min-w-0 flex-1"><div class="font-hud font-bold text-base sm:text-lg tracking-[0.14em] text-[#7df9ff] leading-none">ROSTER</div><div class="font-mono-tech text-[9px] tracking-widest text-[#397c8a] mt-1 truncate">VOODOO BOYS MEMBERS</div></div>
+          <div class="min-w-0"><div class="font-hud font-bold text-base sm:text-lg tracking-[0.14em] text-[#7df9ff] leading-none">ROSTER</div><div class="font-mono-tech text-[9px] tracking-widest text-[#397c8a] mt-1 truncate">VOODOO BOYS MEMBERS</div></div>
         </button>
-        <button data-tab="MESSAGES" class="nav-module text-left" type="button">
+        <button data-tab="MESSAGES" class="nav-module text-center justify-center" type="button">
           <div class="icon-bracket"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span><svg class="w-6 h-6 text-[#48d1e8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><polygon points="5,5 19,3 19,17 5,19" fill="rgba(72,209,232,0.12)" /><polyline points="5,6 12,11.5 19,4" /></svg></div>
-          <div class="min-w-0 flex-1"><div class="font-hud font-bold text-base sm:text-lg tracking-[0.14em] text-[#7df9ff] leading-none">MESSAGES</div><div class="font-mono-tech text-[9px] tracking-widest text-[#397c8a] mt-1 truncate">ENC.COMMS // LOGS</div></div>
+          <div class="min-w-0"><div class="font-hud font-bold text-base sm:text-lg tracking-[0.14em] text-[#7df9ff] leading-none">MESSAGES</div><div class="font-mono-tech text-[9px] tracking-widest text-[#397c8a] mt-1 truncate">ENC.COMMS // LOGS</div></div>
         </button>
-        <button id="meetings-nav-btn" type="button" class="nav-module text-left">
+        <button id="meetings-nav-btn" type="button" class="nav-module text-center justify-center">
           <div class="icon-bracket"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span><svg class="w-6 h-6 text-[#48d1e8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="15" rx="1" fill="rgba(72,209,232,0.14)" /><line x1="3" y1="10" x2="21" y2="10" /><line x1="8" y1="3" x2="8" y2="7" /><line x1="16" y1="3" x2="16" y2="7" /></svg></div>
-          <div class="min-w-0 flex-1"><div class="font-hud font-bold text-base sm:text-lg tracking-[0.14em] text-[#7df9ff] leading-none truncate">MEETINGS</div><div class="font-mono-tech text-[9px] tracking-widest text-[#397c8a] mt-1 truncate">SUMMIT // SCHEDULE</div></div>
-        </button>
-        <button id="daemons-db-nav-btn" type="button" class="nav-module text-left">
-          <div class="icon-bracket"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span><svg class="w-6 h-6 text-[#48d1e8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="12" cy="6" rx="7" ry="3" fill="rgba(72,209,232,0.16)" /><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" /><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" /></svg></div>
-          <div class="min-w-0 flex-1"><div class="font-hud font-bold text-base sm:text-lg tracking-[0.14em] text-[#7df9ff] leading-none truncate">DAEMONS</div><div class="font-mono-tech text-[9px] tracking-widest text-[#397c8a] mt-1 truncate">DATABASE</div></div>
+          <div class="min-w-0"><div class="font-hud font-bold text-base sm:text-lg tracking-[0.14em] text-[#7df9ff] leading-none truncate">MEETINGS</div><div class="font-mono-tech text-[9px] tracking-widest text-[#397c8a] mt-1 truncate">SUMMIT // SCHEDULE</div></div>
         </button>
       </div>
 
-      <div class="relative mt-2.5 flex items-center justify-between border-b border-[#1c5461] pb-1.5">
+      <!-- Secondary Header: compact DAEMONS and AI navigation row -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mt-2 w-full">
+        <a href="https://rabbitholemalice.github.io/Raising-Hell/" target="_blank" rel="noopener noreferrer" title="Daemons" aria-label="Daemons" class="nav-module text-left !py-1 !px-3 !gap-2 w-full justify-center no-underline">
+          <svg class="w-4 h-4 text-[#48d1e8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="12" cy="6" rx="7" ry="3" fill="rgba(72,209,232,0.16)" /><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" /><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" /></svg>
+          <div class="font-hud font-bold text-sm tracking-[0.14em] text-[#7df9ff] leading-none">DAEMONS</div>
+        </a>
+        <button id="ai-db-nav-btn" type="button" aria-disabled="true" title="AI (Offline / Not Working Yet)" class="nav-module nav-module-disabled text-left !py-1 !px-3 !gap-2 w-full justify-center">
+          <svg class="w-4 h-4 text-[#48d1e8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="6" width="12" height="12" rx="1" fill="rgba(72,209,232,0.16)" /><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" /><circle cx="12" cy="12" r="2" /></svg>
+          <div class="font-hud font-bold text-sm tracking-[0.14em] text-[#7df9ff] leading-none">AI</div>
+        </button>
+        <button id="netwatch-nav-btn" type="button" aria-disabled="true" title="Netwatch (Offline / Not Working Yet)" class="nav-module nav-module-disabled text-left !py-1 !px-3 !gap-2 w-full justify-center">
+          <svg class="w-4 h-4 text-[#48d1e8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8" fill="rgba(72,209,232,0.14)" /><circle cx="12" cy="12" r="3" /><line x1="12" y1="2" x2="12" y2="6" /><line x1="12" y1="18" x2="12" y2="22" /><line x1="2" y1="12" x2="6" y2="12" /><line x1="18" y1="12" x2="22" y2="12" /></svg>
+          <div class="font-hud font-bold text-sm tracking-[0.14em] text-[#7df9ff] leading-none">NETWATCH</div>
+        </button>
+        <button id="finance-nav-btn" type="button" title="Finance" class="nav-module text-left !py-1 !px-3 !gap-2 w-full justify-center">
+          <svg class="w-4 h-4 text-[#48d1e8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="rgba(72,209,232,0.14)" /><circle cx="12" cy="12" r="2.5" /><line x1="6" y1="9" x2="7.5" y2="9" /><line x1="16.5" y1="15" x2="18" y2="15" /></svg>
+          <div class="font-hud font-bold text-sm tracking-[0.14em] text-[#7df9ff] leading-none">FINANCE</div>
+        </button>
+        <button id="resources-nav-btn" type="button" aria-disabled="true" title="Resources (Offline / Not Working Yet)" class="nav-module nav-module-disabled text-left !py-1 !px-3 !gap-2 w-full justify-center">
+          <svg class="w-4 h-4 text-[#48d1e8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><polygon points="12,3 21,8 12,13 3,8" fill="rgba(72,209,232,0.14)" /><polyline points="3,13 12,18 21,13" /><polyline points="3,17.5 12,22 21,17.5" /></svg>
+          <div class="font-hud font-bold text-sm tracking-[0.14em] text-[#7df9ff] leading-none">RESOURCES</div>
+        </button>
+        <a href="https://vdbsubnet.github.io/VirtualMap/" target="_blank" rel="noopener noreferrer" title="Virtual Map" aria-label="Virtual Map" class="nav-module text-left !py-1 !px-3 !gap-2 w-full justify-center no-underline">
+          <svg class="w-4 h-4 text-[#48d1e8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 9 3 15 6 22 3 22 18 15 21 9 18 2 21 2 6" /><line x1="9" y1="3" x2="9" y2="18" /><line x1="15" y1="6" x2="15" y2="21" /></svg>
+          <div class="font-hud font-bold text-sm tracking-[0.14em] text-[#7df9ff] leading-none">Virtual Map</div>
+        </a>
+      </div>
+
+      <div class="relative mt-2.5 flex items-center justify-between border-b border-[#1c5461] pb-1.5 w-full max-w-[1220px] mx-auto">
         <div class="flex items-center gap-3">
           <div class="font-mono-tech text-[10px] leading-tight tracking-wider">
             <div id="hud-date" class="text-[#c94a53]">14 April 2077</div>
@@ -206,13 +235,17 @@
             <div id="hud-clock" class="text-[#c94a53]">03:41</div>
             <div id="cloud-sync-badge" class="text-[#397c8a]">CLOUD // SYNCING</div>
           </div>
-          <button id="requests-btn" type="button" title="Pending Account Requests" class="hidden font-mono-tech text-[10px] px-2.5 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-colors tracking-widest uppercase flex items-center gap-1.5"><span>REQUESTS</span><span id="requests-badge" class="hidden px-1 py-0.2 bg-[#6e171e] border border-[#ff4d5a] text-[#ff9aa2] text-[9px] leading-tight">0</span></button>
-          <button id="make-request-btn" type="button" title="Submit a Request to Staff" class="hidden font-mono-tech text-[10px] px-2.5 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-colors tracking-widest uppercase">MAKE REQUEST</button>
-          <button id="notifications-btn" type="button" title="Notifications" class="font-mono-tech text-[10px] px-2.5 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-colors tracking-widest uppercase flex items-center gap-1.5"><span>NOTIFICATIONS</span><span id="notifications-badge" class="hidden px-1 py-0.2 bg-[#6e171e] border border-[#ff4d5a] text-[#ff9aa2] text-[9px] leading-tight">0</span></button>
-          <button id="account-btn" type="button" title="Account Information" class="font-mono-tech text-[10px] px-2.5 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-colors tracking-widest uppercase">Account</button>
+          <div id="user-menu-wrap" class="relative">
+            <button id="user-menu-btn" type="button" title="User Menu" aria-label="User Menu" aria-expanded="false" class="font-mono-tech text-[10px] px-2 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-colors flex items-center justify-center cursor-pointer"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg></button>
+            <div id="user-menu-dropdown" class="hidden absolute right-0 top-full mt-1.5 w-52 border border-[#48d1e8] bg-[#061319] shadow-[0_0_24px_rgba(72,209,232,0.28)] z-40 flex flex-col divide-y divide-[#143d47]">
+              <button id="account-btn" type="button" title="Account Information" class="w-full text-left font-mono-tech text-[10px] px-3.5 py-2.5 bg-[#040c10] text-[#7df9ff] hover:bg-[#123844]/80 hover:text-white transition-colors tracking-widest uppercase cursor-pointer">ACCOUNT</button>
+              <button id="make-request-btn" type="button" title="Submit a Request to Staff" class="hidden w-full text-left font-mono-tech text-[10px] px-3.5 py-2.5 bg-[#040c10] text-[#7df9ff] hover:bg-[#123844]/80 hover:text-white transition-colors tracking-widest uppercase cursor-pointer">MAKE REQUEST</button>
+              <button id="notifications-btn" type="button" title="Notifications" class="w-full text-left font-mono-tech text-[10px] px-3.5 py-2.5 bg-[#040c10] text-[#7df9ff] hover:bg-[#123844]/80 hover:text-white transition-colors tracking-widest uppercase flex items-center justify-between gap-2 cursor-pointer"><span>NOTIFICATIONS</span><span id="notifications-badge" class="hidden px-1.5 py-0.5 bg-[#6e171e] border border-[#ff4d5a] text-[#ff9aa2] text-[9px] leading-tight">0</span></button>
+              <button id="user-icon-btn" type="button" title="Active Users Online" class="hidden w-full text-left font-mono-tech text-[10px] px-3.5 py-2.5 bg-[#040c10] text-[#7df9ff] hover:bg-[#123844]/80 hover:text-white transition-colors tracking-widest uppercase cursor-pointer">ONLINE USERS</button>
+              <button id="requests-btn" type="button" title="Pending Account Requests" class="hidden w-full text-left font-mono-tech text-[10px] px-3.5 py-2.5 bg-[#040c10] text-[#7df9ff] hover:bg-[#123844]/80 hover:text-white transition-colors tracking-widest uppercase flex items-center justify-between gap-2 cursor-pointer"><span>REQUESTS</span><span id="requests-badge" class="hidden px-1.5 py-0.5 bg-[#6e171e] border border-[#ff4d5a] text-[#ff9aa2] text-[9px] leading-tight">0</span></button>
+            </div>
+          </div>
           <button id="admin-settings-btn" type="button" title="Admin Settings" aria-label="Admin Settings" class="hidden font-mono-tech text-[10px] px-2 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-colors flex items-center justify-center"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg></button>
-          <a href="https://vdbsubnet.github.io/VirtualMap/" target="_blank" rel="noopener noreferrer" title="Virtual Map" aria-label="Virtual Map" class="font-mono-tech text-[10px] px-2 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-colors flex items-center justify-center no-underline"><svg class="w-3.5 h-3.5 text-[#48d1e8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 9 3 15 6 22 3 22 18 15 21 9 18 2 21 2 6" /><line x1="9" y1="3" x2="9" y2="18" /><line x1="15" y1="6" x2="15" y2="21" /></svg></a>
-          <button id="user-icon-btn" type="button" title="Active Users Online" aria-label="Active Users Online" class="hidden font-mono-tech text-[10px] px-2 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-colors flex items-center justify-center"><svg class="w-3.5 h-3.5 text-[#48d1e8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5" /></svg></button>
           <button id="logout-btn" type="button" title="Disconnect Terminal" class="font-mono-tech text-[10px] px-2 py-1 border border-[#1d5360] text-[#48d1e8] hover:border-[#ff4d5a] hover:text-[#ff6b76] hover:bg-[#3a0d12]/40 transition-colors tracking-widest uppercase">EXIT</button>
         </div>
       </div>
@@ -279,6 +312,29 @@
                 <button type="submit" class="cp-btn text-xs py-2 px-5">SAVE SETTINGS</button>
               </div>
             </form>
+          </div>
+
+          <div id="finance-board" class="hidden flex-1 flex-col overflow-hidden p-4 sm:p-6">
+            <div id="finance-empty-state" class="flex-1 flex flex-col justify-between gap-5 overflow-hidden font-mono-tech text-xs tracking-widest text-[#397c8a] uppercase">
+              <div class="flex flex-col items-center gap-4 text-center pt-2">
+                <span class="text-[10px] tracking-[0.25em] text-[#48d1e8]">SUBNET_TREASURY // BALANCE</span>
+                <span id="finance-eurodollar-balance" class="font-hud font-bold text-5xl sm:text-6xl tracking-wider text-[#7df9ff]">€$0.00</span>
+                <div class="flex items-center gap-3 mt-1">
+                  <button id="finance-deposit-btn" type="button" class="cp-btn text-xs py-2 px-5">Deposit</button>
+                  <button id="finance-withdraw-btn" type="button" class="font-mono-tech text-xs font-bold tracking-[0.2em] uppercase py-2 px-5 border border-[#7a2028] bg-[#26080c]/80 text-[#ff9aa2] hover:border-[#ff4d5a] hover:text-white transition-colors cursor-pointer">Withdraw</button>
+                </div>
+              </div>
+              <div class="flex flex-col flex-1 min-h-[180px] overflow-hidden">
+                <div class="pb-2 border-b border-[#1c5461] flex items-center justify-between">
+                  <span class="font-hud font-bold text-base tracking-[0.16em] text-[#7df9ff]">Transactions</span>
+                  <span id="finance-tx-count" class="text-[10px] tracking-widest text-[#397c8a]">0 TX</span>
+                </div>
+                <div id="finance-tx-list" class="pt-3 flex-1 overflow-y-auto cp-scroll flex flex-col divide-y divide-[#143d47]"></div>
+                <div class="pt-3 mt-2 border-t border-[#143d47] flex items-center justify-end">
+                  <button id="finance-clear-history-btn" type="button" class="hidden font-mono-tech text-[9px] font-bold tracking-[0.12em] uppercase py-0.5 px-2 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:text-white transition-colors cursor-pointer">Clear History</button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div id="messages-board" class="hidden flex-1 flex flex-col overflow-hidden">
@@ -382,151 +438,18 @@
       <div class="p-5 flex flex-col gap-3.5">
         <div><label for="temp-member-name-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">NAME</label><input id="temp-member-name-input" type="text" placeholder="ENTER NAME..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" spellcheck="false" /></div>
         <div><label for="temp-member-role-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ROLE</label><input id="temp-member-role-input" type="text" placeholder="ENTER ROLE..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" spellcheck="false" /></div>
-      </div>
-      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
-        <button id="okay-temp-member-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white">Okay</button>
-        <button id="cancel-temp-member-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white">Cancel</button>
-      </div>
-    </form>
-  </div>
-
-  <!-- Make Data Shard Modal -->
-  <div id="make-data-shard-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
-    <form id="make-data-shard-form" class="relative w-full max-w-xl border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col max-h-[88vh] hud-enter" autocomplete="off">
-      <div class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
-        <div><div class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">SYS.SHARDS // BUNDLE_COMPILER</div><h2 class="font-hud font-bold text-xl tracking-wider text-[#7df9ff]">MAKE DATA SHARD</h2></div>
-        <button id="close-make-data-shard-btn" type="button" class="font-mono-tech text-xs px-2.5 py-1 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76]">[X]</button>
-      </div>
-      <div class="p-5 overflow-y-auto cp-scroll flex-1 flex flex-col gap-3.5">
-        <div><label for="data-shard-title-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">DATA SHARD TITLE</label><input id="data-shard-title-input" type="text" required placeholder="ENTER DATA SHARD DESIGNATION..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" /></div>
-        <div class="relative flex items-center justify-between gap-2">
-          <div class="font-mono-tech text-[11px] tracking-widest text-[#48d1e8] uppercase">BUNDLED RECORDS (<span id="data-shard-selected-count" class="text-[#7df9ff]">0</span>)</div>
-          <div class="relative">
-            <button id="data-shard-add-btn" type="button" class="cp-btn text-xs px-3.5 py-1.5">+ ADD RECORD</button>
-            <div id="data-shard-section-menu" class="hidden absolute right-0 mt-1.5 w-48 border border-[#48d1e8] bg-[#061319] shadow-[0_0_24px_rgba(72,209,232,0.28)] z-20 flex flex-col">
-              <button id="data-shard-pick-archive-btn" type="button" class="w-full text-left px-3.5 py-2 font-mono-tech text-xs text-[#7df9ff] hover:bg-[#123844]/80 border-b border-[#143d47] uppercase tracking-wider cursor-pointer">ARCHIVE SHARDS</button>
-              <button id="data-shard-pick-profiles-btn" type="button" class="w-full text-left px-3.5 py-2 font-mono-tech text-xs text-[#7df9ff] hover:bg-[#123844]/80 uppercase tracking-wider cursor-pointer">PROFILES</button>
-            </div>
-          </div>
+        <div class="pt-1 flex flex-col gap-2">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none"><input id="temp-member-agent-input" type="checkbox" checked class="w-4 h-4 accent-[#48d1e8] bg-[#040c10] border border-[#236978] cursor-pointer" /><span class="font-mono-tech text-[11px] text-[#7df9ff] tracking-widest uppercase">MALFINI (AGENT)</span></label>
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none"><input id="temp-member-initiate-input" type="checkbox" class="w-4 h-4 accent-[#4ade80] bg-[#040c10] border border-[#236978] cursor-pointer" /><span class="font-mono-tech text-[11px] text-[#86efac] tracking-widest uppercase">TIMOUN (INITIATE)</span></label>
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none"><input id="temp-member-hang-around-input" type="checkbox" class="w-4 h-4 accent-[#2dd4bf] bg-[#040c10] border border-[#236978] cursor-pointer" /><span class="font-mono-tech text-[11px] text-[#5eead4] tracking-widest uppercase">GRENN (HANGAROUND)</span></label>
         </div>
-        <div id="data-shard-selected-list" class="max-h-40 overflow-y-auto cp-scroll flex flex-col gap-1.5 p-2.5 border border-[#17454f] bg-[#040c10]/85"></div>
-        <div id="data-shard-picker-panel" class="hidden border border-[#236978] bg-[#040c10] p-3 flex flex-col gap-2">
-          <div class="flex items-center justify-between gap-2 border-b border-[#143d47] pb-1.5"><span id="data-shard-picker-heading" class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8] uppercase">SELECT RECORDS</span><button id="close-data-shard-picker-btn" type="button" class="font-mono-tech text-[10px] px-2 py-0.5 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76]">[X]</button></div>
-          <div id="data-shard-picker-list" class="max-h-40 overflow-y-auto cp-scroll flex flex-col gap-1.5"></div>
-        </div>
-        <div id="make-data-shard-status" class="font-mono-tech text-[10px] tracking-widest text-[#ff6b76] min-h-4 uppercase"></div>
-      </div>
-      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
-        <button id="cancel-make-data-shard-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white">CANCEL</button>
-        <button id="conclude-make-data-shard-btn" type="button" class="cp-btn text-xs py-1.5 px-5">CONCLUDE</button>
-      </div>
-      <div id="encrypt-confirm-overlay" class="hidden absolute inset-0 z-30 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="w-full max-w-sm border border-[#48d1e8] bg-[#061319] shadow-[0_0_35px_rgba(72,209,232,0.35)] chamfer-md p-5 flex flex-col gap-4">
-          <div><div class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">CIPHER_LOCK // ACCESS_CONTROL</div><h3 class="font-hud font-bold text-lg tracking-wider text-[#7df9ff] mt-0.5">ENCRYPT DATA SHARD?</h3><p class="font-mono-tech text-[11px] text-[#9beaf7] mt-1.5 leading-relaxed">GENERATE A PASSWORD LOCK FOR THIS DATA SHARD BEFORE COMPILING?</p></div>
-          <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#1b525e]">
-            <button id="encrypt-choice-cancel-btn" type="button" class="font-mono-tech text-xs px-3 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white">CANCEL</button>
-            <button id="encrypt-choice-no-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff]">NO</button>
-            <button id="encrypt-choice-yes-btn" type="button" class="cp-btn text-xs px-4 py-1.5">YES</button>
-          </div>
-        </div>
-      </div>
-    </form>
-  </div>
-
-  <!-- Data Shard Result Modal -->
-  <div id="datashard-result-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
-    <div class="w-full max-w-md border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.32)] chamfer-md flex flex-col hud-enter">
-      <div class="px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]"><div class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">SYS.SHARDS // COMPILED</div><h2 id="datashard-result-heading" class="font-hud font-bold text-xl tracking-wider text-[#7df9ff]">DATA SHARD CREATED</h2></div>
-      <div class="p-5 flex flex-col gap-3.5">
-        <div id="datashard-generated-password-wrap" class="hidden p-3 border border-[#236978] bg-[#040c10] flex flex-col gap-1.5"><span class="font-mono-tech text-[10px] tracking-widest text-[#48d1e8] uppercase">GENERATED ACCESS PASSWORD</span><div class="flex items-center justify-between gap-2"><code id="datashard-generated-password" class="font-mono-tech text-sm tracking-widest text-[#7df9ff] select-all"></code></div></div>
-        <div id="datashard-temp-link-wrap" class="hidden flex-col gap-1.5"><span class="font-mono-tech text-[10px] tracking-widest text-[#48d1e8] uppercase">TEMPORARY LINK</span><div class="flex items-center gap-2"><input id="datashard-temp-link-input" type="text" readonly class="flex-1 bg-[#040c10] border border-[#236978] px-3 py-1.5 font-mono-tech text-xs text-[#7df9ff] outline-none select-all" /><button id="datashard-copy-temp-link-btn" type="button" class="cp-btn text-xs px-3 py-1.5 shrink-0">COPY</button><button id="datashard-open-temp-page-btn" type="button" class="font-mono-tech text-xs px-3 py-1.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] shrink-0">OPEN</button></div></div>
-      </div>
-      <div class="flex items-center justify-end px-5 py-3 border-t border-[#1b525e] bg-[#071820]"><button id="datashard-result-okay-btn" type="button" class="cp-btn text-xs py-1.5 px-5">OKAY</button></div>
-    </div>
-  </div>
-
-  <!-- Encrypted Data Shard Unlock Modal -->
-  <div id="datashard-unlock-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
-    <form id="datashard-unlock-form" class="w-full max-w-md border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.32)] chamfer-md flex flex-col hud-enter" autocomplete="off">
-      <div class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
-        <div><div class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">CIPHER_LOCK // AUTHENTICATION</div><h2 id="datashard-unlock-title" class="font-hud font-bold text-xl tracking-wider text-[#7df9ff] truncate">ENCRYPTED DATASHARD</h2></div>
-        <button id="close-datashard-unlock-btn" type="button" class="font-mono-tech text-xs px-2.5 py-1 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76]">[X]</button>
-      </div>
-      <div class="p-5 flex flex-col gap-3">
-        <label for="datashard-unlock-input" class="block font-mono-tech text-[11px] text-[#48d1e8] tracking-widest uppercase">ENTER SHARD PASSWORD</label>
-        <input id="datashard-unlock-input" type="text" required placeholder="ENTER PASSWORD..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8] tracking-widest" />
-        <div id="datashard-unlock-status" class="font-mono-tech text-[10px] tracking-widest text-[#ff6b76] min-h-4 uppercase"></div>
       </div>
       <div class="flex items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
-        <button id="datashard-unlock-delete-btn" type="button" class="hidden font-mono-tech text-xs px-3 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors uppercase">DELETE</button>
-        <div class="flex items-center gap-2 ml-auto"><button id="cancel-datashard-unlock-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white">CANCEL</button><button type="submit" class="cp-btn text-xs py-1.5 px-5">UNLOCK</button></div>
-      </div>
-    </form>
-  </div>
-
-  <!-- Shard Reader Modal -->
-  <div id="reader-modal" class="hidden fixed inset-0 z-40 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
-    <div id="reader-modal-box" class="w-full max-w-2xl border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col max-h-[88vh] hud-enter">
-      <div id="reader-modal-header" class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
-        <div class="min-w-0 pr-3"><div id="modal-meta-top" class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">DATASHARD // DECRYPTED</div><h2 id="modal-title" class="font-hud font-bold text-xl sm:text-2xl tracking-wider text-[#7df9ff] mt-0.5 truncate">UNTITLED_SHARD</h2></div>
-        <button id="close-reader-btn" type="button" class="font-mono-tech text-xs px-3 py-1.5 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76] transition-colors shrink-0">[X] CLOSE</button>
-      </div>
-      <div id="modal-meta-strip" class="px-5 py-2 border-b border-[#133b45] bg-[#050f14] font-mono-tech text-[10px] sm:text-[11px] grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
-      <div class="p-5 overflow-y-auto cp-scroll flex-1">
-        <pre id="modal-body" class="font-mono-tech text-xs sm:text-sm text-[#9beaf7] whitespace-pre-wrap leading-relaxed"></pre>
-        <div id="modal-image-wrap" class="hidden mt-4 pt-3 border-t border-[#143d47]"><div class="font-mono-tech text-[10px] tracking-widest text-[#48d1e8] mb-2">ATTACHED_CAPTURES // CLICK TO ENLARGE</div><div id="modal-images-list" class="flex flex-wrap gap-2.5"></div></div>
-        <div id="modal-video-wrap" class="hidden mt-4 pt-3 border-t border-[#143d47]"><div class="font-mono-tech text-[10px] tracking-widest text-[#48d1e8] mb-2">ATTACHED_VIDEO // CLICK THUMBNAIL TO OPEN</div><div id="modal-video-container" class="w-full max-w-[9rem] aspect-video border border-[#236978] bg-[#040c10] overflow-hidden"></div></div>
-      </div>
-      <div id="reader-modal-footer" class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
-        <div id="reader-footer-left" class="flex items-center gap-2">
-          <button id="modal-open-temp-link-btn" type="button" class="hidden font-mono-tech text-xs px-3.5 py-1.5 border border-[#48d1e8] bg-[#0e2e38]/90 text-[#7df9ff] hover:bg-[#184c5c] hover:text-white transition-colors uppercase tracking-wider">OPEN TEMP LINK</button>
-        </div>
-        <div id="reader-footer-right" class="flex items-center gap-2 ml-auto">
-          <button id="modal-edit-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] transition-colors">EDIT</button>
-          <button id="modal-archive-btn" type="button" class="hidden font-mono-tech text-xs px-3.5 py-1.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] transition-colors uppercase tracking-wider">ARCHIVE</button>
-          <button id="modal-delete-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors">DELETE</button>
-          <span id="copy-feedback" class="font-mono-tech text-[10px] text-[#7df9ff] tracking-widest opacity-0 transition-opacity">COPIED</span>
-          <button id="modal-copy-btn" type="button" class="cp-btn text-xs py-1.5 px-4">COPY TEXT</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Create Archive Entry Modal -->
-  <div id="create-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
-    <form id="create-form" class="w-full max-w-xl border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col max-h-[88vh] hud-enter">
-      <div class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
-        <div><div id="create-modal-meta" class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">SYS.ARCHIVE // WRITE_SHARD</div><h2 id="create-modal-title" class="font-hud font-bold text-xl tracking-wider text-[#7df9ff]">NEW ARCHIVE ENTRY</h2></div>
-        <button id="close-create-btn" type="button" class="font-mono-tech text-xs px-2.5 py-1 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76]">[X]</button>
-      </div>
-      <div class="p-5 overflow-y-auto cp-scroll flex-1 flex flex-col gap-3.5">
-        <div><label for="create-title" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">SHARD TITLE</label><input id="create-title" type="text" required placeholder="ENTER SHARD DESIGNATION..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" /></div>
-        <div><label for="create-content" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">SHARD PAYLOAD / LOGS</label><textarea id="create-content" rows="4" required placeholder="WRITE ARCHIVE DATA OR INTEL..." class="w-full bg-[#040c10] border border-[#236978] p-3 font-mono-tech text-xs text-[#9beaf7] outline-none focus:border-[#48d1e8]"></textarea></div>
-        <div id="create-classification-wrap" class="hidden pt-1"><label class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 border border-[#7a2028] bg-[#26080c]/75 w-full"><input id="create-secret-input" type="checkbox" class="w-4 h-4 accent-[#ff4d5a] cursor-pointer" /><span class="font-mono-tech text-[11px] tracking-widest text-[#ff9aa2] uppercase">SECRET (ADMINS &amp; MODERATORS ONLY)</span></label></div>
-        <div>
-          <label for="create-image-url-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ATTACH IMAGES VIA URL (MAX 4)</label>
-          <div class="flex items-center gap-2"><input id="create-image-url-input" type="url" placeholder="HTTPS://EXAMPLE.COM/IMAGE.PNG" class="flex-1 bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" /><button id="add-image-url-btn" type="button" class="cp-btn text-xs px-3.5 py-2 shrink-0">+ ADD</button></div>
-          <div id="upload-image-status" class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] mt-1">0 / 4 OPTIC LINKS ATTACHED</div>
-          <div id="create-image-preview-wrap" class="hidden mt-2 flex flex-col gap-1.5"></div>
-        </div>
-        <div>
-          <label for="create-video-url-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ATTACH VIDEO VIA URL (MAX 1)</label>
-          <input id="create-video-url-input" type="url" placeholder="HTTPS://WWW.YOUTUBE.COM/WATCH?V=..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
-          <div id="create-video-status" class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] mt-1">0 / 1 YOUTUBE LINK ATTACHED</div>
-        </div>
-        <div id="create-prospect-friendly-wrap" class="pt-1">
-          <label id="create-prospect-friendly-checkbox-label" class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 border border-[#1b5e34] bg-[#06170e]/85 w-full"><input id="create-prospect-friendly-input" type="checkbox" class="w-4 h-4 accent-[#4ade80] cursor-pointer" /><span class="font-mono-tech text-[11px] tracking-widest text-[#86efac] uppercase">TIMOUN FRIENDLY</span></label>
-          <div id="create-prospect-friendly-notice" class="hidden px-3 py-2 border border-[#4ade80]/60 bg-[#06170e]/85 font-mono-tech text-[11px] tracking-widest text-[#4ade80] uppercase">TIMOUN ACCOUNTS CAN ONLY CREATE TIMOUN FRIENDLY ARCHIVE ENTRIES. THIS ENTRY WILL AUTOMATICALLY BE MARKED TIMOUN FRIENDLY.</div>
-        </div>
-        <div id="create-hangaround-friendly-wrap" class="pt-1">
-          <label id="create-hangaround-friendly-checkbox-label" class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 border border-[#115e59] bg-[#042f2e]/85 w-full"><input id="create-hangaround-friendly-input" type="checkbox" class="w-4 h-4 accent-[#2dd4bf] cursor-pointer" /><span class="font-mono-tech text-[11px] tracking-widest text-[#5eead4] uppercase">GRENN FRIENDLY</span></label>
-          <div id="create-hangaround-friendly-notice" class="hidden px-3 py-2 border border-[#2dd4bf]/60 bg-[#042f2e]/85 font-mono-tech text-[11px] tracking-widest text-[#2dd4bf] uppercase">GRENN ACCOUNTS CAN ONLY CREATE GRENN FRIENDLY ARCHIVE ENTRIES. THIS ENTRY WILL AUTOMATICALLY BE MARKED GRENN FRIENDLY.</div>
-        </div>
-      </div>
-      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
-        <button id="cancel-create-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">Cancel</button>
-        <button id="create-submit-btn" type="submit" class="cp-btn text-xs py-1.5 px-5 uppercase tracking-wider">Create</button>
         <button id="create-delete-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors uppercase tracking-wider">Delete</button>
+        <div class="flex items-center gap-2">
+          <button id="cancel-create-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">Cancel</button>
+          <button id="create-submit-btn" type="submit" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">Create</button>
+        </div>
       </div>
     </form>
   </div>
@@ -543,7 +466,7 @@
         <div><label for="manage-member-role-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ROLE TITLE</label><input id="manage-member-role-input" type="text" placeholder="ACTIVE_OPERATIVE" class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" spellcheck="false" /></div>
         <div id="manage-prospect-wrap" class="pt-1 flex flex-col gap-2">
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none"><input id="manage-lieutenant-input" type="checkbox" class="w-4 h-4 accent-[#fb923c] bg-[#040c10] border border-[#236978] cursor-pointer" /><span class="font-mono-tech text-[11px] text-[#fdba74] tracking-widest uppercase">LAPLAS (LIEUTENANT)</span></label>
-          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none"><input id="manage-agent-input" type="checkbox" class="w-4 h-4 accent-[#48d1e8] bg-[#040c10] border border-[#236978] cursor-pointer" /><span class="font-mono-tech text-[11px] text-[#7df9ff] tracking-widest uppercase">AGENTS</span></label>
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none"><input id="manage-agent-input" type="checkbox" class="w-4 h-4 accent-[#48d1e8] bg-[#040c10] border border-[#236978] cursor-pointer" /><span class="font-mono-tech text-[11px] text-[#7df9ff] tracking-widest uppercase">AGENT</span></label>
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none"><input id="manage-initiate-input" type="checkbox" class="w-4 h-4 accent-[#4ade80] bg-[#040c10] border border-[#236978] cursor-pointer" /><span class="font-mono-tech text-[11px] text-[#86efac] tracking-widest uppercase">INITIATE</span></label>
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none"><input id="manage-hang-around-input" type="checkbox" class="w-4 h-4 accent-[#2dd4bf] bg-[#040c10] border border-[#236978] cursor-pointer" /><span class="font-mono-tech text-[11px] text-[#5eead4] tracking-widest uppercase">GRENN (HANGAROUND)</span></label>
         </div>
@@ -563,7 +486,7 @@
           <button id="manage-delete-user-btn" type="button" class="font-mono-tech text-xs px-3 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors">DELETE ACCOUNT</button>
           <button id="manage-confirm-delete-btn" type="button" class="hidden font-mono-tech text-xs px-3 py-1.5 border border-[#ff4d5a] bg-[#5c1118]/70 text-[#ff9aa2] hover:bg-[#7a1620] hover:text-white transition-colors uppercase tracking-wider">CONFIRM DELETE</button>
         </div>
-        <div class="flex items-center gap-2"><button id="cancel-manage-member-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white">CANCEL</button><button type="submit" class="cp-btn text-xs py-1.5 px-4">SAVE ROLE</button></div>
+        <div class="flex items-center gap-2"><button id="cancel-manage-member-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white">CANCEL</button><button type="submit" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase cursor-pointer">SAVE ROLE</button></div>
       </div>
     </form>
   </div>
@@ -737,7 +660,7 @@
   <div id="profile-editor-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
     <form id="profile-editor-form" class="w-full max-w-xl border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col max-h-[88vh] hud-enter" autocomplete="off">
       <div class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
-        <div><div id="profile-editor-meta" class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">SYS.PROFILES // CREATE_DOSSIER</div><h2 id="profile-editor-title" class="font-hud font-bold text-xl tracking-wider text-[#7df9ff]">NEW INVESTIGATION PROFILE</h2></div>
+        <div><h2 id="profile-editor-title" class="font-hud font-bold text-xl sm:text-2xl tracking-wider text-[#7df9ff]">New Profile</h2></div>
         <button id="close-profile-editor-btn" type="button" class="font-mono-tech text-xs px-2.5 py-1 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76]">[X]</button>
       </div>
       <div class="p-5 overflow-y-auto cp-scroll flex-1 flex flex-col gap-3.5">
@@ -748,10 +671,10 @@
         </div>
         <div><label for="profile-photo-url-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">OPTIC CAPTURE URL (OPTIONAL)</label><input id="profile-photo-url-input" type="url" placeholder="HTTPS://EXAMPLE.COM/SUBJECT.PNG" class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" /></div>
         <div><label for="profile-description-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">INTEL &amp; NOTES</label><textarea id="profile-description-input" rows="5" required placeholder="ENTER KNOWN INTEL, HABITS, OR THREAT ASSESSMENT..." class="w-full bg-[#040c10] border border-[#236978] p-3 font-mono-tech text-xs text-[#9beaf7] outline-none focus:border-[#48d1e8]"></textarea></div>
-        <div id="profile-secret-wrap" class="hidden pt-1"><label class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 border border-[#7a2028] bg-[#26080c]/75 w-full"><input id="profile-secret-input" type="checkbox" class="w-4 h-4 accent-[#ff4d5a] cursor-pointer" /><span class="font-mono-tech text-[11px] tracking-widest text-[#ff9aa2] uppercase">SECRET PROFILE (ADMINS &amp; MODERATORS ONLY)</span></label></div>
+        <div id="profile-secret-wrap" class="hidden pt-1"><label class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-0.5 w-full"><input id="profile-secret-input" type="checkbox" class="w-4 h-4 accent-[#ff4d5a] cursor-pointer" /><span class="font-mono-tech text-[11px] tracking-widest text-[#ff9aa2] uppercase">SECRET PROFILE (ADMINS &amp; MODERATORS ONLY)</span></label></div>
         <div id="profile-editor-status" class="font-mono-tech text-[10px] tracking-widest text-[#ff6b76] min-h-4 uppercase"></div>
       </div>
-      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]"><button id="cancel-profile-editor-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button><button id="profile-editor-submit-btn" type="submit" class="cp-btn text-xs py-1.5 px-5 uppercase tracking-wider">CREATE PROFILE</button></div>
+      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]"><button id="cancel-profile-editor-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button><button id="profile-editor-submit-btn" type="submit" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CREATE PROFILE</button></div>
     </form>
   </div>
 
@@ -768,7 +691,7 @@
         <div><label for="assignment-description-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ASSIGNMENT DESCRIPTION</label><textarea id="assignment-description-input" rows="5" required placeholder="ENTER ASSIGNMENT DESCRIPTION..." class="w-full bg-[#040c10] border border-[#236978] p-3 font-mono-tech text-xs text-[#9beaf7] outline-none focus:border-[#48d1e8]"></textarea></div>
         <div id="new-assignment-status" class="font-mono-tech text-[10px] tracking-widest text-[#ff6b76] min-h-4 uppercase"></div>
       </div>
-      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]"><button id="cancel-new-assignment-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button><button type="submit" class="cp-btn text-xs py-1.5 px-5 uppercase tracking-wider">CREATE ASSIGNMENT</button></div>
+      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]"><button id="cancel-new-assignment-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button><button type="submit" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CREATE ASSIGNMENT</button></div>
     </form>
   </div>
 
@@ -799,14 +722,14 @@
   <div id="new-list-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
     <form id="new-list-form" class="w-full max-w-md border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col hud-enter" autocomplete="off">
       <div class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
-        <div><div class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">SYS.LIST // CREATE_INDEX</div><h2 class="font-hud font-bold text-xl tracking-wider text-[#7df9ff]">NEW LIST</h2></div>
+        <div><h2 class="font-hud font-bold text-xl tracking-wider text-[#7df9ff]">NEW LIST</h2></div>
         <button id="close-new-list-btn" type="button" class="font-mono-tech text-xs px-2.5 py-1 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76]">[X]</button>
       </div>
       <div class="p-5 flex flex-col gap-3.5">
         <div><label for="new-list-name-input" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">LIST NAME</label><input id="new-list-name-input" type="text" required placeholder="ENTER LIST NAME..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" /></div>
         <div id="new-list-status" class="font-mono-tech text-[10px] tracking-widest text-[#ff6b76] min-h-4 uppercase"></div>
       </div>
-      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]"><button id="cancel-new-list-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button><button type="submit" class="cp-btn text-xs py-1.5 px-5 uppercase tracking-wider">CREATE LIST</button></div>
+      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]"><button id="cancel-new-list-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button><button type="submit" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CREATE LIST</button></div>
     </form>
   </div>
 
@@ -894,7 +817,7 @@
         </div>
         <div id="hired-add-person-status" class="font-mono-tech text-[10px] tracking-widest text-[#ff6b76] min-h-4 uppercase"></div>
       </div>
-      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]"><button type="submit" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider cursor-pointer">CONFIRM</button><button id="cancel-hired-add-person-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button></div>
+      <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]"><button id="cancel-hired-add-person-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button><button type="submit" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider cursor-pointer">CONFIRM</button></div>
     </form>
   </div>
 
@@ -940,6 +863,107 @@
         <div class="flex items-center gap-2"><button id="cancel-edit-list-person-btn" type="button" class="font-mono-tech text-xs px-3.5 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button><button type="submit" class="cp-btn text-xs py-1.5 px-4 uppercase tracking-wider">SAVE</button></div>
       </div>
     </form>
+  </div>
+
+  <!-- Create / Edit Archive Entry Modal -->
+  <div id="create-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <form id="create-form" class="w-full max-w-xl border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col max-h-[90vh] hud-enter" autocomplete="off">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
+        <div>
+          <div id="create-modal-meta" class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">SYS.CURRENT // WRITE_SHARD</div>
+          <h2 id="create-modal-title" class="font-hud font-bold text-xl tracking-wider text-[#7df9ff]">New Entry</h2>
+        </div>
+        <button id="close-create-btn" type="button" class="font-mono-tech text-xs px-2.5 py-1 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76]">x</button>
+      </div>
+      <div class="p-5 overflow-y-auto cp-scroll flex-1 flex flex-col gap-3.5">
+        <div>
+          <label for="create-title" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ENTRY TITLE</label>
+          <input id="create-title" type="text" required placeholder="ENTER SHARD TITLE..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+        </div>
+        <div>
+          <label for="create-content" class="block font-mono-tech text-[11px] text-[#48d1e8] mb-1 tracking-widest">ENTRY CONTENT</label>
+          <textarea id="create-content" rows="6" required placeholder="ENTER INTEL, NOTES, OR LOG DATA..." class="w-full bg-[#040c10] border border-[#236978] p-3 font-mono-tech text-xs text-[#9beaf7] outline-none focus:border-[#48d1e8]"></textarea>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="create-image-url-input" class="block font-mono-tech text-[11px] text-[#48d1e8] tracking-widest">OPTIC CAPTURE URL (UP TO 4)</label>
+          <div class="flex items-center gap-2">
+            <input id="create-image-url-input" type="url" placeholder="HTTPS://EXAMPLE.COM/IMAGE.PNG" class="flex-1 bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+            <button id="add-image-url-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider shrink-0">+ ADD</button>
+          </div>
+          <div id="upload-image-status" class="font-mono-tech text-[10px] tracking-widest text-[#397c8a]">0 / 4 OPTIC LINKS ATTACHED</div>
+          <div id="create-image-preview-wrap" class="hidden flex-col gap-1.5 mt-1"></div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="create-video-url-input" class="block font-mono-tech text-[11px] text-[#48d1e8] tracking-widest">YOUTUBE LINK (OPTIONAL)</label>
+          <input id="create-video-url-input" type="url" placeholder="HTTPS://YOUTUBE.COM/WATCH?V=..." class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+          <div id="create-video-status" class="font-mono-tech text-[10px] tracking-widest text-[#397c8a]">0 / 1 YOUTUBE LINK ATTACHED</div>
+        </div>
+        <div id="create-prospect-friendly-wrap" class="pt-1">
+          <label id="create-prospect-friendly-checkbox-label" class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-0.5 w-full">
+            <input id="create-prospect-friendly-input" type="checkbox" class="w-4 h-4 accent-[#4ade80] cursor-pointer" />
+            <span class="font-mono-tech text-[11px] tracking-widest text-[#86efac] uppercase">TIMOUN FRIENDLY (INITIATES CAN VIEW)</span>
+          </label>
+          <div id="create-prospect-friendly-notice" class="hidden font-mono-tech text-[10px] tracking-widest text-[#86efac] mt-1">TIMOUN ACCOUNTS AUTOMATICALLY TAG ENTRIES AS TIMOUN FRIENDLY.</div>
+        </div>
+        <div id="create-hangaround-friendly-wrap">
+          <label id="create-hangaround-friendly-checkbox-label" class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-0.5 w-full">
+            <input id="create-hangaround-friendly-input" type="checkbox" class="w-4 h-4 accent-[#2dd4bf] cursor-pointer" />
+            <span class="font-mono-tech text-[11px] tracking-widest text-[#5eead4] uppercase">GRENN FRIENDLY (HANGAROUNDS CAN VIEW)</span>
+          </label>
+          <div id="create-hangaround-friendly-notice" class="hidden font-mono-tech text-[10px] tracking-widest text-[#5eead4] mt-1">GRENN ACCOUNTS AUTOMATICALLY TAG ENTRIES AS GRENN FRIENDLY.</div>
+        </div>
+        <div id="create-classification-wrap" class="hidden">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-0.5 w-full">
+            <input id="create-secret-input" type="checkbox" class="w-4 h-4 accent-[#ff4d5a] cursor-pointer" />
+            <span class="font-mono-tech text-[11px] tracking-widest text-[#ff9aa2] uppercase">SECRET</span>
+          </label>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
+        <button id="create-delete-btn" type="button" class="hidden font-mono-tech text-xs px-4 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors uppercase tracking-wider">Delete</button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button id="cancel-create-btn" type="button" data-close-create-modal class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">Cancel</button>
+          <button id="create-submit-btn" type="submit" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">Create</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Reader Modal -->
+  <div id="reader-modal" class="hidden fixed inset-0 z-40 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div id="reader-modal-box" class="w-full max-w-2xl border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.28)] chamfer-md flex flex-col max-h-[88vh] hud-enter">
+      <div id="reader-modal-header" class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
+        <div class="min-w-0 pr-3">
+          <div id="modal-meta-top" class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8] uppercase">DATASHARD // DECRYPTED</div>
+          <h2 id="modal-title" class="font-hud font-bold text-xl sm:text-2xl tracking-wider text-[#7df9ff] mt-0.5 truncate">UNTITLED_SHARD</h2>
+        </div>
+        <button id="close-reader-btn" type="button" class="font-mono-tech text-xs px-3 py-1.5 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76] transition-colors shrink-0">[X] CLOSE</button>
+      </div>
+      <div id="modal-meta-strip" class="px-5 py-2 border-b border-[#133b45] bg-[#050f14] font-mono-tech text-[10px] sm:text-[11px] grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      <div class="p-5 overflow-y-auto cp-scroll flex-1 flex flex-col gap-4">
+        <pre id="modal-body" class="font-mono-tech text-xs sm:text-sm text-[#9beaf7] whitespace-pre-wrap leading-relaxed"></pre>
+        <div id="modal-image-wrap" class="hidden pt-3 border-t border-[#143d47]">
+          <div class="font-mono-tech text-[10px] tracking-widest text-[#48d1e8] mb-2">ATTACHED_CAPTURES // CLICK TO ENLARGE</div>
+          <div id="modal-images-list" class="flex flex-wrap gap-2.5"></div>
+        </div>
+        <div id="modal-video-wrap" class="hidden pt-3 border-t border-[#143d47]">
+          <div class="font-mono-tech text-[10px] tracking-widest text-[#48d1e8] mb-2">ATTACHED_FEED // YOUTUBE</div>
+          <div id="modal-video-container" class="w-full max-w-md aspect-video border border-[#236978] bg-[#040c10] overflow-hidden"></div>
+        </div>
+      </div>
+      <div id="reader-modal-footer" class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
+        <div id="reader-footer-left" class="flex flex-wrap items-center gap-2">
+          <button id="modal-open-temp-link-btn" type="button" class="hidden font-mono-tech text-xs px-3.5 py-1.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] transition-colors uppercase tracking-wider">OPEN TEMP LINK</button>
+          <span id="copy-feedback" class="font-mono-tech text-[10px] text-[#7df9ff] tracking-widest opacity-0 transition-opacity">COPIED</span>
+        </div>
+        <div id="reader-footer-right" class="flex flex-wrap items-center gap-2">
+          <button id="modal-copy-btn" type="button" class="cp-btn text-xs py-1.5 px-4">COPY</button>
+          <button id="modal-edit-btn" type="button" class="hidden font-mono-tech text-xs px-3.5 py-1.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] transition-colors uppercase tracking-wider">EDIT</button>
+          <button id="modal-archive-btn" type="button" class="hidden font-mono-tech text-xs px-3.5 py-1.5 border border-[#236978] bg-[#0a212b] text-[#7df9ff] hover:border-[#7df9ff] transition-colors uppercase tracking-wider">ARCHIVE</button>
+          <button id="modal-delete-btn" type="button" class="hidden font-mono-tech text-xs px-3.5 py-1.5 border border-[#7a2028] text-[#e05a65] hover:bg-[#5c1118]/50 hover:border-[#ff4d5a] transition-colors uppercase tracking-wider">DELETE</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script type="module">
@@ -1041,10 +1065,15 @@
     let activeTab = 'FILES', filesSubTab = 'CURRENT', sortMode = 'DATE_ADDED', messageSubTab = 'PRIVATE';
     let selectedId = null, activePmId = null, activeStaffRequestId = null, isRequestReaderMaxed = false;
     let editingShardId = null, editingProfileId = null, activeProfileId = null, activeListId = null, listBoardSection = 'ENTRIES';
-    let managingMemberId = null, editingHiredPersonId = null, pendingDeleteLinkObj = null;
+    let managingMemberId = null, editingHiredPersonId = null, pendingDeleteLinkObj = null, editingListPersonEntry = null, managingAccountRequestId = null;
+    let selectedPmRecipients = [], isPmRecipientDropdownOpen = false;
     const MAX_IMAGES = 4;
     let currentRoleType = 'ADMIN', pendingImages = [], draftDataShardItems = [], activeDataShardPickerKind = null;
     let activeShardId = null, activeAssignmentId = null, dismissedNotificationKeys = new Set(), dismissedIpNotificationSignatures = new Set();
+    let pendingUnlockShard = null, pendingUnlockCallback = null;
+    const TEMP_SHARD_TTL_MS = 24 * 60 * 60 * 1000;
+    const temporaryShardStore = new Map();
+    let activeTempShardRecord = null, activeTempShardUrl = '';
     const STALE_IP_NOTIF_PREFIXES = ['NEW LOGIN IP // MALICE'];
     const DISMISSED_IP_NOTIF_STORAGE_KEY = 'vdb_dismissed_ip_notifs_v1';
     try {
@@ -1073,6 +1102,7 @@
 
     function isAdminAccount(username = currentUser) { return String(username || '').trim().toUpperCase() === 'ADMIN'; }
     function hasStaffPrivileges() { return isAdminAccount() || ['MODERATOR', 'LEADERSHIP', 'LIEUTENANT', 'SECRET_MODERATOR'].includes(String(currentRoleType || '').trim().toUpperCase()); }
+    function canManageFinance() { return hasStaffPrivileges(); }
     function isProspectAccount() { return !isAdminAccount() && !hasStaffPrivileges() && ['PROSPECT', 'INITIATE'].includes(String(currentRoleType || '').trim().toUpperCase()); }
     function isHangAroundAccount() { return !isAdminAccount() && !hasStaffPrivileges() && !isProspectAccount() && ['HANG_AROUND'].includes(String(currentRoleType || '').trim().toUpperCase()); }
     function canArchiveEntries() { return !isProspectAccount() && !isHangAroundAccount(); }
@@ -1124,6 +1154,21 @@
     function hideEl(el) { if (el) el.classList.add('hidden'); }
     function showEl(el) { if (el) el.classList.remove('hidden'); }
 
+    // Normalize attached shard images (supports images array or legacy single image field)
+    function getShardImages(shard) {
+      if (!shard || typeof shard !== 'object') return [];
+      const urls = [];
+      const pushUrl = (u) => {
+        const clean = String(u || '').trim();
+        if (clean && /^https?:\/\//i.test(clean) && !urls.includes(clean) && urls.length < MAX_IMAGES) {
+          urls.push(clean);
+        }
+      };
+      if (Array.isArray(shard.images)) shard.images.forEach(pushUrl);
+      pushUrl(shard.image);
+      return urls;
+    }
+
     async function writeCloudDoc(colRef, id, payload, label, merge = false) {
       if (!colRef || !id) return;
       try { await setDoc(doc(colRef, String(id)), payload, merge ? { merge: true } : undefined); } catch (err) { console.error(`${label} error:`, err); }
@@ -1141,6 +1186,49 @@
 
     const byId = (id) => document.getElementById(id);
 
+    function syncFilesSubtabButtons() {
+      const activeCls = 'w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#48d1e8] bg-[#123844]/80 text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer';
+      const idleCls = 'w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer';
+
+      const subtabMap = [
+        ['CURRENT', filesSubtabCurrentBtn],
+        ['ARCHIVE', filesSubtabArchiveBtn],
+        ['PROFILES', filesSubtabProfilesBtn],
+        ['ASSIGNMENTS', filesSubtabAssignmentsBtn],
+        ['LIST', filesSubtabListBtn],
+        ['HIRED', filesSubtabHiredBtn],
+        ['LINKS', filesSubtabLinksBtn],
+        ['SHARDS', filesSubtabShardsBtn]
+      ];
+
+      if (filesSubtabProfilesBtn) filesSubtabProfilesBtn.classList.toggle('hidden', !canViewProfilesTab());
+      if (filesSubtabShardsBtn) filesSubtabShardsBtn.classList.toggle('hidden', !canViewShardsTab());
+
+      subtabMap.forEach(([key, btn]) => {
+        if (btn) btn.className = filesSubTab === key ? activeCls : idleCls;
+      });
+    }
+
+    function syncSortMenuSelection() {
+      if (!sortEntriesMenu) return;
+      sortEntriesMenu.querySelectorAll('[data-sort-mode]').forEach((btn) => {
+        const isSelected = btn.dataset.sortMode === sortMode;
+        btn.classList.toggle('bg-[#123844]/80', isSelected);
+      });
+    }
+
+    function sortWorkspaceItems(items, getLabel = () => '', getAffiliation = () => '') {
+      const list = Array.isArray(items) ? [...items] : [];
+      if (sortMode === 'ALPHABETICAL') {
+        return list.sort((a, b) => String(getLabel(a) || '').localeCompare(String(getLabel(b) || ''), undefined, { sensitivity: 'base' }));
+      }
+      if (sortMode === 'AFFILIATION') {
+        return list.sort((a, b) => String(getAffiliation(a) || '').localeCompare(String(getAffiliation(b) || ''), undefined, { sensitivity: 'base' }));
+      }
+      return list.sort((a, b) => (Number(b?.updatedAt || b?.createdAt || 0) - Number(a?.updatedAt || a?.createdAt || 0)));
+    }
+
+    const meetingsNavBtn = byId('meetings-nav-btn');
     const informantLinkScreen = byId('informant-link-screen'), tempShardScreen = byId('temp-shard-screen'), tempShardTitle = byId('temp-shard-title');
     const tempShardAuthor = byId('temp-shard-author'), tempShardBody = byId('temp-shard-body'), tempShardCopyLinkBtn = byId('temp-shard-copy-link-btn'), tempShardCopyStatus = byId('temp-shard-copy-status');
     const informantLinkModal = byId('informant-link-modal'), closeInformantLinkBtn = byId('close-informant-link-btn'), doneInformantLinkBtn = byId('done-informant-link-btn');
@@ -1154,196 +1242,61 @@
     const accountBtn = byId('account-btn'), accountModal = byId('account-modal'), accountForm = byId('account-form'), closeAccountBtn = byId('close-account-btn'), cancelAccountBtn = byId('cancel-account-btn');
     const accountCurrentName = byId('account-current-name'), accountClearanceBadge = byId('account-clearance-badge'), accountUsernameInput = byId('account-username-input'), accountPasswordInput = byId('account-password-input');
     const unlockAccountUsernameBtn = byId('unlock-account-username-btn'), unlockAccountPasswordBtn = byId('unlock-account-password-btn'), accountRoleInput = byId('account-role-input'), accountStatus = byId('account-status');
+    const userMenuWrap = byId('user-menu-wrap'), userMenuBtn = byId('user-menu-btn'), userMenuDropdown = byId('user-menu-dropdown');
     const userIconBtn = byId('user-icon-btn'), activeUsersModal = byId('active-users-modal'), closeActiveUsersBtn = byId('close-active-users-btn'), doneActiveUsersBtn = byId('done-active-users-btn');
     const activeUsersCount = byId('active-users-count'), activeUsersList = byId('active-users-list'), logoutBtn = byId('logout-btn');
-
-    const requestsBtn = byId('requests-btn'), requestsBadge = byId('requests-badge'), makeRequestBtn = byId('make-request-btn'), adminSettingsBtn = byId('admin-settings-btn');
-    const adminSettingsView = byId('admin-settings-view'), adminSettingsForm = byId('admin-settings-form'), adminBgUrlInput = byId('admin-bg-url-input'), adminSubmitBgBtn = byId('admin-submit-bg-btn'), adminRemoveBgBtn = byId('admin-remove-bg-btn');
+    const adminSettingsBtn = byId('admin-settings-btn'), adminSettingsView = byId('admin-settings-view'), adminSettingsForm = byId('admin-settings-form');
+    const financeNavBtn = byId('finance-nav-btn'), financeBoard = byId('finance-board');
+    const financeEurodollarBalance = byId('finance-eurodollar-balance'), financeDepositBtn = byId('finance-deposit-btn'), financeWithdrawBtn = byId('finance-withdraw-btn');
+    const financeTxList = byId('finance-tx-list'), financeTxCount = byId('finance-tx-count'), financeClearHistoryBtn = byId('finance-clear-history-btn');
+    let financeBalance = 0, financeTransactions = [];
     const adminUiColorInput = byId('admin-ui-color-input'), adminUiColorHex = byId('admin-ui-color-hex'), adminResetColorBtn = byId('admin-reset-color-btn');
-    const adminFillOpacityInput = byId('admin-fill-opacity-input'), adminFillOpacityVal = byId('admin-fill-opacity-val'), adminOutlineOpacityInput = byId('admin-outline-opacity-input'), adminOutlineOpacityVal = byId('admin-outline-opacity-val'), adminSettingsStatus = byId('admin-settings-status');
-
-    const requestsModal = byId('requests-modal'), closeRequestsBtn = byId('close-requests-btn'), requestsList = byId('requests-list');
+    const adminFillOpacityInput = byId('admin-fill-opacity-input'), adminFillOpacityVal = byId('admin-fill-opacity-val');
+    const adminOutlineOpacityInput = byId('admin-outline-opacity-input'), adminOutlineOpacityVal = byId('admin-outline-opacity-val'), adminSettingsStatus = byId('admin-settings-status');
+    const requestsBtn = byId('requests-btn'), requestsBadge = byId('requests-badge'), requestsModal = byId('requests-modal'), closeRequestsBtn = byId('close-requests-btn'), requestsList = byId('requests-list');
+    const requestReaderModal = byId('request-reader-modal'), requestReaderBox = byId('request-reader-box'), requestReaderMeta = byId('request-reader-meta'), requestReaderTitle = byId('request-reader-title');
+    const requestReaderExpandBtn = byId('request-reader-expand-btn'), closeRequestReaderBtn = byId('close-request-reader-btn'), requestReaderSender = byId('request-reader-sender');
+    const requestReaderStatusBadge = byId('request-reader-status-badge'), requestReaderBody = byId('request-reader-body'), requestReaderImagesWrap = byId('request-reader-images-wrap');
+    const requestReaderImagesList = byId('request-reader-images-list'), requestReaderSecretWrap = byId('request-reader-secret-wrap'), requestReaderSecretCheckbox = byId('request-reader-secret-checkbox');
+    const requestReaderDenyBtn = byId('request-reader-deny-btn'), requestReaderAcceptBtn = byId('request-reader-accept-btn'), requestReaderArchiveBtn = byId('request-reader-archive-btn');
+    const makeRequestBtn = byId('make-request-btn'), makeRequestModal = byId('make-request-modal'), makeRequestForm = byId('make-request-form'), closeMakeRequestBtn = byId('close-make-request-btn'), cancelMakeRequestBtn = byId('cancel-make-request-btn'), makeRequestTitleInput = byId('make-request-title-input'), makeRequestBodyInput = byId('make-request-body-input');
     const manageAccountRequestModal = byId('manage-account-request-modal'), closeManageAccountReqBtn = byId('close-manage-account-req-btn'), manageAccountReqName = byId('manage-account-req-name'), manageAccountReqRole = byId('manage-account-req-role');
     const acceptHangAroundReqBtn = byId('accept-hang-around-req-btn'), acceptProspectReqBtn = byId('accept-prospect-req-btn'), acceptMemberReqBtn = byId('accept-member-req-btn'), denyAccountReqBtn = byId('deny-account-req-btn');
-    let managingAccountRequestId = null;
-
-    const makeRequestModal = byId('make-request-modal'), makeRequestForm = byId('make-request-form'), closeMakeRequestBtn = byId('close-make-request-btn'), cancelMakeRequestBtn = byId('cancel-make-request-btn');
-    const makeRequestTitleInput = byId('make-request-title-input'), makeRequestBodyInput = byId('make-request-body-input');
-
-    const requestReaderModal = byId('request-reader-modal'), requestReaderBox = byId('request-reader-box'), requestReaderMeta = byId('request-reader-meta'), requestReaderTitle = byId('request-reader-title');
-    const requestReaderSender = byId('request-reader-sender'), requestReaderStatusBadge = byId('request-reader-status-badge'), requestReaderBody = byId('request-reader-body');
-    const requestReaderImagesWrap = byId('request-reader-images-wrap'), requestReaderImagesList = byId('request-reader-images-list'), requestReaderExpandBtn = byId('request-reader-expand-btn'), closeRequestReaderBtn = byId('close-request-reader-btn');
-    const requestReaderDenyBtn = byId('request-reader-deny-btn'), requestReaderAcceptBtn = byId('request-reader-accept-btn'), requestReaderSecretWrap = byId('request-reader-secret-wrap'), requestReaderSecretCheckbox = byId('request-reader-secret-checkbox'), requestReaderArchiveBtn = byId('request-reader-archive-btn');
-    const recordCount = byId('record-count'), searchInput = byId('search-input'), navModules = document.querySelectorAll('.nav-module[data-tab]'), meetingsNavBtn = byId('meetings-nav-btn'), daemonsDbNavBtn = byId('daemons-db-nav-btn');
-    if (meetingsNavBtn) meetingsNavBtn.addEventListener('click', () => window.open('https://rabbitholemalice.github.io/Schedular/', '_blank', 'noopener,noreferrer'));
-    if (daemonsDbNavBtn) daemonsDbNavBtn.addEventListener('click', () => window.open('https://rabbitholemalice.github.io/Raising-Hell/', '_blank', 'noopener,noreferrer'));
-
     const notificationsBtn = byId('notifications-btn'), notificationsBadge = byId('notifications-badge'), notificationsModal = byId('notifications-modal'), closeNotificationsBtn = byId('close-notifications-btn'), notificationsList = byId('notifications-list');
-    const msgModePrivateBtn = byId('msg-mode-private-btn'), msgModePublicBtn = byId('msg-mode-public-btn'), privateMessagesView = byId('private-messages-view'), publicChatView = byId('public-chat-view'), openSendPmBtn = byId('open-send-pm-btn'), privateMessagesList = byId('private-messages-list');
-
-    const sendPmModal = byId('send-pm-modal'), privateMessageForm = byId('private-message-form'), closeSendPmBtn = byId('close-send-pm-btn'), cancelSendPmBtn = byId('cancel-send-pm-btn');
-    const pmRecipientPickerToggle = byId('pm-recipient-picker-toggle'), pmRecipientPickerLabel = byId('pm-recipient-picker-label'), pmRecipientDropdown = byId('pm-recipient-dropdown'), pmSelectedChips = byId('pm-selected-chips'), pmSelectedCount = byId('pm-selected-count'), pmSubjectInput = byId('pm-subject-input'), pmBodyInput = byId('pm-body-input');
-    let selectedPmRecipients = [], isPmRecipientDropdownOpen = false;
-
-    const pmReaderModal = byId('pm-reader-modal'), closePmReaderBtn = byId('close-pm-reader-btn'), pmReaderSubject = byId('pm-reader-subject'), pmReaderFrom = byId('pm-reader-from'), pmReaderTo = byId('pm-reader-to');
-    const pmReaderThread = byId('pm-reader-thread'), pmReplyForm = byId('pm-reply-form'), pmReplyInput = byId('pm-reply-input'), cancelPmReplyBtn = byId('cancel-pm-reply-btn'), pmReaderDeleteBtn = byId('pm-reader-delete-btn'), pmReaderReplyBtn = byId('pm-reader-reply-btn');
-
+    const messagesBoard = byId('messages-board'), msgModePrivateBtn = byId('msg-mode-private-btn'), msgModePublicBtn = byId('msg-mode-public-btn'), privateMessagesView = byId('private-messages-view'), publicChatView = byId('public-chat-view');
+    const openSendPmBtn = byId('open-send-pm-btn'), pmStatus = byId('pm-status'), privateMessagesList = byId('private-messages-list'), sendPmModal = byId('send-pm-modal'), closeSendPmBtn = byId('close-send-pm-btn'), cancelSendPmBtn = byId('cancel-send-pm-btn'), privateMessageForm = byId('private-message-form');
+    const pmRecipientPickerToggle = byId('pm-recipient-picker-toggle'), pmRecipientPickerLabel = byId('pm-recipient-picker-label'), pmSelectedCount = byId('pm-selected-count'), pmSelectedChips = byId('pm-selected-chips'), pmRecipientDropdown = byId('pm-recipient-dropdown');
+    const pmSubjectInput = byId('pm-subject-input'), pmBodyInput = byId('pm-body-input'), pmReaderModal = byId('pm-reader-modal'), closePmReaderBtn = byId('close-pm-reader-btn'), pmReaderSubject = byId('pm-reader-subject'), pmReaderFrom = byId('pm-reader-from'), pmReaderTo = byId('pm-reader-to'), pmReaderThread = byId('pm-reader-thread');
+    const pmReaderReplyBtn = byId('pm-reader-reply-btn'), pmReplyForm = byId('pm-reply-form'), pmReplyInput = byId('pm-reply-input'), cancelPmReplyBtn = byId('cancel-pm-reply-btn'), pmReaderDeleteBtn = byId('pm-reader-delete-btn');
     const publicChatList = byId('public-chat-list'), publicChatForm = byId('public-chat-form'), publicChatInput = byId('public-chat-input');
-
-    const readerModal = byId('reader-modal'), readerModalBox = byId('reader-modal-box'), readerModalHeader = byId('reader-modal-header'), readerModalFooter = byId('reader-modal-footer');
-    const readerFooterLeft = byId('reader-footer-left'), readerFooterRight = byId('reader-footer-right');
-    const modalMetaTop = byId('modal-meta-top'), modalTitle = byId('modal-title'), modalMetaStrip = byId('modal-meta-strip'), modalBody = byId('modal-body');
-    const modalImageWrap = byId('modal-image-wrap'), modalImagesList = byId('modal-images-list'), closeReaderBtn = byId('close-reader-btn'), modalDeleteBtn = byId('modal-delete-btn'), modalEditBtn = byId('modal-edit-btn'), modalArchiveBtn = byId('modal-archive-btn'), modalOpenTempLinkBtn = byId('modal-open-temp-link-btn'), modalCopyBtn = byId('modal-copy-btn'), copyFeedback = byId('copy-feedback');
-
-    const createModal = byId('create-modal'), createForm = byId('create-form'), createModalMeta = byId('create-modal-meta'), createModalTitle = byId('create-modal-title'), createClassificationWrap = byId('create-classification-wrap');
-    const closeCreateBtn = byId('close-create-btn'), cancelCreateBtn = byId('cancel-create-btn'), createSubmitBtn = byId('create-submit-btn'), createDeleteBtn = byId('create-delete-btn'), createImageUrlInput = byId('create-image-url-input'), addImageUrlBtn = byId('add-image-url-btn');
-    const uploadImageStatus = byId('upload-image-status'), createImagePreviewWrap = byId('create-image-preview-wrap'), createVideoUrlInput = byId('create-video-url-input'), createVideoStatus = byId('create-video-status'), createTitleInput = byId('create-title'), createContentInput = byId('create-content'), createSecretInput = byId('create-secret-input');
-    const createProspectFriendlyWrap = byId('create-prospect-friendly-wrap'), createProspectFriendlyCheckboxLabel = byId('create-prospect-friendly-checkbox-label'), createProspectFriendlyNotice = byId('create-prospect-friendly-notice'), createProspectFriendlyInput = byId('create-prospect-friendly-input');
-    const createHangaroundFriendlyWrap = byId('create-hangaround-friendly-wrap'), createHangaroundFriendlyCheckboxLabel = byId('create-hangaround-friendly-checkbox-label'), createHangaroundFriendlyNotice = byId('create-hangaround-friendly-notice'), createHangaroundFriendlyInput = byId('create-hangaround-friendly-input');
-    const manageMemberModal = byId('manage-member-modal'), manageMemberForm = byId('manage-member-form'), closeManageMemberBtn = byId('close-manage-member-btn'), cancelManageMemberBtn = byId('cancel-manage-member-btn');
-    const manageMemberStatus = byId('manage-member-status'), manageIpAccessWrap = byId('manage-ip-access-wrap'), manageConfirmIpBtn = byId('manage-confirm-ip-btn'), manageDenyAccessBtn = byId('manage-deny-access-btn'), manageGiveAccessBtn = byId('manage-give-access-btn'), manageDeleteUserBtn = byId('manage-delete-user-btn'), manageConfirmDeleteBtn = byId('manage-confirm-delete-btn');
-    const manageMemberName = byId('manage-member-name'), manageMemberTier = byId('manage-member-tier'), manageMemberRoleInput = byId('manage-member-role-input'), manageProspectWrap = byId('manage-prospect-wrap');
-    const manageAgentInput = byId('manage-agent-input'), manageInitiateInput = byId('manage-initiate-input'), manageHangAroundInput = byId('manage-hang-around-input');
-    const manageModeratorWrap = byId('manage-moderator-wrap'), manageModeratorInput = byId('manage-moderator-input'), manageLieutenantInput = byId('manage-lieutenant-input'), manageSecretModeratorInput = byId('manage-secret-moderator-input');
-
-    const profileEditorModal = byId('profile-editor-modal'), profileEditorForm = byId('profile-editor-form'), profileEditorMeta = byId('profile-editor-meta'), profileEditorTitle = byId('profile-editor-title'), closeProfileEditorBtn = byId('close-profile-editor-btn'), cancelProfileEditorBtn = byId('cancel-profile-editor-btn'), profileEditorSubmitBtn = byId('profile-editor-submit-btn');
-    const profileNameInput = byId('profile-name-input'), profileAssociationInput = byId('profile-association-input'), profileRoleInput = byId('profile-role-input'), profilePhotoUrlInput = byId('profile-photo-url-input'), profileDescriptionInput = byId('profile-description-input');
-    const profileEditorSecretWrap = byId('profile-secret-wrap'), profileEditorSecretInput = byId('profile-secret-input'), profileEditorStatus = byId('profile-editor-status');
-
-    const profileReaderModal = byId('profile-reader-modal'), profileReaderBox = byId('profile-reader-box'), profileReaderHeader = byId('profile-reader-header'), profileReaderFooter = byId('profile-reader-footer'), profileReaderMeta = byId('profile-reader-meta'), profileReaderTitle = byId('profile-reader-title'), closeProfileReaderBtn = byId('close-profile-reader-btn');
-    const profileReaderFields = byId('profile-reader-fields'), profileReaderNotesBox = byId('profile-reader-notes-box'), profileReaderNotesLabel = byId('profile-reader-notes-label'), profileReaderName = byId('profile-reader-name'), profileReaderAssociation = byId('profile-reader-association'), profileReaderRole = byId('profile-reader-role'), profileReaderAddedBy = byId('profile-reader-added-by'), profileReaderDescription = byId('profile-reader-description'), profileReaderPhoto = byId('profile-reader-photo'), profileReaderEditBtn = byId('profile-reader-edit-btn'), profileReaderDeleteBtn = byId('profile-reader-delete-btn');
-
-    const newAssignmentModal = byId('new-assignment-modal'), newAssignmentForm = byId('new-assignment-form'), closeNewAssignmentBtn = byId('close-new-assignment-btn'), cancelNewAssignmentBtn = byId('cancel-new-assignment-btn');
-    const assignmentTitleInput = byId('assignment-title-input'), assignmentAssigneeSelect = byId('assignment-assignee-select'), assignmentDescriptionInput = byId('assignment-description-input'), newAssignmentStatus = byId('new-assignment-status');
-
+    const gridContainer = byId('grid-container'), filesSidebar = byId('files-sidebar'), filesSubtabCurrentBtn = byId('files-subtab-current-btn'), filesSubtabArchiveBtn = byId('files-subtab-archive-btn'), filesSubtabProfilesBtn = byId('files-subtab-profiles-btn'), filesSubtabAssignmentsBtn = byId('files-subtab-assignments-btn'), filesSubtabListBtn = byId('files-subtab-list-btn'), filesSubtabHiredBtn = byId('files-subtab-hired-btn'), filesSubtabLinksBtn = byId('files-subtab-links-btn'), filesSubtabShardsBtn = byId('files-subtab-shards-btn');
+    const sortDropdownWrap = byId('sort-dropdown-wrap'), sortEntriesBtn = byId('sort-entries-btn'), sortEntriesMenu = byId('sort-entries-menu');
+    const searchBoxWrap = byId('search-box-wrap'), itemsGrid = byId('items-grid'), emptyState = byId('empty-state'), searchInput = byId('search-input'), recordCount = byId('record-count');
+    const addTempMemberBtn = byId('add-temp-member-btn'), makeDataShardBtn = byId('make-data-shard-btn'), generateInformantLinkBtn = byId('generate-informant-link-btn'), newProfileBtn = byId('new-profile-btn'), newAssignmentBtn = byId('new-assignment-btn'), newListBtn = byId('new-list-btn'), hiredAddPersonBtn = byId('hired-add-person-btn'), newLinkBtn = byId('new-link-btn'), newEntryBtn = byId('new-entry-btn');
+    const navModules = document.querySelectorAll('.nav-module');
+    const readerModal = byId('reader-modal'), readerModalBox = byId('reader-modal-box'), readerModalHeader = byId('reader-modal-header'), readerModalFooter = byId('reader-modal-footer'), readerFooterLeft = byId('reader-footer-left'), readerFooterRight = byId('reader-footer-right'), closeReaderBtn = byId('close-reader-btn'), modalMetaTop = byId('modal-meta-top'), modalTitle = byId('modal-title'), modalMetaStrip = byId('modal-meta-strip'), modalBody = byId('modal-body'), modalImageWrap = byId('modal-image-wrap'), modalImagesList = byId('modal-images-list'), modalOpenTempLinkBtn = byId('modal-open-temp-link-btn'), modalEditBtn = byId('modal-edit-btn'), modalArchiveBtn = byId('modal-archive-btn'), modalDeleteBtn = byId('modal-delete-btn'), modalCopyBtn = byId('modal-copy-btn'), copyFeedback = byId('copy-feedback');
+    const lightboxModal = byId('lightbox-modal'), closeLightboxBtn = byId('close-lightbox-btn'), lightboxImg = byId('lightbox-img'), lightboxTitle = byId('lightbox-title');
+    const createModal = byId('create-modal'), createForm = byId('create-form'), createModalMeta = byId('create-modal-meta'), createModalTitle = byId('create-modal-title'), closeCreateBtn = byId('close-create-btn'), cancelCreateBtn = byId('cancel-create-btn'), createSubmitBtn = byId('create-submit-btn'), createDeleteBtn = byId('create-delete-btn'), createTitleInput = byId('create-title'), createContentInput = byId('create-content'), createClassificationWrap = byId('create-classification-wrap'), createSecretInput = byId('create-secret-input'), createImageUrlInput = byId('create-image-url-input'), addImageUrlBtn = byId('add-image-url-btn'), uploadImageStatus = byId('upload-image-status'), createImagePreviewWrap = byId('create-image-preview-wrap'), createVideoUrlInput = byId('create-video-url-input'), createVideoStatus = byId('create-video-status');
+    const createProspectFriendlyWrap = byId('create-prospect-friendly-wrap'), createProspectFriendlyCheckboxLabel = byId('create-prospect-friendly-checkbox-label'), createProspectFriendlyInput = byId('create-prospect-friendly-input'), createProspectFriendlyNotice = byId('create-prospect-friendly-notice');
+    const createHangaroundFriendlyWrap = byId('create-hangaround-friendly-wrap'), createHangaroundFriendlyCheckboxLabel = byId('create-hangaround-friendly-checkbox-label'), createHangaroundFriendlyInput = byId('create-hangaround-friendly-input'), createHangaroundFriendlyNotice = byId('create-hangaround-friendly-notice');
+    const manageMemberModal = byId('manage-member-modal'), manageMemberForm = byId('manage-member-form'), closeManageMemberBtn = byId('close-manage-member-btn'), cancelManageMemberBtn = byId('cancel-manage-member-btn'), manageMemberName = byId('manage-member-name'), manageMemberTier = byId('manage-member-tier'), manageMemberRoleInput = byId('manage-member-role-input'), manageProspectWrap = byId('manage-prospect-wrap'), manageLieutenantInput = byId('manage-lieutenant-input'), manageAgentInput = byId('manage-agent-input'), manageInitiateInput = byId('manage-initiate-input'), manageHangAroundInput = byId('manage-hang-around-input'), manageModeratorWrap = byId('manage-moderator-wrap'), manageModeratorInput = byId('manage-moderator-input'), manageSecretModeratorInput = byId('manage-secret-moderator-input'), manageIpAccessWrap = byId('manage-ip-access-wrap'), manageConfirmIpBtn = byId('manage-confirm-ip-btn'), manageDenyAccessBtn = byId('manage-deny-access-btn'), manageGiveAccessBtn = byId('manage-give-access-btn'), manageDeleteUserBtn = byId('manage-delete-user-btn'), manageConfirmDeleteBtn = byId('manage-confirm-delete-btn'), manageMemberStatus = byId('manage-member-status');
+    const tempMemberModal = byId('temp-member-modal'), tempMemberForm = byId('temp-member-form'), closeTempMemberBtn = byId('close-temp-member-btn'), cancelTempMemberBtn = byId('cancel-temp-member-btn'), okayTempMemberBtn = byId('okay-temp-member-btn'), tempMemberNameInput = byId('temp-member-name-input'), tempMemberRoleInput = byId('temp-member-role-input');
+    const tempMemberAgentInput = byId('temp-member-agent-input'), tempMemberInitiateInput = byId('temp-member-initiate-input'), tempMemberHangAroundInput = byId('temp-member-hang-around-input');
+    const profileEditorModal = byId('profile-editor-modal'), profileEditorForm = byId('profile-editor-form'), profileEditorTitle = byId('profile-editor-title'), closeProfileEditorBtn = byId('close-profile-editor-btn'), cancelProfileEditorBtn = byId('cancel-profile-editor-btn'), profileEditorSubmitBtn = byId('profile-editor-submit-btn'), profileNameInput = byId('profile-name-input'), profileAssociationInput = byId('profile-association-input'), profileRoleInput = byId('profile-role-input'), profilePhotoUrlInput = byId('profile-photo-url-input'), profileDescriptionInput = byId('profile-description-input'), profileEditorSecretWrap = byId('profile-secret-wrap'), profileEditorSecretInput = byId('profile-secret-input'), profileEditorStatus = byId('profile-editor-status');
+    const profileReaderModal = byId('profile-reader-modal'), profileReaderBox = byId('profile-reader-box'), profileReaderHeader = byId('profile-reader-header'), profileReaderFooter = byId('profile-reader-footer'), profileReaderMeta = byId('profile-reader-meta'), profileReaderTitle = byId('profile-reader-title'), closeProfileReaderBtn = byId('close-profile-reader-btn'), profileReaderPhoto = byId('profile-reader-photo'), profileReaderFields = byId('profile-reader-fields'), profileReaderName = byId('profile-reader-name'), profileReaderAssociation = byId('profile-reader-association'), profileReaderRole = byId('profile-reader-role'), profileReaderAddedBy = byId('profile-reader-added-by'), profileReaderNotesBox = byId('profile-reader-notes-box'), profileReaderNotesLabel = byId('profile-reader-notes-label'), profileReaderDescription = byId('profile-reader-description'), profileReaderEditBtn = byId('profile-reader-edit-btn'), profileReaderDeleteBtn = byId('profile-reader-delete-btn');
+    const newAssignmentModal = byId('new-assignment-modal'), newAssignmentForm = byId('new-assignment-form'), closeNewAssignmentBtn = byId('close-new-assignment-btn'), cancelNewAssignmentBtn = byId('cancel-new-assignment-btn'), assignmentTitleInput = byId('assignment-title-input'), assignmentAssigneeSelect = byId('assignment-assignee-select'), assignmentDescriptionInput = byId('assignment-description-input'), newAssignmentStatus = byId('new-assignment-status');
     const newListModal = byId('new-list-modal'), newListForm = byId('new-list-form'), closeNewListBtn = byId('close-new-list-btn'), cancelNewListBtn = byId('cancel-new-list-btn'), newListNameInput = byId('new-list-name-input'), newListStatus = byId('new-list-status');
     const newLinkModal = byId('new-link-modal'), newLinkForm = byId('new-link-form'), closeNewLinkBtn = byId('close-new-link-btn'), cancelNewLinkBtn = byId('cancel-new-link-btn'), newLinkTitleInput = byId('new-link-title-input'), newLinkUrlInput = byId('new-link-url-input'), newLinkStatus = byId('new-link-status');
     const deleteLinkModal = byId('delete-link-modal'), closeDeleteLinkBtn = byId('close-delete-link-btn'), cancelDeleteLinkBtn = byId('cancel-delete-link-btn'), confirmDeleteLinkBtn = byId('confirm-delete-link-btn'), deleteLinkTargetName = byId('delete-link-target-name');
-
-    const listBoardModal = byId('list-board-modal'), listBoardTitle = byId('list-board-title'), closeListBoardBtn = byId('close-list-board-btn'), listBoardDeleteBtn = byId('list-board-delete-btn'), listBoardAddPersonBtn = byId('list-board-add-person-btn');
-    const listColPermanent = byId('list-col-permanent'), listColTemporaty = byId('list-col-temporaty'), listColBanned = byId('list-col-banned');
-    const listColPermanentCount = byId('list-col-permanent-count'), listColTemporatyCount = byId('list-col-temporaty-count'), listColBannedCount = byId('list-col-banned-count');
-
-    const addListPersonModal = byId('add-list-person-modal'), addListPersonForm = byId('add-list-person-form'), closeAddListPersonBtn = byId('close-add-list-person-btn'), cancelAddListPersonBtn = byId('cancel-add-list-person-btn');
-    const listPersonNameInput = byId('list-person-name-input'), listPersonCategorySelect = byId('list-person-category-select'), listPersonEddiesInput = byId('list-person-eddies-input'), listPersonDaysInput = byId('list-person-days-input'), addListPersonStatus = byId('add-list-person-status');
-
-    const editListPersonModal = byId('edit-list-person-modal'), editListPersonForm = byId('edit-list-person-form'), closeEditListPersonBtn = byId('close-edit-list-person-btn'), cancelEditListPersonBtn = byId('cancel-edit-list-person-btn');
-    const editListPersonNameInput = byId('edit-list-person-name-input'), editListPersonCategorySelect = byId('edit-list-person-category-select'), editListPersonEddiesInput = byId('edit-list-person-eddies-input'), editListPersonDaysInput = byId('edit-list-person-days-input');
-    const editListPersonStatus = byId('edit-list-person-status'), editListPersonRenewalBtn = byId('edit-list-person-renewal-btn'), editListPersonDeleteBtn = byId('edit-list-person-delete-btn');
-    let editingListPersonEntry = null;
-
-    const hiredAddPersonModal = byId('hired-add-person-modal'), hiredAddPersonForm = byId('hired-add-person-form'), closeHiredAddPersonBtn = byId('close-hired-add-person-btn'), cancelHiredAddPersonBtn = byId('cancel-hired-add-person-btn');
-    const hiredPersonNameInput = byId('hired-person-name-input'), hiredPersonDescriptionInput = byId('hired-person-description-input'), hiredPersonPriceInput = byId('hired-person-price-input'), hiredPersonRateSelect = byId('hired-person-rate-select'), hiredAddPersonStatus = byId('hired-add-person-status');
-
-    const editHiredPersonModal = byId('edit-hired-person-modal'), editHiredPersonForm = byId('edit-hired-person-form'), closeEditHiredPersonBtn = byId('close-edit-hired-person-btn'), cancelEditHiredPersonBtn = byId('cancel-edit-hired-person-btn'), editHiredPersonDeleteBtn = byId('edit-hired-person-delete-btn');
-    const editHiredPersonNameInput = byId('edit-hired-person-name-input'), editHiredPersonDescriptionInput = byId('edit-hired-person-description-input'), editHiredPersonPriceInput = byId('edit-hired-person-price-input'), editHiredPersonRateSelect = byId('edit-hired-person-rate-select'), editHiredPersonStatus = byId('edit-hired-person-status');
-
-    const lightboxModal = byId('lightbox-modal'), lightboxImg = byId('lightbox-img'), lightboxTitle = byId('lightbox-title'), closeLightboxBtn = byId('close-lightbox-btn');
-    const itemsGrid = byId('items-grid'), emptyState = byId('empty-state'), gridContainer = byId('grid-container'), filesSidebar = byId('files-sidebar');
-    const filesSubtabCurrentBtn = byId('files-subtab-current-btn'), filesSubtabArchiveBtn = byId('files-subtab-archive-btn'), filesSubtabProfilesBtn = byId('files-subtab-profiles-btn'), filesSubtabAssignmentsBtn = byId('files-subtab-assignments-btn');
-    const filesSubtabListBtn = byId('files-subtab-list-btn'), filesSubtabHiredBtn = byId('files-subtab-hired-btn'), filesSubtabLinksBtn = byId('files-subtab-links-btn'), filesSubtabShardsBtn = byId('files-subtab-shards-btn');
-    const newProfileBtn = byId('new-profile-btn'), newAssignmentBtn = byId('new-assignment-btn'), newListBtn = byId('new-list-btn'), hiredAddPersonBtn = byId('hired-add-person-btn'), newLinkBtn = byId('new-link-btn');
-    const messagesBoard = byId('messages-board'), searchBoxWrap = byId('search-box-wrap'), sortDropdownWrap = byId('sort-dropdown-wrap'), sortEntriesBtn = byId('sort-entries-btn'), sortEntriesMenu = byId('sort-entries-menu');
-    const addTempMemberBtn = byId('add-temp-member-btn'), makeDataShardBtn = byId('make-data-shard-btn'), generateInformantLinkBtn = byId('generate-informant-link-btn'), newEntryBtn = byId('new-entry-btn');
-
-    const tempMemberModal = byId('temp-member-modal'), tempMemberForm = byId('temp-member-form'), closeTempMemberBtn = byId('close-temp-member-btn'), cancelTempMemberBtn = byId('cancel-temp-member-btn'), okayTempMemberBtn = byId('okay-temp-member-btn');
-    const tempMemberNameInput = byId('temp-member-name-input'), tempMemberRoleInput = byId('temp-member-role-input');
-
-    const makeDataShardModal = byId('make-data-shard-modal'), makeDataShardForm = byId('make-data-shard-form'), closeMakeDataShardBtn = byId('close-make-data-shard-btn'), concludeMakeDataShardBtn = byId('conclude-make-data-shard-btn'), cancelMakeDataShardBtn = byId('cancel-make-data-shard-btn');
-    const dataShardTitleInput = byId('data-shard-title-input'), dataShardSelectedCount = byId('data-shard-selected-count'), dataShardAddBtn = byId('data-shard-add-btn');
-    const dataShardSectionMenu = byId('data-shard-section-menu'), dataShardPickArchiveBtn = byId('data-shard-pick-archive-btn'), dataShardPickProfilesBtn = byId('data-shard-pick-profiles-btn');
-    const dataShardSelectedList = byId('data-shard-selected-list'), dataShardPickerPanel = byId('data-shard-picker-panel'), dataShardPickerHeading = byId('data-shard-picker-heading');
-    const closeDataShardPickerBtn = byId('close-data-shard-picker-btn'), dataShardPickerList = byId('data-shard-picker-list'), makeDataShardStatus = byId('make-data-shard-status');
-    const encryptConfirmOverlay = byId('encrypt-confirm-overlay'), encryptChoiceYesBtn = byId('encrypt-choice-yes-btn'), encryptChoiceNoBtn = byId('encrypt-choice-no-btn'), encryptChoiceCancelBtn = byId('encrypt-choice-cancel-btn');
-
-    const datashardResultModal = byId('datashard-result-modal'), datashardResultHeading = byId('datashard-result-heading'), datashardGeneratedPasswordWrap = byId('datashard-generated-password-wrap'), datashardGeneratedPassword = byId('datashard-generated-password');
-    const datashardTempLinkWrap = byId('datashard-temp-link-wrap'), datashardTempLinkInput = byId('datashard-temp-link-input'), datashardCopyTempLinkBtn = byId('datashard-copy-temp-link-btn'), datashardOpenTempPageBtn = byId('datashard-open-temp-page-btn'), datashardResultOkayBtn = byId('datashard-result-okay-btn');
-
-    const datashardUnlockModal = byId('datashard-unlock-modal'), datashardUnlockForm = byId('datashard-unlock-form'), datashardUnlockTitle = byId('datashard-unlock-title');
-    const datashardUnlockInput = byId('datashard-unlock-input'), datashardUnlockStatus = byId('datashard-unlock-status'), closeDatashardUnlockBtn = byId('close-datashard-unlock-btn');
-    const cancelDatashardUnlockBtn = byId('cancel-datashard-unlock-btn'), datashardUnlockDeleteBtn = byId('datashard-unlock-delete-btn');
-    let pendingUnlockShard = null, pendingUnlockCallback = null;
-
-    const TEMP_SHARD_TTL_MS = 24 * 60 * 60 * 1000;
-    const temporaryShardStore = new Map();
-    let activeTempShardRecord = null, activeTempShardUrl = '';
-
-    function getShardImages(shard) {
-      if (!shard || typeof shard !== 'object') return [];
-      const collected = [];
-      if (Array.isArray(shard.images)) {
-        for (const item of shard.images) {
-          if (typeof item === 'string') {
-            const trimmed = item.trim();
-            if (trimmed && !collected.includes(trimmed)) collected.push(trimmed);
-          }
-        }
-      }
-      if (typeof shard.image === 'string') {
-        const single = shard.image.trim();
-        if (single && !collected.includes(single)) collected.unshift(single);
-      }
-      return collected.slice(0, MAX_IMAGES);
-    }
-
-    function extractYouTubeVideoId(rawUrl) {
-      const text = String(rawUrl || '').trim();
-      if (!text) return '';
-      const candidate = /^https?:\/\//i.test(text) ? text : `https://${text}`;
-      try {
-        const parsed = new URL(candidate);
-        const host = parsed.hostname.replace(/^www\./i, '').toLowerCase();
-        if (host === 'youtu.be') {
-          const id = parsed.pathname.replace(/^\/+/, '').split('/')[0] || '';
-          return /^[a-zA-Z0-9_-]{6,20}$/.test(id) ? id : '';
-        }
-        if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com' || host === 'youtube-nocookie.com') {
-          const vParam = parsed.searchParams.get('v') || '';
-          if (/^[a-zA-Z0-9_-]{6,20}$/.test(vParam)) return vParam;
-          const parts = parsed.pathname.split('/').filter(Boolean);
-          if (parts.length >= 2 && ['embed', 'v', 'shorts', 'live'].includes(parts[0].toLowerCase())) {
-            const id = parts[1];
-            return /^[a-zA-Z0-9_-]{6,20}$/.test(id) ? id : '';
-          }
-        }
-      } catch (_) {}
-      return '';
-    }
-
-    function syncCreateVideoStatus() {
-      if (!createVideoUrlInput || !createVideoStatus) return;
-      const raw = createVideoUrlInput.value.trim();
-      if (!raw) {
-        createVideoStatus.textContent = '0 / 1 YOUTUBE LINK ATTACHED';
-        createVideoStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#397c8a] mt-1';
-        return;
-      }
-      const ytId = extractYouTubeVideoId(raw);
-      if (ytId) {
-        createVideoStatus.textContent = `1 / 1 YOUTUBE LINK READY // ID: ${ytId}`;
-        createVideoStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#7df9ff] mt-1';
-      } else {
-        createVideoStatus.textContent = 'INVALID YOUTUBE URL';
-        createVideoStatus.className = 'font-mono-tech text-[10px] tracking-widest text-[#ff6b76] mt-1';
-      }
-    }
-
-    if (createVideoUrlInput) {
-      createVideoUrlInput.addEventListener('input', syncCreateVideoStatus);
-      createVideoUrlInput.addEventListener('change', syncCreateVideoStatus);
-    }
-
-    function openDatashardUnlockModal(shard, onUnlock = null) {
-      if (!shard || !datashardUnlockModal) return;
-      pendingUnlockShard = shard;
-      pendingUnlockCallback = typeof onUnlock === 'function' ? onUnlock : null;
-      if (datashardUnlockTitle) datashardUnlockTitle.textContent = shard.title || 'ENCRYPTED DATASHARD';
-      if (datashardUnlockInput) datashardUnlockInput.value = '';
-      if (datashardUnlockStatus) datashardUnlockStatus.textContent = '';
-      if (datashardUnlockDeleteBtn) datashardUnlockDeleteBtn.classList.toggle('hidden', !canDeleteLockedDatashard());
-      showEl(datashardUnlockModal);
-      if (datashardUnlockInput) datashardUnlockInput.focus();
-    }
+    const listBoardModal = byId('list-board-modal'), closeListBoardBtn = byId('close-list-board-btn'), listBoardTitle = byId('list-board-title'), listColPermanentCount = byId('list-col-permanent-count'), listColPermanent = byId('list-col-permanent'), listColTemporatyCount = byId('list-col-temporaty-count'), listColTemporaty = byId('list-col-temporaty'), listColBannedCount = byId('list-col-banned-count'), listColBanned = byId('list-col-banned'), listBoardDeleteBtn = byId('list-board-delete-btn'), listBoardAddPersonBtn = byId('list-board-add-person-btn');
+    const addListPersonModal = byId('add-list-person-modal'), addListPersonForm = byId('add-list-person-form'), closeAddListPersonBtn = byId('close-add-list-person-btn'), cancelAddListPersonBtn = byId('cancel-add-list-person-btn'), listPersonNameInput = byId('list-person-name-input'), listPersonCategorySelect = byId('list-person-category-select'), listPersonEddiesInput = byId('list-person-eddies-input'), listPersonDaysInput = byId('list-person-days-input'), addListPersonStatus = byId('add-list-person-status');
+    const editListPersonModal = byId('edit-list-person-modal'), editListPersonForm = byId('edit-list-person-form'), closeEditListPersonBtn = byId('close-edit-list-person-btn'), cancelEditListPersonBtn = byId('cancel-edit-list-person-btn'), editListPersonNameInput = byId('edit-list-person-name-input'), editListPersonCategorySelect = byId('edit-list-person-category-select'), editListPersonEddiesInput = byId('edit-list-person-eddies-input'), editListPersonDaysInput = byId('edit-list-person-days-input'), editListPersonRenewalBtn = byId('edit-list-person-renewal-btn'), editListPersonDeleteBtn = byId('edit-list-person-delete-btn'), editListPersonStatus = byId('edit-list-person-status');
+    const hiredAddPersonModal = byId('hired-add-person-modal'), hiredAddPersonForm = byId('hired-add-person-form'), closeHiredAddPersonBtn = byId('close-hired-add-person-btn'), cancelHiredAddPersonBtn = byId('cancel-hired-add-person-btn'), hiredPersonNameInput = byId('hired-person-name-input'), hiredPersonDescriptionInput = byId('hired-person-description-input'), hiredPersonPriceInput = byId('hired-person-price-input'), hiredPersonRateSelect = byId('hired-person-rate-select'), hiredAddPersonStatus = byId('hired-add-person-status');
+    const editHiredPersonModal = byId('edit-hired-person-modal'), editHiredPersonForm = byId('edit-hired-person-form'), closeEditHiredPersonBtn = byId('close-edit-hired-person-btn'), cancelEditHiredPersonBtn = byId('cancel-edit-hired-person-btn'), editHiredPersonNameInput = byId('edit-hired-person-name-input'), editHiredPersonDescriptionInput = byId('edit-hired-person-description-input'), editHiredPersonPriceInput = byId('edit-hired-person-price-input'), editHiredPersonRateSelect = byId('edit-hired-person-rate-select'), editHiredPersonDeleteBtn = byId('edit-hired-person-delete-btn'), editHiredPersonStatus = byId('edit-hired-person-status');
+    const makeDataShardModal = byId('make-data-shard-modal'), makeDataShardForm = byId('make-data-shard-form'), closeMakeDataShardBtn = byId('close-make-data-shard-btn'), cancelMakeDataShardBtn = byId('cancel-make-data-shard-btn'), concludeMakeDataShardBtn = byId('conclude-make-data-shard-btn'), dataShardTitleInput = byId('data-shard-title-input'), dataShardAddBtn = byId('data-shard-add-btn'), dataShardSectionMenu = byId('data-shard-section-menu'), dataShardPickArchiveBtn = byId('data-shard-pick-archive-btn'), dataShardPickProfilesBtn = byId('data-shard-pick-profiles-btn'), dataShardSelectedCount = byId('data-shard-selected-count'), dataShardSelectedList = byId('data-shard-selected-list'), dataShardPickerPanel = byId('data-shard-picker-panel'), dataShardPickerHeading = byId('data-shard-picker-heading'), closeDataShardPickerBtn = byId('close-data-shard-picker-btn'), dataShardPickerList = byId('data-shard-picker-list'), makeDataShardStatus = byId('make-data-shard-status');
+    const encryptConfirmOverlay = byId('encrypt-confirm-overlay'), encryptChoiceCancelBtn = byId('encrypt-choice-cancel-btn'), encryptChoiceNoBtn = byId('encrypt-choice-no-btn'), encryptChoiceYesBtn = byId('encrypt-choice-yes-btn');
+    const datashardResultModal = byId('datashard-result-modal'), datashardResultHeading = byId('datashard-result-heading'), datashardGeneratedPasswordWrap = byId('datashard-generated-password-wrap'), datashardGeneratedPassword = byId('datashard-generated-password'), datashardTempLinkWrap = byId('datashard-temp-link-wrap'), datashardTempLinkInput = byId('datashard-temp-link-input'), datashardCopyTempLinkBtn = byId('datashard-copy-temp-link-btn'), datashardOpenTempPageBtn = byId('datashard-open-temp-page-btn'), datashardResultOkayBtn = byId('datashard-result-okay-btn');
+    const datashardUnlockModal = byId('datashard-unlock-modal'), datashardUnlockForm = byId('datashard-unlock-form'), closeDatashardUnlockBtn = byId('close-datashard-unlock-btn'), cancelDatashardUnlockBtn = byId('cancel-datashard-unlock-btn'), datashardUnlockTitle = byId('datashard-unlock-title'), datashardUnlockInput = byId('datashard-unlock-input'), datashardUnlockStatus = byId('datashard-unlock-status'), datashardUnlockDeleteBtn = byId('datashard-unlock-delete-btn');
 
     function closeDatashardUnlockModal() {
       pendingUnlockShard = null;
@@ -1354,27 +1307,37 @@
       hideEl(datashardUnlockModal);
     }
 
-    function renderDraftDataShardSelected() {
-      if (!dataShardSelectedList || !dataShardSelectedCount) return;
-      dataShardSelectedCount.textContent = String(draftDataShardItems.length);
-      if (draftDataShardItems.length === 0) {
-        dataShardSelectedList.innerHTML = `<div class="py-3 text-center font-mono-tech text-[11px] text-[#397c8a] tracking-widest uppercase">NO RECORDS BUNDLED YET. CLICK + ADD RECORD.</div>`;
-        return;
+    function openDatashardUnlockModal(shard, onUnlock = null) {
+      if (!shard || !datashardUnlockModal) return;
+      pendingUnlockShard = shard;
+      pendingUnlockCallback = typeof onUnlock === 'function' ? onUnlock : null;
+      if (datashardUnlockTitle) datashardUnlockTitle.textContent = shard.title || 'ENCRYPTED DATASHARD';
+      if (datashardUnlockInput) datashardUnlockInput.value = '';
+      if (datashardUnlockStatus) datashardUnlockStatus.textContent = '';
+      if (datashardUnlockDeleteBtn) {
+        datashardUnlockDeleteBtn.classList.toggle('hidden', !(canDeleteLockedDatashard() && shard.id));
       }
-      dataShardSelectedList.innerHTML = draftDataShardItems.map((item, idx) => `
-        <div class="px-3 py-1.5 border border-[#1d5663] bg-[#061319] flex items-center justify-between gap-2 font-mono-tech text-xs">
-          <div class="min-w-0 truncate"><span class="text-[10px] text-[#48d1e8] uppercase mr-1.5">[${escapeHtml(item.kind)}]</span><span class="text-[#7df9ff] font-bold">${escapeHtml(item.label)}</span></div>
-          <button type="button" data-remove-draft-idx="${idx}" class="text-[#e05a65] hover:text-[#ff4d5a] shrink-0 cursor-pointer">[X]</button>
-        </div>`).join('');
-      dataShardSelectedList.querySelectorAll('[data-remove-draft-idx]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.removeDraftIdx);
-          if (!Number.isNaN(idx)) {
-            draftDataShardItems = draftDataShardItems.filter((_, i) => i !== idx);
-            renderDraftDataShardSelected();
-            if (activeDataShardPickerKind) renderDataShardPickerList(activeDataShardPickerKind);
-          }
-        });
+      showEl(datashardUnlockModal);
+      if (datashardUnlockInput) datashardUnlockInput.focus();
+    }
+
+    function closeUserMenuDropdown() {
+      hideEl(userMenuDropdown);
+      if (userMenuBtn) userMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    if (userMenuBtn && userMenuDropdown) {
+      userMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !userMenuDropdown.classList.contains('hidden');
+        if (isOpen) closeUserMenuDropdown();
+        else {
+          showEl(userMenuDropdown);
+          userMenuBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (userMenuWrap && !userMenuWrap.contains(e.target)) closeUserMenuDropdown();
       });
     }
 
@@ -1431,6 +1394,40 @@
       renderDraftDataShardSelected();
       showEl(makeDataShardModal);
       if (dataShardTitleInput) dataShardTitleInput.focus();
+    }
+
+    // Renders the currently bundled records in the Make Data Shard modal
+    function renderDraftDataShardSelected() {
+      if (dataShardSelectedCount) {
+        dataShardSelectedCount.textContent = String(draftDataShardItems.length);
+      }
+      if (!dataShardSelectedList) return;
+
+      if (draftDataShardItems.length === 0) {
+        dataShardSelectedList.innerHTML = `<div class="py-3 text-center font-mono-tech text-[11px] text-[#397c8a]">NO RECORDS BUNDLED YET. USE + ADD RECORD.</div>`;
+        return;
+      }
+
+      dataShardSelectedList.innerHTML = draftDataShardItems.map((item, idx) => `
+        <div class="px-2.5 py-1.5 border border-[#17454f] bg-[#061319] flex items-center justify-between gap-2 font-mono-tech text-xs">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="text-[9px] tracking-widest px-1.5 py-0.5 border border-[#236978] bg-[#0a212b] text-[#48d1e8] uppercase shrink-0">${escapeHtml(item.kind || 'RECORD')}</span>
+            <span class="text-[#7df9ff] truncate">${escapeHtml(item.label || item.id || 'UNKNOWN')}</span>
+          </div>
+          <button type="button" data-remove-draft-shard-idx="${idx}" class="text-[#e05a65] hover:text-[#ff4d5a] text-[10px] px-2 py-0.5 border border-[#7a2028] uppercase shrink-0 cursor-pointer">[X]</button>
+        </div>
+      `).join('');
+
+      dataShardSelectedList.querySelectorAll('[data-remove-draft-shard-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.removeDraftShardIdx);
+          if (!Number.isNaN(idx)) {
+            draftDataShardItems = draftDataShardItems.filter((_, i) => i !== idx);
+            renderDraftDataShardSelected();
+            if (activeDataShardPickerKind) renderDataShardPickerList(activeDataShardPickerKind);
+          }
+        });
+      });
     }
 
     function closeMakeDataShardModal() {
@@ -1678,6 +1675,9 @@
       if (!tempMemberModal || !hasStaffPrivileges()) return;
       if (tempMemberNameInput) tempMemberNameInput.value = '';
       if (tempMemberRoleInput) tempMemberRoleInput.value = '';
+      if (tempMemberAgentInput) tempMemberAgentInput.checked = true;
+      if (tempMemberInitiateInput) tempMemberInitiateInput.checked = false;
+      if (tempMemberHangAroundInput) tempMemberHangAroundInput.checked = false;
       showEl(tempMemberModal);
       if (tempMemberNameInput) tempMemberNameInput.focus();
     }
@@ -1689,17 +1689,35 @@
       const nameVal = tempMemberNameInput ? tempMemberNameInput.value.trim().toUpperCase() : '';
       const roleVal = (tempMemberRoleInput ? tempMemberRoleInput.value.trim().toUpperCase() : '') || 'TEMP_OPERATIVE';
       if (!nameVal) return;
+      const isHangAround = Boolean(tempMemberHangAroundInput && tempMemberHangAroundInput.checked);
+      const isProspect = !isHangAround && Boolean(tempMemberInitiateInput && tempMemberInitiateInput.checked);
+      const accountType = isHangAround ? 'HANG_AROUND' : isProspect ? 'PROSPECT' : 'MEMBER';
       const nowMs = Date.now();
       const newTempMember = {
         id: `temp-${nowMs}-${Math.random().toString(36).slice(2, 6)}`,
-        username: nameVal, name: nameVal, role: roleVal, accountType: 'MEMBER', isTempMember: true,
-        isProspect: false, isHangAround: false, isModerator: false, isLeadership: false, isLieutenant: false, isSecretModerator: false, accessCut: false, createdAt: nowMs
+        username: nameVal, name: nameVal, role: roleVal, accountType, isTempMember: true,
+        isProspect, isHangAround, isModerator: false, isLeadership: false, isLieutenant: false, isSecretModerator: false, accessCut: false, createdAt: nowMs
       };
       rosterMembers = [...rosterMembers, newTempMember];
       closeTempMemberModal();
       if (activeTab === 'ROSTER') renderWorkspace();
       await saveMemberToCloud(newTempMember);
     }
+
+    [
+      [tempMemberAgentInput, [tempMemberInitiateInput, tempMemberHangAroundInput]],
+      [tempMemberInitiateInput, [tempMemberAgentInput, tempMemberHangAroundInput]],
+      [tempMemberHangAroundInput, [tempMemberAgentInput, tempMemberInitiateInput]]
+    ].forEach(([checkbox, others]) => {
+      if (!checkbox) return;
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) {
+          others.forEach((other) => { if (other) other.checked = false; });
+        } else if (!others.some((other) => other && other.checked)) {
+          checkbox.checked = true;
+        }
+      });
+    });
 
     bindClick(addTempMemberBtn, openTempMemberModal);
     bindClick(closeTempMemberBtn, closeTempMemberModal);
@@ -2157,6 +2175,30 @@
       });
     }
 
+    function extractYouTubeVideoId(rawUrl) {
+      const value = String(rawUrl || '').trim();
+      if (!value) return '';
+      const match = value.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      return match ? match[1] : '';
+    }
+
+    function syncCreateVideoStatus() {
+      if (!createVideoStatus) return;
+      const rawUrl = createVideoUrlInput ? createVideoUrlInput.value.trim() : '';
+      if (!rawUrl) {
+        createVideoStatus.textContent = '0 / 1 YOUTUBE LINK ATTACHED';
+        return;
+      }
+      const videoId = extractYouTubeVideoId(rawUrl);
+      createVideoStatus.textContent = videoId
+        ? `1 / 1 YOUTUBE LINK ATTACHED (${videoId})`
+        : 'INVALID YOUTUBE URL';
+    }
+
+    if (createVideoUrlInput) {
+      createVideoUrlInput.addEventListener('input', syncCreateVideoStatus);
+    }
+
     function openCreateModal(existingShard = null) {
       if (!createModal) return;
       editingShardId = existingShard ? existingShard.id : null;
@@ -2210,7 +2252,17 @@
 
     bindClick(newEntryBtn, () => openCreateModal(null));
     bindClick(closeCreateBtn, closeCreateModal);
-    bindClick(cancelCreateBtn, closeCreateModal);
+    if (cancelCreateBtn) cancelCreateBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); closeCreateModal(); });
+    if (createModal) {
+      createModal.addEventListener('click', (e) => {
+        const trigger = e.target && e.target.closest ? e.target.closest('#cancel-create-btn, [data-close-create-modal]') : null;
+        if (trigger) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeCreateModal();
+        }
+      });
+    }
     bindClick(createDeleteBtn, async () => {
       if (!editingShardId) { closeCreateModal(); return; }
       const targetId = editingShardId;
@@ -2604,7 +2656,7 @@
       renderActiveUsersModal();
     }
 
-    bindClick(userIconBtn, () => void openActiveUsersModal());
+    bindClick(userIconBtn, () => { closeUserMenuDropdown(); void openActiveUsersModal(); });
     bindClick(closeActiveUsersBtn, closeActiveUsersModal);
     bindClick(doneActiveUsersBtn, closeActiveUsersModal);
     bindModalClose(activeUsersModal, closeActiveUsersModal);
@@ -2626,8 +2678,7 @@
     function openProfileEditorModal(existingProfile = null) {
       if (!profileEditorModal || isProspectAccount() || isHangAroundAccount()) return;
       editingProfileId = existingProfile ? existingProfile.id : null;
-      if (profileEditorMeta) profileEditorMeta.textContent = editingProfileId ? `SYS.PROFILES // EDIT_${String(editingProfileId).slice(-4).toUpperCase()}` : 'SYS.PROFILES // CREATE_DOSSIER';
-      if (profileEditorTitle) profileEditorTitle.textContent = editingProfileId ? 'EDIT INVESTIGATION PROFILE' : 'NEW INVESTIGATION PROFILE';
+      if (profileEditorTitle) profileEditorTitle.textContent = editingProfileId ? 'Edit Profile' : 'New Profile';
       if (profileEditorSubmitBtn) profileEditorSubmitBtn.textContent = editingProfileId ? 'SAVE PROFILE' : 'CREATE PROFILE';
       if (profileNameInput) profileNameInput.value = existingProfile ? existingProfile.name || '' : '';
       if (profileAssociationInput) profileAssociationInput.value = existingProfile ? existingProfile.association || '' : '';
@@ -2762,7 +2813,7 @@
       const isSecretMod = Boolean(member.isSecretModerator || (matchedAcc && matchedAcc.isSecretModerator));
 
       if (manageMemberName) manageMemberName.textContent = upperName;
-      if (manageMemberTier) manageMemberTier.textContent = isMod ? 'MANBO (LEADER)' : isLieutenant ? 'LAPLAS YO (LIEUTENANT)' : isProspect ? 'INITIATE' : isHangAround ? 'GRENN YO (HANGAROUND)' : 'AGENTS';
+      if (manageMemberTier) manageMemberTier.textContent = isMod ? 'MANBO (LEADER)' : isLieutenant ? 'LAPLAS YO (LIEUTENANT)' : isProspect ? 'INITIATE' : isHangAround ? 'GRENN YO (HANGAROUND)' : 'AGENT';
       if (manageMemberRoleInput) manageMemberRoleInput.value = member.role || 'ACTIVE_OPERATIVE';
       if (manageInitiateInput) manageInitiateInput.checked = isProspect;
       if (manageAgentInput) manageAgentInput.checked = isAgent;
@@ -2860,13 +2911,100 @@
       if (!upperName || isAdminAccount(upperName)) return;
 
       await cutUserAccess(upperName);
-      if (manageDenyAccessBtn) showEl(manageDenyAccessBtn) && hideEl(manageDenyAccessBtn);
+      if (manageDenyAccessBtn) hideEl(manageDenyAccessBtn);
       if (manageGiveAccessBtn) showEl(manageGiveAccessBtn);
       if (manageMemberStatus) manageMemberStatus.textContent = 'ACCESS DENIED';
     }
 
     bindClick(manageConfirmIpBtn, () => void confirmMemberIpFromModal());
     bindClick(manageDenyAccessBtn, () => void denyMemberAccessFromModal());
+    bindClick(manageDeleteUserBtn, () => {
+      if (!managingMemberId || !hasStaffPrivileges()) return;
+      const member = rosterMembers.find((m) => String(m.id) === String(managingMemberId));
+      if (!member) return;
+      const upperName = String(member.username || member.name || '').trim().toUpperCase();
+      if (isAdminAccount(upperName)) {
+        if (manageMemberStatus) manageMemberStatus.textContent = 'CANNOT DELETE ROOT ADMIN';
+        return;
+      }
+      if (manageConfirmDeleteBtn) showEl(manageConfirmDeleteBtn);
+      if (manageMemberStatus) manageMemberStatus.textContent = 'CLICK CONFIRM DELETE TO REMOVE ACCOUNT';
+    });
+    bindClick(manageConfirmDeleteBtn, async () => {
+      if (!managingMemberId || !hasStaffPrivileges()) return;
+      const member = rosterMembers.find((m) => String(m.id) === String(managingMemberId));
+      if (!member) return;
+      const upperName = String(member.username || member.name || '').trim().toUpperCase();
+      if (isAdminAccount(upperName)) return;
+
+      const memberIdStr = String(member.id);
+      deletedMemberIdsInFlight.add(memberIdStr);
+      rosterMembers = rosterMembers.filter((m) => String(m.id) !== memberIdStr);
+
+      const cloudTasks = [deleteMemberFromCloud(memberIdStr)];
+      const matchingAccounts = approvedAccounts.filter((a) => String(a.username || '').trim().toUpperCase() === upperName);
+      approvedAccounts = approvedAccounts.filter((a) => String(a.username || '').trim().toUpperCase() !== upperName);
+      matchingAccounts.forEach((acc) => cloudTasks.push(deleteApprovedAccountFromCloud(acc.id)));
+
+      const targetSessions = activeSessions.filter((s) => String(s.username || '').trim().toUpperCase() === upperName);
+      activeSessions = activeSessions.filter((s) => String(s.username || '').trim().toUpperCase() !== upperName);
+      if (activeSessionsCollection) {
+        targetSessions.forEach((s) => {
+          if (s && s.id) cloudTasks.push(deleteDoc(doc(activeSessionsCollection, String(s.id))).catch(() => {}));
+        });
+      }
+
+      closeManageMemberModal();
+      renderWorkspace();
+      try {
+        await Promise.all(cloudTasks);
+      } finally {
+        deletedMemberIdsInFlight.delete(memberIdStr);
+      }
+    });
+    if (manageMemberForm) {
+      manageMemberForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!managingMemberId || !hasStaffPrivileges()) return;
+        const member = rosterMembers.find((m) => String(m.id) === String(managingMemberId));
+        if (!member) return;
+
+        const upperName = String(member.username || member.name || '').trim().toUpperCase();
+        const nextRole = (manageMemberRoleInput ? manageMemberRoleInput.value.trim().toUpperCase() : '') || 'ACTIVE_OPERATIVE';
+        const isMod = Boolean(manageModeratorInput && manageModeratorInput.checked);
+        const isLieut = !isMod && Boolean(manageLieutenantInput && manageLieutenantInput.checked);
+        const isHang = !isMod && !isLieut && Boolean(manageHangAroundInput && manageHangAroundInput.checked);
+        const isProsp = !isMod && !isLieut && !isHang && Boolean(manageInitiateInput && manageInitiateInput.checked);
+        const isSecretMod = isAdminAccount() ? Boolean(manageSecretModeratorInput && manageSecretModeratorInput.checked) : Boolean(member.isSecretModerator);
+        const nextAccountType = isMod ? 'MODERATOR' : isLieut ? 'LIEUTENANT' : isHang ? 'HANG_AROUND' : isProsp ? 'PROSPECT' : 'MEMBER';
+
+        const rolePatch = {
+          role: nextRole,
+          accountType: nextAccountType,
+          isModerator: isMod,
+          isLeadership: isMod,
+          isLieutenant: isLieut,
+          isProspect: isProsp,
+          isHangAround: isHang,
+          isSecretModerator: isSecretMod
+        };
+
+        const updatedMember = { ...member, ...rolePatch };
+        rosterMembers = rosterMembers.map((m) => (String(m.id) === String(member.id) ? updatedMember : m));
+
+        const cloudTasks = [saveMemberToCloud(updatedMember)];
+        const matchedAcc = approvedAccounts.find((a) => String(a.username || '').trim().toUpperCase() === upperName);
+        if (matchedAcc) {
+          const updatedAcc = { ...matchedAcc, ...rolePatch };
+          approvedAccounts = approvedAccounts.map((a) => (String(a.id) === String(matchedAcc.id) ? updatedAcc : a));
+          cloudTasks.push(saveApprovedAccountToCloud(updatedAcc));
+        }
+
+        closeManageMemberModal();
+        renderWorkspace();
+        await Promise.all(cloudTasks);
+      });
+    }
     function closeManageAccountRequestModal() { managingAccountRequestId = null; if (manageAccountReqName) manageAccountReqName.textContent = 'OPERATIVE'; if (manageAccountReqRole) manageAccountReqRole.textContent = 'ACTIVE_OPERATIVE'; hideEl(manageAccountRequestModal); }
 
     function openManageAccountRequestModal(reqId) {
@@ -2977,8 +3115,7 @@
         btn.addEventListener('click', () => { const target = userRequests.find((r) => String(r.id) === String(btn.dataset.openStaffReq)); if (target) openRequestReaderModal(target); });
       });
     }
-
-    bindClick(requestsBtn, () => { if (!hasStaffPrivileges() || !requestsModal) return; renderRequestsModal(); showEl(requestsModal); });
+    bindClick(requestsBtn, () => { closeUserMenuDropdown(); if (!hasStaffPrivileges() || !requestsModal) return; renderRequestsModal(); showEl(requestsModal); });
     bindClick(closeRequestsBtn, () => hideEl(requestsModal));
     bindModalClose(requestsModal, () => hideEl(requestsModal));
     bindClick(closeManageAccountReqBtn, closeManageAccountRequestModal);
@@ -2989,6 +3126,7 @@
     bindClick(denyAccountReqBtn, () => { if (managingAccountRequestId) void resolveAccountRequest(managingAccountRequestId, 'DENY'); });
 
     bindClick(makeRequestBtn, () => {
+      closeUserMenuDropdown();
       if (!makeRequestModal) return;
       if (makeRequestTitleInput) makeRequestTitleInput.value = '';
       if (makeRequestBodyInput) makeRequestBodyInput.value = '';
@@ -3152,6 +3290,15 @@
       const totalCount = accountRequests.length + userRequests.filter((r) => !r.archived).length;
       if (totalCount > 0) { requestsBadge.textContent = String(totalCount); showEl(requestsBadge); } else { hideEl(requestsBadge); }
     }
+
+    bindClick(notificationsBtn, () => {
+      closeUserMenuDropdown();
+      if (!notificationsModal) return;
+      renderNotificationsModal();
+      showEl(notificationsModal);
+    });
+    bindClick(closeNotificationsBtn, () => hideEl(notificationsModal));
+    bindModalClose(notificationsModal, () => hideEl(notificationsModal));
 
     function getAvailablePmRecipientNames() {
       const names = new Set(['ADMIN']);
@@ -3389,117 +3536,150 @@
         document.body.style.backgroundImage = '';
         if (canvas) canvas.style.opacity = '1';
       }
-      const accent = /^#[0-9a-fA-F]{6}$/.test(globalSiteSettings.uiAccentColor || '') ? globalSiteSettings.uiAccentColor : '#48d1e8';
-      document.documentElement.style.setProperty('--cyan-bright', accent);
     }
 
-    bindClick(adminSettingsBtn, () => {
-      if (!isAdminAccount()) return;
-      activeTab = 'ADMIN_SETTINGS';
-      navModules.forEach((b) => b.classList.remove('active'));
-      if (activeSectorLabel) activeSectorLabel.textContent = 'ROOT_CONFIG // ADMIN_SETTINGS';
-      if (adminBgUrlInput) adminBgUrlInput.value = globalSiteSettings.backgroundUrl || '';
-      if (adminUiColorInput) adminUiColorInput.value = globalSiteSettings.uiAccentColor || '#48d1e8';
-      if (adminUiColorHex) adminUiColorHex.textContent = (globalSiteSettings.uiAccentColor || '#48d1e8').toUpperCase();
-      if (adminFillOpacityInput) adminFillOpacityInput.value = String(globalSiteSettings.uiFillOpacity ?? 75);
-      if (adminFillOpacityVal) adminFillOpacityVal.textContent = `${globalSiteSettings.uiFillOpacity ?? 75}%`;
-      if (adminOutlineOpacityInput) adminOutlineOpacityInput.value = String(globalSiteSettings.uiOutlineOpacity ?? 100);
-      if (adminOutlineOpacityVal) adminOutlineOpacityVal.textContent = `${globalSiteSettings.uiOutlineOpacity ?? 100}%`;
+    function formatEurodollars(amount) {
+      const num = Number(amount);
+      const safeNum = Number.isFinite(num) ? num : 0;
+      return `€$${safeNum.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function renderFinanceBalance() {
+      if (financeEurodollarBalance) {
+        financeEurodollarBalance.textContent = formatEurodollars(financeBalance);
+      }
+    }
+
+    function renderFinanceTransactions() {
+      if (!financeTxList) return;
+      const canManage = canManageFinance();
+      if (financeDepositBtn) financeDepositBtn.classList.toggle('hidden', !canManage);
+      if (financeWithdrawBtn) financeWithdrawBtn.classList.toggle('hidden', !canManage);
+      const list = Array.isArray(financeTransactions) ? financeTransactions : [];
+      if (financeClearHistoryBtn) {
+        financeClearHistoryBtn.classList.toggle('hidden', !hasStaffPrivileges());
+      }
+      if (financeTxCount) financeTxCount.textContent = `${list.length} TX`;
+      if (list.length === 0) {
+        financeTxList.innerHTML = `<div class="text-[10px] text-[#397c8a] py-2">NO TRANSACTIONS RECORDED.</div>`;
+        return;
+      }
+      const formatTxDate = (ts) => {
+        const num = Number(ts);
+        if (!Number.isFinite(num) || num <= 0) return 'UNKNOWN_DATE';
+        const d = new Date(num);
+        if (Number.isNaN(d.getTime())) return 'UNKNOWN_DATE';
+        const monthShort = d.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return `${monthShort} ${d.getDate()}, ${d.getFullYear()} // ${hh}:${mm}`;
+      };
+      financeTxList.innerHTML = list.map((tx) => {
+        const isDeposit = String(tx?.type || '').toUpperCase() === 'DEPOSIT';
+        const formattedAmt = formatEurodollars(tx?.amount);
+        const actorName = String(tx?.user || tx?.actor || tx?.username || 'OPERATIVE').trim().toUpperCase();
+        const dateLabel = formatTxDate(tx?.createdAt ?? tx?.timestamp ?? tx?.date);
+        return `
+          <div class="py-2 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <span class="text-[10px] tracking-widest ${isDeposit ? 'text-[#4ade80]' : 'text-[#e05a65]'}">${isDeposit ? 'ADDED' : 'REMOVED'}</span>
+              <span class="text-[10px] tracking-widest text-[#7df9ff] truncate">BY // ${escapeHtml(actorName)}</span>
+              <span class="text-[10px] tracking-widest text-[#397c8a] truncate">${escapeHtml(dateLabel)}</span>
+            </div>
+            <span class="text-xs font-bold shrink-0 ${isDeposit ? 'text-[#86efac]' : 'text-[#ff9aa2]'}">${isDeposit ? '+' : '-'}${escapeHtml(formattedAmt)}</span>
+          </div>`;
+      }).join('');
+    }
+
+    function openFinanceTxModal(mode = 'DEPOSIT') {
+      if (!financeBoard) return;
+      const isDeposit = String(mode).toUpperCase() === 'DEPOSIT';
+      const existingModal = document.getElementById('finance-tx-modal');
+      if (existingModal) existingModal.remove();
+
+      const modal = document.createElement('div');
+      modal.id = 'finance-tx-modal';
+      modal.className = 'fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4';
+      modal.innerHTML = `
+        <form id="finance-tx-form" class="w-full max-w-sm border border-[#48d1e8] bg-[#061319] shadow-[0_0_40px_rgba(72,209,232,0.3)] chamfer-md flex flex-col hud-enter" autocomplete="off">
+          <div class="flex items-center justify-between px-5 py-3 border-b border-[#1b525e] bg-[#0a212b]">
+            <div>
+              <div class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8]">SUBNET_TREASURY // ${isDeposit ? 'DEPOSIT' : 'WITHDRAW'}</div>
+              <h3 class="font-hud font-bold text-lg tracking-wider text-[#7df9ff]">${isDeposit ? 'DEPOSIT EDDIES' : 'WITHDRAW EDDIES'}</h3>
+            </div>
+            <button id="close-finance-tx-btn" type="button" class="font-mono-tech text-xs px-2.5 py-1 border border-[#2a7585] text-[#7df9ff] hover:border-[#ff4d5a] hover:text-[#ff6b76]">[X]</button>
+          </div>
+          <div class="p-5 flex flex-col gap-3">
+            <label for="finance-tx-amount-input" class="font-mono-tech text-[11px] tracking-widest text-[#48d1e8] uppercase">AMOUNT (€$)</label>
+            <input id="finance-tx-amount-input" type="number" min="0.01" step="0.01" required placeholder="0.00" class="w-full bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-sm text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+            <div id="finance-tx-status" class="font-mono-tech text-[10px] tracking-widest text-[#ff6b76] min-h-4 uppercase"></div>
+          </div>
+          <div class="flex items-center justify-end gap-2 px-5 py-3 border-t border-[#1b525e] bg-[#071820]">
+            <button id="cancel-finance-tx-btn" type="button" class="font-mono-tech text-xs px-4 py-1.5 border border-[#226675] text-[#48d1e8] hover:text-white uppercase tracking-wider">CANCEL</button>
+            <button type="submit" class="cp-btn text-xs py-1.5 px-5 uppercase tracking-wider">${isDeposit ? 'DEPOSIT' : 'WITHDRAW'}</button>
+          </div>
+        </form>`;
+
+      document.body.appendChild(modal);
+      const closeModal = () => modal.remove();
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      modal.querySelector('#close-finance-tx-btn')?.addEventListener('click', closeModal);
+      modal.querySelector('#cancel-finance-tx-btn')?.addEventListener('click', closeModal);
+
+      const inputEl = modal.querySelector('#finance-tx-amount-input');
+      const statusEl = modal.querySelector('#finance-tx-status');
+      inputEl?.focus();
+
+      modal.querySelector('#finance-tx-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const amt = Number(inputEl?.value);
+        if (!Number.isFinite(amt) || amt <= 0) {
+          if (statusEl) statusEl.textContent = 'ENTER A VALID AMOUNT';
+          return;
+        }
+        if (!isDeposit && amt > financeBalance) {
+          if (statusEl) statusEl.textContent = 'INSUFFICIENT BALANCE';
+          return;
+        }
+        financeBalance = isDeposit ? financeBalance + amt : financeBalance - amt;
+        const txEntry = {
+          id: `ftx-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          user: currentUser || 'OPERATIVE',
+          type: isDeposit ? 'DEPOSIT' : 'WITHDRAW',
+          amount: amt,
+          createdAt: Date.now()
+        };
+        financeTransactions = [txEntry, ...financeTransactions];
+        renderFinanceBalance();
+        renderFinanceTransactions();
+        closeModal();
+        if (db) {
+          await writeCloudDoc(doc(db, 'site_settings', 'finance').parent, 'finance', { balance: financeBalance, transactions: financeTransactions, updatedAt: Date.now() }, 'Save finance balance', true);
+        }
+      });
+    }
+
+    bindClick(financeNavBtn, () => {
+      activeTab = 'FINANCE';
+      navModules.forEach((b) => b.classList.toggle('active', b === financeNavBtn));
+      if (activeSectorLabel) activeSectorLabel.textContent = 'SECTOR_01 // FINANCE';
+      const canManage = canManageFinance();
+      if (financeDepositBtn) financeDepositBtn.classList.toggle('hidden', !canManage);
+      if (financeWithdrawBtn) financeWithdrawBtn.classList.toggle('hidden', !canManage);
+      renderFinanceBalance();
+      renderFinanceTransactions();
       renderWorkspace();
     });
-
-    if (adminUiColorInput && adminUiColorHex) adminUiColorInput.addEventListener('input', () => { adminUiColorHex.textContent = adminUiColorInput.value.toUpperCase(); });
-    if (adminFillOpacityInput && adminFillOpacityVal) adminFillOpacityInput.addEventListener('input', () => { adminFillOpacityVal.textContent = `${adminFillOpacityInput.value}%`; });
-    if (adminOutlineOpacityInput && adminOutlineOpacityVal) adminOutlineOpacityInput.addEventListener('input', () => { adminOutlineOpacityVal.textContent = `${adminOutlineOpacityInput.value}%`; });
-    bindClick(adminResetColorBtn, () => { if (adminUiColorInput) adminUiColorInput.value = '#48d1e8'; if (adminUiColorHex) adminUiColorHex.textContent = '#48D1E8'; });
-
-    async function updateSiteSettingsPartial(patch, statusText) {
-      const nextSettings = { ...globalSiteSettings, ...patch };
-      applyGlobalSiteSettings(nextSettings);
-      if (adminSettingsStatus) adminSettingsStatus.textContent = statusText;
-      if (siteSettingsDocRef) await setDoc(siteSettingsDocRef, nextSettings, { merge: true });
-    }
-
-    bindClick(adminSubmitBgBtn, () => void updateSiteSettingsPartial({ backgroundUrl: adminBgUrlInput ? adminBgUrlInput.value.trim() : '' }, 'BACKGROUND UPDATED'));
-    bindClick(adminRemoveBgBtn, () => { if (adminBgUrlInput) adminBgUrlInput.value = ''; void updateSiteSettingsPartial({ backgroundUrl: '' }, 'BACKGROUND REMOVED'); });
-    if (adminSettingsForm) {
-      adminSettingsForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (!isAdminAccount()) return;
-        void updateSiteSettingsPartial({
-          backgroundUrl: adminBgUrlInput ? adminBgUrlInput.value.trim() : '',
-          uiAccentColor: adminUiColorInput ? adminUiColorInput.value : '#48d1e8',
-          uiFillOpacity: adminFillOpacityInput ? Number(adminFillOpacityInput.value) : 75,
-          uiOutlineOpacity: adminOutlineOpacityInput ? Number(adminOutlineOpacityInput.value) : 100
-        }, 'SETTINGS SAVED TO SUBNET');
-      });
-    }
-
-    function syncFilesSubtabButtons() {
-      const buttons = [
-        { el: filesSubtabCurrentBtn, tab: 'CURRENT', visible: true },
-        { el: filesSubtabArchiveBtn, tab: 'ARCHIVE', visible: true },
-        { el: filesSubtabProfilesBtn, tab: 'PROFILES', visible: canViewProfilesTab() },
-        { el: filesSubtabAssignmentsBtn, tab: 'ASSIGNMENTS', visible: true },
-        { el: filesSubtabListBtn, tab: 'LIST', visible: true },
-        { el: filesSubtabHiredBtn, tab: 'HIRED', visible: true },
-        { el: filesSubtabLinksBtn, tab: 'LINKS', visible: true },
-        { el: filesSubtabShardsBtn, tab: 'SHARDS', visible: canViewShardsTab() }
-      ];
-      buttons.forEach(({ el, tab, visible }) => {
-        if (!el) return;
-        el.classList.toggle('hidden', !visible);
-        const active = filesSubTab === tab;
-        el.className = `${visible ? '' : 'hidden '}w-full text-left font-mono-tech text-xs px-2.5 py-2 border ${active ? 'border-[#48d1e8] bg-[#123844]/80 text-[#7df9ff]' : 'border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff]'} tracking-wider uppercase transition-all cursor-pointer`;
-      });
-    }
-
-    [
-      [filesSubtabCurrentBtn, 'CURRENT', () => true],
-      [filesSubtabArchiveBtn, 'ARCHIVE', () => true],
-      [filesSubtabProfilesBtn, 'PROFILES', canViewProfilesTab],
-      [filesSubtabAssignmentsBtn, 'ASSIGNMENTS', () => true],
-      [filesSubtabListBtn, 'LIST', () => true],
-      [filesSubtabHiredBtn, 'HIRED', () => true],
-      [filesSubtabLinksBtn, 'LINKS', () => true],
-      [filesSubtabShardsBtn, 'SHARDS', canViewShardsTab]
-    ].forEach(([btn, tabName, canOpen]) => bindClick(btn, () => {
-      if (canOpen()) {
-        filesSubTab = tabName;
-        if (tabName === 'PROFILES') sortMode = 'AFFILIATION';
-        syncSortMenuSelection();
-        renderWorkspace();
+    bindClick(financeDepositBtn, () => { if (canManageFinance()) openFinanceTxModal('DEPOSIT'); });
+    bindClick(financeWithdrawBtn, () => { if (canManageFinance()) openFinanceTxModal('WITHDRAW'); });
+    bindClick(financeClearHistoryBtn, async () => {
+      if (!hasStaffPrivileges()) return;
+      financeTransactions = [];
+      renderFinanceTransactions();
+      if (db) {
+        await writeCloudDoc(doc(db, 'site_settings', 'finance').parent, 'finance', { balance: financeBalance, transactions: [], updatedAt: Date.now() }, 'Clear finance history', true);
       }
-    }));
-
-    function syncSortMenuSelection() {
-      if (!sortEntriesMenu) return;
-      const isProfiles = activeTab === 'FILES' && filesSubTab === 'PROFILES';
-      if (!isProfiles && sortMode === 'AFFILIATION') sortMode = 'DATE_ADDED';
-      sortEntriesMenu.querySelectorAll('[data-sort-mode]').forEach((btn) => {
-        if (btn.dataset.sortMode === 'AFFILIATION') btn.classList.toggle('hidden', !isProfiles);
-        const isSelected = btn.dataset.sortMode === sortMode;
-        btn.classList.toggle('bg-[#123844]/80', isSelected);
-        btn.classList.toggle('text-[#7df9ff]', isSelected);
-        btn.classList.toggle('text-[#48d1e8]', !isSelected);
-      });
-    }
-
-    function sortWorkspaceItems(items, labelGetter, affiliationGetter = null) {
-      const copy = [...items];
-      if (sortMode === 'AFFILIATION' && typeof affiliationGetter === 'function') {
-        copy.sort((a, b) => {
-          const affCmp = String(affiliationGetter(a) || 'NONE').localeCompare(String(affiliationGetter(b) || 'NONE'), undefined, { sensitivity: 'base' });
-          return affCmp !== 0 ? affCmp : String(labelGetter(a) || '').localeCompare(String(labelGetter(b) || ''), undefined, { sensitivity: 'base' });
-        });
-      } else if (sortMode === 'ALPHABETICAL') {
-        copy.sort((a, b) => String(labelGetter(a) || '').localeCompare(String(labelGetter(b) || ''), undefined, { sensitivity: 'base' }));
-      } else {
-        copy.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
-      }
-      return copy;
-    }
-
+    });
     if (sortEntriesBtn && sortEntriesMenu) {
       sortEntriesBtn.addEventListener('click', (e) => { e.stopPropagation(); syncSortMenuSelection(); sortEntriesMenu.classList.toggle('hidden'); });
       sortEntriesMenu.querySelectorAll('[data-sort-mode]').forEach((btn) => {
@@ -3510,33 +3690,43 @@
 
     function renderWorkspace() {
       const queryStr = searchInput ? searchInput.value.trim().toLowerCase() : '';
-      const isFiles = activeTab === 'FILES', isRoster = activeTab === 'ROSTER', isMessages = activeTab === 'MESSAGES', isAdminSettings = activeTab === 'ADMIN_SETTINGS';
+      const isFiles = activeTab === 'FILES', isRoster = activeTab === 'ROSTER', isMessages = activeTab === 'MESSAGES', isFinance = activeTab === 'FINANCE', isAdminSettings = activeTab === 'ADMIN_SETTINGS';
       const isListSubTab = isFiles && filesSubTab === 'LIST', isLinksSubTab = isFiles && filesSubTab === 'LINKS', isAnyListSubTab = isListSubTab || isLinksSubTab;
       const isShardsSubTab = isFiles && filesSubTab === 'SHARDS', isProfilesSubTab = isFiles && filesSubTab === 'PROFILES', isAssignmentsSubTab = isFiles && filesSubTab === 'ASSIGNMENTS', isHiredSubTab = isFiles && filesSubTab === 'HIRED';
       const isArchiveSubTab = isFiles && filesSubTab === 'ARCHIVE', isCurrentSubTab = isFiles && filesSubTab === 'CURRENT';
 
       if (adminSettingsView) adminSettingsView.classList.toggle('hidden', !isAdminSettings);
+      if (financeBoard) financeBoard.classList.toggle('hidden', !isFinance);
       if (messagesBoard) messagesBoard.classList.toggle('hidden', !isMessages);
-      if (gridContainer) gridContainer.classList.toggle('hidden', isMessages || isAdminSettings);
+      if (gridContainer) gridContainer.classList.toggle('hidden', isMessages || isFinance || isAdminSettings);
       if (filesSidebar) filesSidebar.classList.toggle('hidden', !isFiles);
-      if (searchBoxWrap) searchBoxWrap.classList.toggle('hidden', isMessages || isAdminSettings);
+      if (searchBoxWrap) searchBoxWrap.classList.toggle('hidden', isMessages || isFinance || isAdminSettings);
       if (sortDropdownWrap) sortDropdownWrap.classList.toggle('hidden', !isFiles);
-
-      if (addTempMemberBtn) addTempMemberBtn.classList.toggle('hidden', !(isRoster && hasStaffPrivileges()));
-      if (makeDataShardBtn) makeDataShardBtn.classList.toggle('hidden', !((isCurrentSubTab || isShardsSubTab) && canCreateDataShard()));
-      if (generateInformantLinkBtn) generateInformantLinkBtn.classList.toggle('hidden', !isCurrentSubTab);
-      if (newProfileBtn) newProfileBtn.classList.toggle('hidden', !(isProfilesSubTab && canViewProfilesTab()));
-      if (newAssignmentBtn) newAssignmentBtn.classList.toggle('hidden', !(isAssignmentsSubTab && canCreateAssignment()));
-      if (newListBtn) newListBtn.classList.toggle('hidden', !isListSubTab);
-      if (hiredAddPersonBtn) hiredAddPersonBtn.classList.toggle('hidden', !isHiredSubTab);
-      if (newLinkBtn) newLinkBtn.classList.toggle('hidden', !isLinksSubTab);
-      if (newEntryBtn) {
-        newEntryBtn.classList.toggle('hidden', !isCurrentSubTab);
-        newEntryBtn.textContent = '+ New_Entry';
+      if (sortEntriesMenu) {
+        const affiliationBtn = sortEntriesMenu.querySelector('[data-sort-mode="AFFILIATION"]');
+        if (affiliationBtn) affiliationBtn.classList.toggle('hidden', !isProfilesSubTab);
       }
 
       if (isAdminSettings) { if (recordCount) recordCount.textContent = 'SYSTEM CONFIG'; return; }
+      if (isFinance) { if (recordCount) recordCount.textContent = '0 RECORDS'; return; }
       if (isMessages) { renderMessagesView(); return; }
+
+      const staff = hasStaffPrivileges();
+      const canProfiles = canViewProfilesTab();
+      const canShard = canCreateDataShard();
+      const canAssign = canCreateAssignment();
+      const canWriteArchive = !isProspectAccount() && !isHangAroundAccount();
+
+      if (addTempMemberBtn) addTempMemberBtn.classList.toggle('hidden', !(isRoster && staff));
+      if (makeDataShardBtn) makeDataShardBtn.classList.toggle('hidden', !(isCurrentSubTab && canShard));
+      if (generateInformantLinkBtn) generateInformantLinkBtn.classList.toggle('hidden', !isCurrentSubTab);
+      if (newProfileBtn) newProfileBtn.classList.toggle('hidden', !(isProfilesSubTab && canProfiles));
+      if (newAssignmentBtn) newAssignmentBtn.classList.toggle('hidden', !(isAssignmentsSubTab && canAssign));
+      if (newListBtn) newListBtn.classList.toggle('hidden', !(isListSubTab && staff));
+      if (hiredAddPersonBtn) hiredAddPersonBtn.classList.toggle('hidden', !(isHiredSubTab && staff));
+      if (newLinkBtn) newLinkBtn.classList.toggle('hidden', !(isLinksSubTab && staff));
+      if (newEntryBtn) newEntryBtn.classList.toggle('hidden', !(isCurrentSubTab && canWriteArchive));
+
       if (!itemsGrid || !emptyState) return;
 
       const showEmpty = (msg) => { itemsGrid.innerHTML = ''; emptyState.textContent = msg; showEl(emptyState); };
@@ -3547,9 +3737,30 @@
           if (!queryStr) return true;
           return String(m.username || m.name || '').toLowerCase().includes(queryStr) || String(m.role || '').toLowerCase().includes(queryStr);
         });
+
+        // Deduplicate roster entries by normalized name/username (preferring non-temp and more recent records)
+        const dedupedByName = new Map();
+        filteredMembers.forEach((m) => {
+          const upperName = String(m.username || m.name || '').trim().toUpperCase();
+          const key = upperName || `ID:${String(m.id || '')}`;
+          const existing = dedupedByName.get(key);
+          if (!existing) {
+            dedupedByName.set(key, m);
+            return;
+          }
+          const existingIsTemp = Boolean(existing.isTempMember || String(existing.id || '').startsWith('temp-'));
+          const nextIsTemp = Boolean(m.isTempMember || String(m.id || '').startsWith('temp-'));
+          const existingTs = Number(existing.updatedAt || existing.createdAt || 0);
+          const nextTs = Number(m.updatedAt || m.createdAt || 0);
+          if ((existingIsTemp && !nextIsTemp) || (existingIsTemp === nextIsTemp && nextTs >= existingTs)) {
+            dedupedByName.set(key, m);
+          }
+        });
+        const uniqueFilteredMembers = Array.from(dedupedByName.values());
+
         const groups = { LEAD: [], LIEUTENANT: [], OPERATIVE: [], PROSPECT: [], HANG_AROUND: [] };
 
-        filteredMembers.forEach((m) => {
+        uniqueFilteredMembers.forEach((m) => {
           const upperName = String(m.username || m.name || '').toUpperCase();
           const matchedAcc = approvedAccounts.find((a) => String(a.username || '').toUpperCase() === upperName);
           const isLead = Boolean(m.isModerator || m.isLeadership || (matchedAcc && (matchedAcc.isModerator || matchedAcc.isLeadership)));
@@ -4201,7 +4412,7 @@
       hideEl(accountModal);
     }
 
-    bindClick(accountBtn, openAccountModal);
+    bindClick(accountBtn, () => { closeUserMenuDropdown(); openAccountModal(); });
     bindClick(closeAccountBtn, closeAccountModal);
     bindClick(cancelAccountBtn, closeAccountModal);
     bindModalClose(accountModal, closeAccountModal);
@@ -4259,10 +4470,37 @@
       renderWorkspace();
     }));
 
+    const filesSubtabConfigs = [
+      ['CURRENT', filesSubtabCurrentBtn],
+      ['ARCHIVE', filesSubtabArchiveBtn],
+      ['PROFILES', filesSubtabProfilesBtn],
+      ['ASSIGNMENTS', filesSubtabAssignmentsBtn],
+      ['LIST', filesSubtabListBtn],
+      ['HIRED', filesSubtabHiredBtn],
+      ['LINKS', filesSubtabLinksBtn],
+      ['SHARDS', filesSubtabShardsBtn]
+    ];
+
+    filesSubtabConfigs.forEach(([subTabKey, btn]) => {
+      bindClick(btn, () => {
+        activeTab = 'FILES';
+        filesSubTab = subTabKey;
+        sortMode = subTabKey === 'PROFILES' ? 'AFFILIATION' : 'DATE_ADDED';
+        syncSortMenuSelection();
+        navModules.forEach((b) => b.classList.toggle('active', b.dataset.tab === 'FILES'));
+        if (activeSectorLabel) activeSectorLabel.textContent = `SECTOR_01 // FILES_${subTabKey}`;
+        syncFilesSubtabButtons();
+        renderWorkspace();
+      });
+    });
+
     if (searchInput) searchInput.addEventListener('input', () => { if (searchDebounceTimer) clearTimeout(searchDebounceTimer); searchDebounceTimer = setTimeout(renderWorkspace, 120); });
 
     bindClick(openRegisterLink, () => { hideEl(loginForm); showEl(registerForm); setStatusMessage(loginStatus, '', false); setStatusMessage(registerStatus, '', false); });
     bindClick(backToLoginLink, () => { hideEl(registerForm); showEl(loginForm); setStatusMessage(registerStatus, '', false); });
+    bindClick(meetingsNavBtn, () => {
+      window.open('https://rabbitholemalice.github.io/Schedular/', '_blank', 'noopener,noreferrer');
+    });
 
     if (registerForm) {
       registerForm.addEventListener('submit', async (e) => {
@@ -4319,11 +4557,27 @@
     if (siteSettingsDocRef && !globalSettingsUnsubscriber) {
       globalSettingsUnsubscriber = onSnapshot(siteSettingsDocRef, (docSnap) => { if (docSnap.exists()) applyGlobalSiteSettings(docSnap.data()); });
     }
+    if (db) {
+      onSnapshot(doc(db, 'site_settings', 'finance'), (docSnap) => {
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          if (typeof data?.balance === 'number') {
+            financeBalance = data.balance;
+            renderFinanceBalance();
+          }
+          if (Array.isArray(data?.transactions)) {
+            financeTransactions = data.transactions;
+            renderFinanceTransactions();
+          }
+        }
+      });
+    }
 
     void loadTemporaryShardFromUrlIfPresent();
 
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
+      if (userMenuDropdown && !userMenuDropdown.classList.contains('hidden')) { closeUserMenuDropdown(); return; }
       const escMap = [
         [lightboxModal, closeLightbox], [requestReaderModal, closeRequestReaderModal], [datashardUnlockModal, closeDatashardUnlockModal],
         [datashardResultModal, () => hideEl(datashardResultModal)], [makeDataShardModal, closeMakeDataShardModal], [tempMemberModal, closeTempMemberModal],
