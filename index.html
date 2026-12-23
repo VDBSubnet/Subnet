@@ -68,7 +68,6 @@
     .nav-module:hover .icon-bracket span { border-color: var(--cyan-bright); }
     .nav-module.active { border-color: var(--cyan-bright); background: linear-gradient(180deg, rgba(20, 62, 74, 0.65) 0%, rgba(8, 24, 30, 0.92) 100%); box-shadow: 0 0 18px rgba(72, 209, 232, 0.22), inset 0 0 14px rgba(72, 209, 232, 0.12); }
 
-    /* Darkening overlay for unimplemented secondary modules */
     .nav-module-disabled { position: relative; overflow: hidden; opacity: 0.78; filter: saturate(0.72) brightness(0.88); }
     .nav-module-disabled::after { content: ''; position: absolute; inset: 0; background: rgba(2, 6, 9, 0.28); pointer-events: none; z-index: 2; }
     .nav-module-disabled:hover { border-color: var(--border-dim); background: rgba(6, 16, 20, 0.72); box-shadow: none; }
@@ -194,7 +193,7 @@
 
       <!-- Secondary Header: compact DAEMONS and AI navigation row -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mt-2 w-full">
-        <a href="https://rabbitholemalice.github.io/Raising-Hell/" target="_blank" rel="noopener noreferrer" title="Daemons" aria-label="Daemons" class="nav-module text-left !py-1 !px-3 !gap-2 w-full justify-center no-underline">
+        <a id="daemons-nav-btn" href="https://rabbitholemalice.github.io/Raising-Hell/" target="_blank" rel="noopener noreferrer" title="Daemons" aria-label="Daemons" class="nav-module text-left !py-1 !px-3 !gap-2 w-full justify-center no-underline">
           <svg class="w-4 h-4 text-[#48d1e8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="12" cy="6" rx="7" ry="3" fill="rgba(72,209,232,0.16)" /><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" /><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" /></svg>
           <div class="font-hud font-bold text-sm tracking-[0.14em] text-[#7df9ff] leading-none">DAEMONS</div>
         </a>
@@ -236,7 +235,7 @@
             <div id="cloud-sync-badge" class="text-[#397c8a]">CLOUD // SYNCING</div>
           </div>
           <div id="user-menu-wrap" class="relative">
-            <button id="user-menu-btn" type="button" title="User Menu" aria-label="User Menu" aria-expanded="false" class="font-mono-tech text-[10px] px-2 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-colors flex items-center justify-center cursor-pointer"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg></button>
+            <button id="user-menu-btn" type="button" title="User Menu" aria-label="User Menu" aria-expanded="false" class="relative font-mono-tech text-[10px] px-2 py-1 border border-[#2b7b8c] bg-[#0c2933]/80 text-[#7df9ff] hover:border-[#7df9ff] hover:bg-[#164959] transition-colors flex items-center justify-center cursor-pointer"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg><span id="user-menu-notif-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#ff4d5a] border border-[#040c10] shadow-[0_0_8px_#ff4d5a] pointer-events-none"></span></button>
             <div id="user-menu-dropdown" class="hidden absolute right-0 top-full mt-1.5 w-52 border border-[#48d1e8] bg-[#061319] shadow-[0_0_24px_rgba(72,209,232,0.28)] z-40 flex flex-col divide-y divide-[#143d47]">
               <button id="account-btn" type="button" title="Account Information" class="w-full text-left font-mono-tech text-[10px] px-3.5 py-2.5 bg-[#040c10] text-[#7df9ff] hover:bg-[#123844]/80 hover:text-white transition-colors tracking-widest uppercase cursor-pointer">ACCOUNT</button>
               <button id="make-request-btn" type="button" title="Submit a Request to Staff" class="hidden w-full text-left font-mono-tech text-[10px] px-3.5 py-2.5 bg-[#040c10] text-[#7df9ff] hover:bg-[#123844]/80 hover:text-white transition-colors tracking-widest uppercase cursor-pointer">MAKE REQUEST</button>
@@ -318,6 +317,7 @@
             <div class="flex items-center gap-2 px-4 py-2 border-b border-[#143d47] bg-[#061218]/90">
               <button id="msg-mode-private-btn" type="button" class="font-mono-tech text-xs px-3 py-1 border border-[#48d1e8] bg-[#123844]/80 text-[#7df9ff] tracking-widest uppercase transition-all">PRIVATE MESSAGES</button>
               <button id="msg-mode-public-btn" type="button" class="font-mono-tech text-xs px-3 py-1 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-widest uppercase transition-all">PUBLIC CHAT</button>
+              <button id="msg-mode-leadership-btn" type="button" class="hidden font-mono-tech text-xs px-3 py-1 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-widest uppercase transition-all">LEADERSHIP CHAT</button>
             </div>
             <div id="private-messages-view" class="flex-1 overflow-y-auto cp-scroll p-3 sm:p-4 flex flex-col gap-3">
               <div class="flex items-center justify-between gap-2 border-b border-[#143d47] pb-2">
@@ -334,6 +334,14 @@
               <div id="public-chat-list" class="flex-1 overflow-y-auto cp-scroll flex flex-col gap-2 pr-1"></div>
               <form id="public-chat-form" class="flex items-center gap-2 pt-2 border-t border-[#143d47]">
                 <input id="public-chat-input" type="text" required placeholder="BROADCAST MESSAGE TO ALL MEMBERS..." class="flex-1 bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
+                <button type="submit" class="cp-btn text-xs py-2 px-4 shrink-0">SEND</button>
+              </form>
+            </div>
+            <div id="leadership-chat-view" class="hidden flex-1 flex flex-col overflow-hidden p-3 sm:p-4 gap-3">
+              <div class="font-mono-tech text-[10px] tracking-[0.2em] text-[#48d1e8] border-b border-[#143d47] pb-1.5">LEADERSHIP_COMMS // STAFF_CHANNEL</div>
+              <div id="leadership-chat-list" class="flex-1 overflow-y-auto cp-scroll flex flex-col gap-2 pr-1"></div>
+              <form id="leadership-chat-form" class="flex items-center gap-2 pt-2 border-t border-[#143d47]">
+                <input id="leadership-chat-input" type="text" required placeholder="TRANSMIT MESSAGE TO LEADERSHIP..." class="flex-1 bg-[#040c10] border border-[#236978] px-3 py-2 font-mono-tech text-xs text-[#7df9ff] outline-none focus:border-[#48d1e8]" />
                 <button type="submit" class="cp-btn text-xs py-2 px-4 shrink-0">SEND</button>
               </form>
             </div>
@@ -958,7 +966,7 @@
     };
 
     let db = null, shardsCollection = null, profilesCollection = null, listsCollection = null, rosterCollection = null;
-    let accountRequestsCollection = null, approvedAccountsCollection = null, privateMessagesCollection = null, publicChatCollection = null;
+    let accountRequestsCollection = null, approvedAccountsCollection = null, privateMessagesCollection = null, publicChatCollection = null, leadershipChatCollection = null;
     let userRequestsCollection = null, userNotificationsCollection = null, loggedLoginIpsCollection = null, tempShardsCollection = null, activeSessionsCollection = null, siteSettingsDocRef = null;
 
     try {
@@ -972,6 +980,7 @@
       approvedAccountsCollection = collection(db, "approved_accounts");
       privateMessagesCollection = collection(db, "private_messages");
       publicChatCollection = collection(db, "public_chat_messages");
+      leadershipChatCollection = collection(db, "leadership_chat_messages");
       userRequestsCollection = collection(db, "user_requests");
       userNotificationsCollection = collection(db, "user_notifications");
       loggedLoginIpsCollection = collection(db, "logged_login_ips");
@@ -1033,7 +1042,7 @@
     drawStaticBackdrop();
 
     let records = [], profiles = [], assignments = [], archiveLists = [], standaloneLinks = [], hiredPeople = [], rosterMembers = [];
-    let accountRequests = [], approvedAccounts = [], privateMessages = [], publicChatMessages = [], userRequests = [], userNotifications = [], activeSessions = [], loggedLoginIps = [];
+    let accountRequests = [], approvedAccounts = [], privateMessages = [], publicChatMessages = [], leadershipChatMessages = [], userRequests = [], userNotifications = [], activeSessions = [], loggedLoginIps = [];
     let currentSessionId = null, currentUserIp = '', sessionHeartbeatIntervalId = null, sessionPruneIntervalId = null, hasCheckedLoginIpThisSession = false;
     const ACTIVE_SESSION_TTL_MS = 45 * 1000, SESSION_HEARTBEAT_MS = 15 * 1000;
     const deletedMemberIdsInFlight = new Set();
@@ -1079,6 +1088,35 @@
 
     function isAdminAccount(username = currentUser) { return String(username || '').trim().toUpperCase() === 'ADMIN'; }
     function hasStaffPrivileges() { return isAdminAccount() || ['MODERATOR', 'LEADERSHIP', 'LIEUTENANT', 'SECRET_MODERATOR'].includes(String(currentRoleType || '').trim().toUpperCase()); }
+    function canAccessLeadershipChat() {
+      if (isAdminAccount()) return true;
+      const role = String(currentRoleType || '').trim().toUpperCase();
+      if (role === 'HANG_AROUND' || role === 'PROSPECT' || role === 'INITIATE' || role === 'OPERATIVE' || role === 'MEMBER') return false;
+      if (['MODERATOR', 'LEADERSHIP', 'LIEUTENANT', 'SECRET_MODERATOR'].includes(role)) return true;
+
+      const acc = findCurrentUserAccountRecord();
+      const member = findCurrentUserRosterMember();
+      if (acc?.isHangAround || member?.isHangAround || String(acc?.accountType || '').toUpperCase() === 'HANG_AROUND' || String(member?.accountType || '').toUpperCase() === 'HANG_AROUND') {
+        return false;
+      }
+      return Boolean(
+        acc?.isModerator || acc?.isLeadership || acc?.isLieutenant || acc?.isSecretModerator ||
+        member?.isModerator || member?.isLeadership || member?.isLieutenant || member?.isSecretModerator
+      );
+    }
+
+    function syncLeadershipChatAccess() {
+      const canLeadership = canAccessLeadershipChat();
+      if (msgModeLeadershipBtn) {
+        msgModeLeadershipBtn.classList.toggle('hidden', !canLeadership);
+        msgModeLeadershipBtn.style.display = canLeadership ? '' : 'none';
+      }
+      if (!canLeadership) {
+        leadershipChatMessages = [];
+        if (messageSubTab === 'LEADERSHIP') messageSubTab = 'PRIVATE';
+      }
+      return canLeadership;
+    }
     function isProspectAccount() { return !isAdminAccount() && !hasStaffPrivileges() && ['PROSPECT', 'INITIATE'].includes(String(currentRoleType || '').trim().toUpperCase()); }
     function isHangAroundAccount() { return !isAdminAccount() && !hasStaffPrivileges() && !isProspectAccount() && ['HANG_AROUND'].includes(String(currentRoleType || '').trim().toUpperCase()); }
     function canArchiveEntries() { return !isProspectAccount() && !isHangAroundAccount(); }
@@ -1130,7 +1168,6 @@
     function hideEl(el) { if (el) el.classList.add('hidden'); }
     function showEl(el) { if (el) el.classList.remove('hidden'); }
 
-    // Normalize attached shard images (supports images array or legacy single image field)
     function getShardImages(shard) {
       if (!shard || typeof shard !== 'object') return [];
       const urls = [];
@@ -1205,6 +1242,7 @@
     }
 
     const meetingsNavBtn = byId('meetings-nav-btn');
+    const daemonsNavBtn = byId('daemons-nav-btn');
     const informantLinkScreen = byId('informant-link-screen'), tempShardScreen = byId('temp-shard-screen'), tempShardTitle = byId('temp-shard-title');
     const tempShardAuthor = byId('temp-shard-author'), tempShardBody = byId('temp-shard-body'), tempShardCopyLinkBtn = byId('temp-shard-copy-link-btn'), tempShardCopyStatus = byId('temp-shard-copy-status');
     const informantLinkModal = byId('informant-link-modal'), closeInformantLinkBtn = byId('close-informant-link-btn'), doneInformantLinkBtn = byId('done-informant-link-btn');
@@ -1218,7 +1256,7 @@
     const accountBtn = byId('account-btn'), accountModal = byId('account-modal'), accountForm = byId('account-form'), closeAccountBtn = byId('close-account-btn'), cancelAccountBtn = byId('cancel-account-btn');
     const accountCurrentName = byId('account-current-name'), accountClearanceBadge = byId('account-clearance-badge'), accountUsernameInput = byId('account-username-input'), accountPasswordInput = byId('account-password-input');
     const unlockAccountUsernameBtn = byId('unlock-account-username-btn'), unlockAccountPasswordBtn = byId('unlock-account-password-btn'), accountRoleInput = byId('account-role-input'), accountStatus = byId('account-status');
-    const userMenuWrap = byId('user-menu-wrap'), userMenuBtn = byId('user-menu-btn'), userMenuDropdown = byId('user-menu-dropdown');
+    const userMenuWrap = byId('user-menu-wrap'), userMenuBtn = byId('user-menu-btn'), userMenuDropdown = byId('user-menu-dropdown'), userMenuNotifDot = byId('user-menu-notif-dot');
     const userIconBtn = byId('user-icon-btn'), activeUsersModal = byId('active-users-modal'), closeActiveUsersBtn = byId('close-active-users-btn'), doneActiveUsersBtn = byId('done-active-users-btn');
     const activeUsersCount = byId('active-users-count'), activeUsersList = byId('active-users-list'), logoutBtn = byId('logout-btn');
     const adminSettingsBtn = byId('admin-settings-btn'), adminSettingsView = byId('admin-settings-view'), adminSettingsForm = byId('admin-settings-form');
@@ -1235,13 +1273,14 @@
     const manageAccountRequestModal = byId('manage-account-request-modal'), closeManageAccountReqBtn = byId('close-manage-account-req-btn'), manageAccountReqName = byId('manage-account-req-name'), manageAccountReqRole = byId('manage-account-req-role');
     const acceptHangAroundReqBtn = byId('accept-hang-around-req-btn'), acceptProspectReqBtn = byId('accept-prospect-req-btn'), acceptMemberReqBtn = byId('accept-member-req-btn'), denyAccountReqBtn = byId('deny-account-req-btn');
     const notificationsBtn = byId('notifications-btn'), notificationsBadge = byId('notifications-badge'), notificationsModal = byId('notifications-modal'), closeNotificationsBtn = byId('close-notifications-btn'), notificationsList = byId('notifications-list');
-    const messagesBoard = byId('messages-board'), msgModePrivateBtn = byId('msg-mode-private-btn'), msgModePublicBtn = byId('msg-mode-public-btn'), privateMessagesView = byId('private-messages-view'), publicChatView = byId('public-chat-view');
+    const messagesBoard = byId('messages-board'), msgModePrivateBtn = byId('msg-mode-private-btn'), msgModePublicBtn = byId('msg-mode-public-btn'), msgModeLeadershipBtn = byId('msg-mode-leadership-btn'), privateMessagesView = byId('private-messages-view'), publicChatView = byId('public-chat-view'), leadershipChatView = byId('leadership-chat-view');
     const openSendPmBtn = byId('open-send-pm-btn'), pmStatus = byId('pm-status'), privateMessagesList = byId('private-messages-list'), sendPmModal = byId('send-pm-modal'), closeSendPmBtn = byId('close-send-pm-btn'), cancelSendPmBtn = byId('cancel-send-pm-btn'), privateMessageForm = byId('private-message-form');
     const pmRecipientPickerToggle = byId('pm-recipient-picker-toggle'), pmRecipientPickerLabel = byId('pm-recipient-picker-label'), pmSelectedCount = byId('pm-selected-count'), pmSelectedChips = byId('pm-selected-chips'), pmRecipientDropdown = byId('pm-recipient-dropdown');
     const pmSubjectInput = byId('pm-subject-input'), pmBodyInput = byId('pm-body-input'), pmReaderModal = byId('pm-reader-modal'), closePmReaderBtn = byId('close-pm-reader-btn'), pmReaderSubject = byId('pm-reader-subject'), pmReaderFrom = byId('pm-reader-from'), pmReaderTo = byId('pm-reader-to'), pmReaderThread = byId('pm-reader-thread');
     const pmReaderReplyBtn = byId('pm-reader-reply-btn'), pmReplyForm = byId('pm-reply-form'), pmReplyInput = byId('pm-reply-input'), cancelPmReplyBtn = byId('cancel-pm-reply-btn'), pmReaderDeleteBtn = byId('pm-reader-delete-btn');
     const publicChatList = byId('public-chat-list'), publicChatForm = byId('public-chat-form'), publicChatInput = byId('public-chat-input');
-    const gridContainer = byId('grid-container'), filesSidebar = byId('files-sidebar'), filesSubtabCurrentBtn = byId('files-subtab-current-btn'), filesSubtabArchiveBtn = byId('files-subtab-archive-btn'), filesSubtabProfilesBtn = byId('files-subtab-profiles-btn'), filesSubtabAssignmentsBtn = byId('files-subtab-assignments-btn'), filesSubtabListBtn = byId('files-subtab-list-btn'), filesSubtabHiredBtn = byId('files-subtab-hired-btn'), filesSubtabLinksBtn = byId('files-subtab-links-btn'), filesSubtabShardsBtn = byId('files-subtab-shards-btn');
+    const leadershipChatList = byId('leadership-chat-list'), leadershipChatForm = byId('leadership-chat-form'), leadershipChatInput = byId('leadership-chat-input');
+    const workspaceToolbar = byId('workspace-toolbar'), gridContainer = byId('grid-container'), filesSidebar = byId('files-sidebar'), filesSubtabCurrentBtn = byId('files-subtab-current-btn'), filesSubtabArchiveBtn = byId('files-subtab-archive-btn'), filesSubtabProfilesBtn = byId('files-subtab-profiles-btn'), filesSubtabAssignmentsBtn = byId('files-subtab-assignments-btn'), filesSubtabListBtn = byId('files-subtab-list-btn'), filesSubtabHiredBtn = byId('files-subtab-hired-btn'), filesSubtabLinksBtn = byId('files-subtab-links-btn'), filesSubtabShardsBtn = byId('files-subtab-shards-btn');
     const sortDropdownWrap = byId('sort-dropdown-wrap'), sortEntriesBtn = byId('sort-entries-btn'), sortEntriesMenu = byId('sort-entries-menu');
     const searchBoxWrap = byId('search-box-wrap'), itemsGrid = byId('items-grid'), emptyState = byId('empty-state'), searchInput = byId('search-input'), recordCount = byId('record-count');
     const addTempMemberBtn = byId('add-temp-member-btn'), makeDataShardBtn = byId('make-data-shard-btn'), generateInformantLinkBtn = byId('generate-informant-link-btn'), newProfileBtn = byId('new-profile-btn'), newAssignmentBtn = byId('new-assignment-btn'), newListBtn = byId('new-list-btn'), hiredAddPersonBtn = byId('hired-add-person-btn'), newLinkBtn = byId('new-link-btn'), newEntryBtn = byId('new-entry-btn');
@@ -1368,7 +1407,6 @@
       if (dataShardTitleInput) dataShardTitleInput.focus();
     }
 
-    // Renders the currently bundled records in the Make Data Shard modal
     function renderDraftDataShardSelected() {
       if (dataShardSelectedCount) {
         dataShardSelectedCount.textContent = String(draftDataShardItems.length);
@@ -1481,10 +1519,17 @@
       if (datashardResultModal) {
         if (datashardResultHeading) datashardResultHeading.textContent = newShardRecord.title;
         if (datashardGeneratedPasswordWrap && datashardGeneratedPassword) {
-          if (password) { datashardGeneratedPassword.textContent = password; showEl(datashardGeneratedPasswordWrap); }
-          else { datashardGeneratedPassword.textContent = ''; hideEl(datashardGeneratedPasswordWrap); }
+          if (password) {
+            datashardGeneratedPassword.textContent = password;
+            showEl(datashardGeneratedPasswordWrap);
+          } else {
+            hideEl(datashardGeneratedPasswordWrap);
+          }
         }
-        if (datashardTempLinkWrap && datashardTempLinkInput) { datashardTempLinkInput.value = shareUrl; showEl(datashardTempLinkWrap); }
+        if (datashardTempLinkWrap && datashardTempLinkInput) {
+          datashardTempLinkInput.value = shareUrl;
+          showEl(datashardTempLinkWrap);
+        }
         activeTempShardRecord = tempRecord;
         activeTempShardUrl = shareUrl;
         showEl(datashardResultModal);
@@ -3014,9 +3059,17 @@
       }
     }
 
-    async function sendStatusNotification(recipientRaw, requestTitle, status) {
+    async function sendStatusNotification(recipientRaw, requestTitle, status, pmThreadId = '') {
       if (!recipientRaw) return;
-      const notif = { id: `notif-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, recipient: String(recipientRaw).trim().toUpperCase(), requestTitle: requestTitle || 'REQUEST', status, actor: currentUser, createdAt: Date.now() };
+      const notif = {
+        id: `notif-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        recipient: String(recipientRaw).trim().toUpperCase(),
+        requestTitle: requestTitle || 'REQUEST',
+        status,
+        actor: currentUser,
+        pmThreadId: pmThreadId ? String(pmThreadId) : '',
+        createdAt: Date.now()
+      };
       userNotifications = [notif, ...userNotifications];
       updateNotificationsBadge();
       await saveUserNotificationToCloud(notif);
@@ -3196,7 +3249,49 @@
         }
         return true;
       }).length;
-      if (count > 0) { notificationsBadge.textContent = String(count); showEl(notificationsBadge); } else { hideEl(notificationsBadge); }
+      if (count > 0) {
+        notificationsBadge.textContent = String(count);
+        showEl(notificationsBadge);
+        showEl(userMenuNotifDot);
+      } else {
+        hideEl(notificationsBadge);
+        hideEl(userMenuNotifDot);
+      }
+    }
+
+    function isMessageNotification(notif) {
+      if (!notif) return false;
+      if (notif.pmThreadId) return true;
+      const titleKey = String(notif.requestTitle || '').trim().toUpperCase();
+      return titleKey.startsWith('NEW MESSAGE //') || titleKey.startsWith('NEW REPLY //');
+    }
+
+    function findPmThreadForNotification(notif) {
+      if (!notif) return null;
+      if (notif.pmThreadId) {
+        const byId = privateMessages.find((m) => String(m.id) === String(notif.pmThreadId));
+        if (byId) return byId;
+      }
+      const titleKey = String(notif.requestTitle || '').trim().toUpperCase();
+      const subjectMatch = titleKey.replace(/^(NEW MESSAGE \/\/|NEW REPLY \/\/)\s*/, '').trim();
+      const actorKey = String(notif.actor || '').trim().toUpperCase();
+      const candidates = privateMessages.filter((m) => isUserInPmThread(m));
+      if (subjectMatch) {
+        const exact = candidates.find((m) => String(m.subject || '').trim().toUpperCase() === subjectMatch && (!actorKey || String(m.sender || '').trim().toUpperCase() === actorKey || (Array.isArray(m.thread) && m.thread.some((t) => String(t.sender || '').trim().toUpperCase() === actorKey))));
+        if (exact) return exact;
+        const bySubj = candidates.find((m) => String(m.subject || '').trim().toUpperCase() === subjectMatch);
+        if (bySubj) return bySubj;
+      }
+      return candidates.sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0))[0] || null;
+    }
+
+    async function dismissNotificationsByIds(ids) {
+      const cleanIds = Array.from(new Set((ids || []).map((id) => String(id || '').trim()).filter(Boolean)));
+      if (cleanIds.length === 0) return;
+      cleanIds.forEach((id) => dismissedNotificationKeys.add(id));
+      userNotifications = userNotifications.filter((item) => !cleanIds.includes(String(item.id)));
+      updateNotificationsBadge();
+      await Promise.all(cleanIds.map((id) => deleteUserNotificationFromCloud(id)));
     }
 
     function renderNotificationsModal() {
@@ -3222,8 +3317,9 @@
         const titleText = maskIpsInNotificationText(n.requestTitle || 'SYSTEM ALERT');
         const statusText = maskIpsInNotificationText(n.status || '');
         const actorText = n.actor ? `LOGGED BY // ${escapeHtml(n.actor)}` : '';
+        const isMsgNotif = isMessageNotification(n);
         return `
-          <div class="p-3 border border-[#1d5663] bg-[#040c10] flex items-center justify-between gap-3">
+          <div data-notif-card-id="${escapeHtml(n.id)}" class="p-3 border border-[#1d5663] ${isMsgNotif ? 'hover:border-[#48d1e8] cursor-pointer' : ''} bg-[#040c10] flex items-center justify-between gap-3 transition-colors">
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(titleText)}</span>
@@ -3236,7 +3332,8 @@
       }).join('');
 
       notificationsList.querySelectorAll('[data-dismiss-notif-id]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
+        btn.addEventListener('click', async (e) => {
+          e.stopPropagation();
           const id = String(btn.dataset.dismissNotifId || '');
           if (!id) return;
           const targetNotif = userNotifications.find((item) => String(item.id) === id);
@@ -3247,11 +3344,25 @@
                 .filter((item) => isSameUserIdentity(item.recipient) && getIpNotificationSignature(item) === targetSig)
                 .map((item) => String(item.id))
             : [id];
-          matchingIds.forEach((mId) => dismissedNotificationKeys.add(mId));
-          userNotifications = userNotifications.filter((item) => !matchingIds.includes(String(item.id)));
-          updateNotificationsBadge();
+          await dismissNotificationsByIds(matchingIds);
           renderNotificationsModal();
-          await Promise.all(matchingIds.map((mId) => deleteUserNotificationFromCloud(mId)));
+        });
+      });
+
+      notificationsList.querySelectorAll('[data-notif-card-id]').forEach((card) => {
+        card.addEventListener('click', async () => {
+          const id = String(card.dataset.notifCardId || '');
+          const targetNotif = userNotifications.find((item) => String(item.id) === id);
+          if (!targetNotif || !isMessageNotification(targetNotif)) return;
+          const matchedThread = findPmThreadForNotification(targetNotif);
+          await dismissNotificationsByIds([id]);
+          hideEl(notificationsModal);
+          activeTab = 'MESSAGES';
+          messageSubTab = 'PRIVATE';
+          navModules.forEach((b) => b.classList.toggle('active', b.dataset.tab === 'MESSAGES'));
+          if (activeSectorLabel) activeSectorLabel.textContent = 'SECTOR_01 // MESSAGES';
+          renderWorkspace();
+          if (matchedThread) openPmReaderModal(matchedThread);
         });
       });
     }
@@ -3421,6 +3532,11 @@
         privateMessages = [pmObj, ...privateMessages];
         isPmRecipientDropdownOpen = false;
         hideEl(sendPmModal); renderMessagesView(); await savePrivateMessageToCloud(pmObj);
+        await Promise.all(
+          recipientList
+            .filter((recipientName) => !isSameUserIdentity(recipientName))
+            .map((recipientName) => sendStatusNotification(recipientName, `NEW MESSAGE // ${pmObj.subject}`, 'UNREAD', pmObj.id))
+        );
       });
     }
 
@@ -3440,6 +3556,21 @@
         const updatedPm = { ...pm, thread: existingThread, updatedAt: Date.now() };
         privateMessages = privateMessages.map((m) => (String(m.id) === String(pm.id) ? updatedPm : m));
         openPmReaderModal(updatedPm); renderMessagesView(); await savePrivateMessageToCloud(updatedPm);
+        const replyTargets = new Set();
+        if (pm.sender) replyTargets.add(String(pm.sender).trim().toUpperCase());
+        if (Array.isArray(pm.recipients)) {
+          pm.recipients.forEach((r) => { if (r) replyTargets.add(String(r).trim().toUpperCase()); });
+        } else if (pm.recipient) {
+          String(pm.recipient).split(',').forEach((r) => {
+            const clean = r.trim().toUpperCase();
+            if (clean) replyTargets.add(clean);
+          });
+        }
+        await Promise.all(
+          Array.from(replyTargets)
+            .filter((targetName) => targetName && !isSameUserIdentity(targetName))
+            .map((targetName) => sendStatusNotification(targetName, `NEW REPLY // ${pm.subject || 'PRIVATE MESSAGE'}`, 'UNREAD', pm.id))
+        );
       });
     }
     bindClick(pmReaderDeleteBtn, async () => {
@@ -3451,6 +3582,7 @@
 
     bindClick(msgModePrivateBtn, () => { messageSubTab = 'PRIVATE'; renderMessagesView(); });
     bindClick(msgModePublicBtn, () => { messageSubTab = 'PUBLIC'; renderMessagesView(); });
+    bindClick(msgModeLeadershipBtn, () => { messageSubTab = 'LEADERSHIP'; renderMessagesView(); });
 
     if (publicChatForm) {
       publicChatForm.addEventListener('submit', async (e) => {
@@ -3464,14 +3596,45 @@
       });
     }
 
+    if (leadershipChatForm) {
+      leadershipChatForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!canAccessLeadershipChat()) return;
+        const text = leadershipChatInput ? leadershipChatInput.value.trim() : '';
+        if (!text) return;
+        if (leadershipChatInput) leadershipChatInput.value = '';
+        const chatMsg = { id: `lchat-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, sender: currentUser, body: text, createdAt: Date.now() };
+        leadershipChatMessages = [...leadershipChatMessages, chatMsg];
+        renderMessagesView(); await saveLeadershipChatMessageToCloud(chatMsg);
+      });
+    }
+
+    function renderChatChannelList(listEl, messages, emptyText) {
+      if (!listEl) return;
+      const sortedChat = [...messages].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      if (recordCount) recordCount.textContent = `${sortedChat.length} MESSAGE${sortedChat.length === 1 ? '' : 'S'}`;
+      if (sortedChat.length === 0) {
+        listEl.innerHTML = `<div class="py-10 text-center font-mono-tech text-xs text-[#397c8a] tracking-widest">${escapeHtml(emptyText)}</div>`;
+      } else {
+        listEl.innerHTML = sortedChat.map((msg) => `<div class="p-2.5 border border-[#17454f] bg-[#040c10]"><div class="font-mono-tech text-[10px] text-[#48d1e8] mb-0.5">${escapeHtml(msg.sender || msg.author || msg.username || 'OPERATIVE')}</div><div class="font-mono-tech text-xs text-[#9beaf7] break-words">${escapeHtml(msg.body ?? msg.text ?? msg.message ?? msg.content ?? msg.msg ?? '')}</div></div>`).join('');
+        listEl.scrollTop = listEl.scrollHeight;
+      }
+    }
+
     function renderMessagesView() {
+      const canLeadership = syncLeadershipChatAccess();
+
       const isPrivate = messageSubTab === 'PRIVATE';
+      const isPublic = messageSubTab === 'PUBLIC';
+      const isLeadership = messageSubTab === 'LEADERSHIP' && canLeadership;
       const activeCls = 'font-mono-tech text-xs px-3 py-1 border border-[#48d1e8] bg-[#123844]/80 text-[#7df9ff] tracking-widest uppercase transition-all';
       const idleCls = 'font-mono-tech text-xs px-3 py-1 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-widest uppercase transition-all';
       if (msgModePrivateBtn) msgModePrivateBtn.className = isPrivate ? activeCls : idleCls;
-      if (msgModePublicBtn) msgModePublicBtn.className = !isPrivate ? activeCls : idleCls;
+      if (msgModePublicBtn) msgModePublicBtn.className = isPublic ? activeCls : idleCls;
+      if (msgModeLeadershipBtn) msgModeLeadershipBtn.className = isLeadership ? activeCls : idleCls;
       if (privateMessagesView) privateMessagesView.classList.toggle('hidden', !isPrivate);
-      if (publicChatView) publicChatView.classList.toggle('hidden', isPrivate);
+      if (publicChatView) publicChatView.classList.toggle('hidden', !isPublic);
+      if (leadershipChatView) leadershipChatView.classList.toggle('hidden', !isLeadership);
 
       if (isPrivate && privateMessagesList) {
         const myPms = privateMessages.filter((m) => isUserInPmThread(m)).sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
@@ -3482,15 +3645,10 @@
           privateMessagesList.innerHTML = myPms.map((pm) => `<div data-open-pm="${escapeHtml(pm.id)}" class="p-3 border border-[#1d5663] hover:border-[#48d1e8] bg-[#040c10] flex items-center justify-between gap-3 cursor-pointer transition-colors"><div class="min-w-0"><div class="font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(pm.subject || 'NO SUBJECT')}</div><div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">FROM // ${escapeHtml(pm.sender || 'UNKNOWN')} -> TO // ${escapeHtml(formatPmRecipientDisplay(pm))}</div></div><span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">OPEN &gt;</span></div>`).join('');
           privateMessagesList.querySelectorAll('[data-open-pm]').forEach((row) => row.addEventListener('click', () => { const target = privateMessages.find((m) => String(m.id) === String(row.dataset.openPm)); if (target) openPmReaderModal(target); }));
         }
-      } else if (!isPrivate && publicChatList) {
-        const sortedChat = [...publicChatMessages].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-        if (recordCount) recordCount.textContent = `${sortedChat.length} MESSAGE${sortedChat.length === 1 ? '' : 'S'}`;
-        if (sortedChat.length === 0) {
-          publicChatList.innerHTML = `<div class="py-10 text-center font-mono-tech text-xs text-[#397c8a] tracking-widest">PUBLIC CHANNEL SILENT.</div>`;
-        } else {
-          publicChatList.innerHTML = sortedChat.map((msg) => `<div class="p-2.5 border border-[#17454f] bg-[#040c10]"><div class="font-mono-tech text-[10px] text-[#48d1e8] mb-0.5">${escapeHtml(msg.sender || msg.author || msg.username || 'OPERATIVE')}</div><div class="font-mono-tech text-xs text-[#9beaf7] break-words">${escapeHtml(msg.body ?? msg.text ?? msg.message ?? msg.content ?? msg.msg ?? '')}</div></div>`).join('');
-          publicChatList.scrollTop = publicChatList.scrollHeight;
-        }
+      } else if (isPublic) {
+        renderChatChannelList(publicChatList, publicChatMessages, 'PUBLIC CHANNEL SILENT.');
+      } else if (isLeadership) {
+        renderChatChannelList(leadershipChatList, leadershipChatMessages, 'LEADERSHIP CHANNEL SILENT.');
       }
     }
 
@@ -3527,6 +3685,7 @@
 
       if (adminSettingsView) adminSettingsView.classList.toggle('hidden', !isAdminSettings);
       if (messagesBoard) messagesBoard.classList.toggle('hidden', !isMessages);
+      if (workspaceToolbar) workspaceToolbar.classList.toggle('hidden', isMessages || isAdminSettings);
       if (gridContainer) gridContainer.classList.toggle('hidden', isMessages || isAdminSettings);
       if (filesSidebar) filesSidebar.classList.toggle('hidden', !isFiles);
       if (searchBoxWrap) searchBoxWrap.classList.toggle('hidden', isMessages || isAdminSettings);
@@ -3537,7 +3696,7 @@
       }
 
       if (isAdminSettings) { if (recordCount) recordCount.textContent = 'SYSTEM CONFIG'; return; }
-      if (isMessages) { renderMessagesView(); return; }
+      if (isMessages) { syncLeadershipChatAccess(); renderMessagesView(); return; }
 
       const staff = hasStaffPrivileges();
       const canProfiles = canViewProfilesTab();
@@ -3566,7 +3725,6 @@
           return String(m.username || m.name || '').toLowerCase().includes(queryStr) || String(m.role || '').toLowerCase().includes(queryStr);
         });
 
-        // Deduplicate roster entries by normalized name/username (preferring non-temp and more recent records)
         const dedupedByName = new Map();
         filteredMembers.forEach((m) => {
           const upperName = String(m.username || m.name || '').trim().toUpperCase();
@@ -3701,10 +3859,11 @@
         if (visibleAssignments.length === 0) { showEmpty('NO ASSIGNMENTS FOUND.'); return; }
         hideEl(emptyState);
         itemsGrid.innerHTML = visibleAssignments.map((item) => `<div data-open-assignment-id="${escapeHtml(item.id)}" class="archive-card justify-between"><div class="min-w-0 flex-1"><div class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(item.title || 'UNTITLED_ASSIGNMENT')}</div><div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">ASSIGNED // ${escapeHtml(item.assignee || 'General')}</div></div><span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">OPEN &gt;</span></div>`).join('');
-        itemsGrid.querySelectorAll('[data-open-assignment-id]').forEach((card) => card.addEventListener('click', () => {
-          const target = assignments.find((a) => String(a.id) === String(card.dataset.openAssignmentId));
-          if (target) openReaderModal({ id: target.id, title: target.title || 'UNTITLED_ASSIGNMENT', author: target.assignedBy || 'STAFF', date: `ASSIGNED // ${target.assignee || 'General'}`, size: 'DIRECTIVE', hash: target.assignee || 'General', content: `ASSIGNED TO: ${target.assignee || 'General'}\nASSIGNED BY: ${target.assignedBy || 'STAFF'}\n\n${target.description || ''}` }, { isAssignment: true });
-        }));
+      if (leadershipChatCollection) firestoreUnsubscribers.push(onSnapshot(leadershipChatCollection, (snap) => {
+        if (!canAccessLeadershipChat()) { leadershipChatMessages = []; return; }
+        leadershipChatMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if (activeTab === 'MESSAGES' && messageSubTab === 'LEADERSHIP') renderMessagesView();
+      }));
         return;
       }
 
@@ -3823,13 +3982,11 @@
     const savePrivateMessageToCloud = (pm) => writeCloudDoc(privateMessagesCollection, pm?.id, pm, 'Save PM');
     const deletePrivateMessageFromCloud = (pmId) => removeCloudDoc(privateMessagesCollection, pmId, 'Delete PM');
     const savePublicChatMessageToCloud = (msg) => writeCloudDoc(publicChatCollection, msg?.id, msg, 'Save chat message');
-
-    // Only return true when a member has a recorded or logged IP entry
+    const saveLeadershipChatMessageToCloud = (msg) => writeCloudDoc(leadershipChatCollection, msg?.id, msg, 'Save leadership chat message');
     function hasCheckedIpForMember(member = null, matchedAcc = null) {
       return Boolean(getMemberIpStatus(member, matchedAcc).hasLoggedIp);
     }
 
-    // Determine whether a member with a prior logged IP has logged in from a new IP
     function getMemberIpStatus(member = null, matchedAcc = null) {
       const candidateNames = new Set();
       const addName = (val) => {
@@ -3939,6 +4096,18 @@
       if (userRequestsCollection) firestoreUnsubscribers.push(onSnapshot(userRequestsCollection, (snap) => { userRequests = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); updateRequestsBadge(); if (requestsModal && !requestsModal.classList.contains('hidden')) renderRequestsModal(); }));
       if (privateMessagesCollection) firestoreUnsubscribers.push(onSnapshot(privateMessagesCollection, (snap) => { privateMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() })); if (activeTab === 'MESSAGES' && messageSubTab === 'PRIVATE') renderMessagesView(); }));
       if (publicChatCollection) firestoreUnsubscribers.push(onSnapshot(publicChatCollection, (snap) => { publicChatMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() })); if (activeTab === 'MESSAGES' && messageSubTab === 'PUBLIC') renderMessagesView(); }));
+      if (leadershipChatCollection) firestoreUnsubscribers.push(onSnapshot(leadershipChatCollection, (snap) => {
+        if (!canAccessLeadershipChat()) {
+          leadershipChatMessages = [];
+          if (activeTab === 'MESSAGES' && messageSubTab === 'LEADERSHIP') {
+            messageSubTab = 'PRIVATE';
+            renderMessagesView();
+          }
+          return;
+        }
+        leadershipChatMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if (activeTab === 'MESSAGES' && messageSubTab === 'LEADERSHIP') renderMessagesView();
+      }));
       if (activeSessionsCollection) {
         firestoreUnsubscribers.push(onSnapshot(activeSessionsCollection, (snap) => {
           const now = Date.now();
@@ -4171,11 +4340,21 @@
       if (requestsBtn) requestsBtn.classList.toggle('hidden', !hasStaffPrivileges());
       if (makeRequestBtn) makeRequestBtn.classList.toggle('hidden', hasStaffPrivileges());
       if (userIconBtn) userIconBtn.classList.toggle('hidden', !hasStaffPrivileges());
+      if (daemonsNavBtn) {
+        const disabledForGrenn = isHangAroundAccount();
+        daemonsNavBtn.classList.toggle('nav-module-disabled', disabledForGrenn);
+        daemonsNavBtn.setAttribute('aria-disabled', disabledForGrenn ? 'true' : 'false');
+        daemonsNavBtn.setAttribute('title', disabledForGrenn ? 'Daemons (Restricted for Grenn)' : 'Daemons');
+        daemonsNavBtn.style.pointerEvents = disabledForGrenn ? 'none' : '';
+        if (disabledForGrenn) daemonsNavBtn.setAttribute('tabindex', '-1');
+        else daemonsNavBtn.removeAttribute('tabindex');
+      }
 
       updateRequestsBadge(); updateNotificationsBadge(); updateHudClock();
       if (clockIntervalId) clearInterval(clockIntervalId);
       clockIntervalId = setInterval(updateHudClock, 15000);
 
+      syncLeadershipChatAccess();
       hideEl(loginScreen); showEl(desktopScreen);
       activeTab = 'FILES'; filesSubTab = 'CURRENT';
       navModules.forEach((b) => b.classList.toggle('active', b.dataset.tab === 'FILES'));
@@ -4204,6 +4383,13 @@
       removeCurrentSessionFromCloud(); stopCloudSync();
       if (clockIntervalId) { clearInterval(clockIntervalId); clockIntervalId = null; }
       currentUser = ''; currentRoleType = 'OPERATIVE'; currentUserAliases.clear(); hasCheckedLoginIpThisSession = false;
+      if (daemonsNavBtn) {
+        daemonsNavBtn.classList.remove('nav-module-disabled');
+        daemonsNavBtn.setAttribute('aria-disabled', 'false');
+        daemonsNavBtn.setAttribute('title', 'Daemons');
+        daemonsNavBtn.style.pointerEvents = '';
+        daemonsNavBtn.removeAttribute('tabindex');
+      }
       closeActiveUsersModal();
       hideEl(desktopScreen); showEl(loginScreen);
       if (loginUsername) loginUsername.value = '';
