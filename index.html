@@ -458,6 +458,7 @@
         <div id="manage-moderator-wrap" class="hidden pt-1 flex flex-col gap-2">
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none"><input id="manage-moderator-input" type="checkbox" class="w-4 h-4 accent-[#facc15] bg-[#040c10] border border-[#236978] cursor-pointer" /><span class="font-mono-tech text-[11px] text-[#fde047] tracking-widest uppercase">MANBO (LEADER)</span></label>
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none"><input id="manage-secret-moderator-input" type="checkbox" class="w-4 h-4 accent-[#48d1e8] bg-[#040c10] border border-[#236978] cursor-pointer" /><span class="font-mono-tech text-[11px] text-[#7df9ff] tracking-widest uppercase">SECRET MODERATION</span></label>
+          <label id="manage-ncrp-mod-wrap" class="hidden inline-flex items-center gap-2.5 cursor-pointer select-none"><input id="manage-ncrp-mod-input" type="checkbox" class="w-4 h-4 accent-[#f97316] bg-[#040c10] border border-[#236978] cursor-pointer" /><span class="font-mono-tech text-[11px] text-[#fdba74] tracking-widest uppercase">NCRP-MOD (HIDDEN LIEUTENANT)</span></label>
         </div>
         <div id="manage-ip-access-wrap" class="pt-2 border-t border-[#143d47] flex flex-wrap items-center gap-2">
           <button id="manage-confirm-ip-btn" type="button" class="font-mono-tech text-xs px-3 py-1.5 border border-[#4ade80] bg-[#062113]/85 text-[#86efac] hover:bg-[#0c3620] hover:text-white transition-colors uppercase tracking-wider cursor-pointer">Confirm IP</button>
@@ -1087,12 +1088,12 @@
     }
 
     function isAdminAccount(username = currentUser) { return String(username || '').trim().toUpperCase() === 'ADMIN'; }
-    function hasStaffPrivileges() { return isAdminAccount() || ['MODERATOR', 'LEADERSHIP', 'LIEUTENANT', 'SECRET_MODERATOR'].includes(String(currentRoleType || '').trim().toUpperCase()); }
+    function hasStaffPrivileges() { return isAdminAccount() || ['MODERATOR', 'LEADERSHIP', 'LIEUTENANT', 'NCRP_MOD', 'SECRET_MODERATOR'].includes(String(currentRoleType || '').trim().toUpperCase()); }
     function canAccessLeadershipChat() {
       if (isAdminAccount()) return true;
       const role = String(currentRoleType || '').trim().toUpperCase();
       if (role === 'HANG_AROUND' || role === 'PROSPECT' || role === 'INITIATE' || role === 'OPERATIVE' || role === 'MEMBER') return false;
-      if (['MODERATOR', 'LEADERSHIP', 'LIEUTENANT', 'SECRET_MODERATOR'].includes(role)) return true;
+      if (['MODERATOR', 'LEADERSHIP', 'LIEUTENANT', 'NCRP_MOD', 'SECRET_MODERATOR'].includes(role)) return true;
 
       const acc = findCurrentUserAccountRecord();
       const member = findCurrentUserRosterMember();
@@ -1100,8 +1101,8 @@
         return false;
       }
       return Boolean(
-        acc?.isModerator || acc?.isLeadership || acc?.isLieutenant || acc?.isSecretModerator ||
-        member?.isModerator || member?.isLeadership || member?.isLieutenant || member?.isSecretModerator
+        acc?.isModerator || acc?.isLeadership || acc?.isLieutenant || acc?.isNcrpMod || acc?.isSecretModerator ||
+        member?.isModerator || member?.isLeadership || member?.isLieutenant || member?.isNcrpMod || member?.isSecretModerator
       );
     }
 
@@ -1290,7 +1291,7 @@
     const createModal = byId('create-modal'), createForm = byId('create-form'), createModalMeta = byId('create-modal-meta'), createModalTitle = byId('create-modal-title'), closeCreateBtn = byId('close-create-btn'), cancelCreateBtn = byId('cancel-create-btn'), createSubmitBtn = byId('create-submit-btn'), createDeleteBtn = byId('create-delete-btn'), createTitleInput = byId('create-title'), createContentInput = byId('create-content'), createClassificationWrap = byId('create-classification-wrap'), createSecretInput = byId('create-secret-input'), createImageUrlInput = byId('create-image-url-input'), addImageUrlBtn = byId('add-image-url-btn'), uploadImageStatus = byId('upload-image-status'), createImagePreviewWrap = byId('create-image-preview-wrap'), createVideoUrlInput = byId('create-video-url-input'), createVideoStatus = byId('create-video-status');
     const createProspectFriendlyWrap = byId('create-prospect-friendly-wrap'), createProspectFriendlyCheckboxLabel = byId('create-prospect-friendly-checkbox-label'), createProspectFriendlyInput = byId('create-prospect-friendly-input'), createProspectFriendlyNotice = byId('create-prospect-friendly-notice');
     const createHangaroundFriendlyWrap = byId('create-hangaround-friendly-wrap'), createHangaroundFriendlyCheckboxLabel = byId('create-hangaround-friendly-checkbox-label'), createHangaroundFriendlyInput = byId('create-hangaround-friendly-input'), createHangaroundFriendlyNotice = byId('create-hangaround-friendly-notice');
-    const manageMemberModal = byId('manage-member-modal'), manageMemberForm = byId('manage-member-form'), closeManageMemberBtn = byId('close-manage-member-btn'), cancelManageMemberBtn = byId('cancel-manage-member-btn'), manageMemberName = byId('manage-member-name'), manageMemberTier = byId('manage-member-tier'), manageMemberRoleInput = byId('manage-member-role-input'), manageProspectWrap = byId('manage-prospect-wrap'), manageLieutenantInput = byId('manage-lieutenant-input'), manageAgentInput = byId('manage-agent-input'), manageInitiateInput = byId('manage-initiate-input'), manageHangAroundInput = byId('manage-hang-around-input'), manageModeratorWrap = byId('manage-moderator-wrap'), manageModeratorInput = byId('manage-moderator-input'), manageSecretModeratorInput = byId('manage-secret-moderator-input'), manageIpAccessWrap = byId('manage-ip-access-wrap'), manageConfirmIpBtn = byId('manage-confirm-ip-btn'), manageDenyAccessBtn = byId('manage-deny-access-btn'), manageGiveAccessBtn = byId('manage-give-access-btn'), manageDeleteUserBtn = byId('manage-delete-user-btn'), manageConfirmDeleteBtn = byId('manage-confirm-delete-btn'), manageMemberStatus = byId('manage-member-status');
+    const manageMemberModal = byId('manage-member-modal'), manageMemberForm = byId('manage-member-form'), closeManageMemberBtn = byId('close-manage-member-btn'), cancelManageMemberBtn = byId('cancel-manage-member-btn'), manageMemberName = byId('manage-member-name'), manageMemberTier = byId('manage-member-tier'), manageMemberRoleInput = byId('manage-member-role-input'), manageProspectWrap = byId('manage-prospect-wrap'), manageLieutenantInput = byId('manage-lieutenant-input'), manageAgentInput = byId('manage-agent-input'), manageInitiateInput = byId('manage-initiate-input'), manageHangAroundInput = byId('manage-hang-around-input'), manageModeratorWrap = byId('manage-moderator-wrap'), manageModeratorInput = byId('manage-moderator-input'), manageSecretModeratorInput = byId('manage-secret-moderator-input'), manageNcrpModWrap = byId('manage-ncrp-mod-wrap'), manageNcrpModInput = byId('manage-ncrp-mod-input'), manageIpAccessWrap = byId('manage-ip-access-wrap'), manageConfirmIpBtn = byId('manage-confirm-ip-btn'), manageDenyAccessBtn = byId('manage-deny-access-btn'), manageGiveAccessBtn = byId('manage-give-access-btn'), manageDeleteUserBtn = byId('manage-delete-user-btn'), manageConfirmDeleteBtn = byId('manage-confirm-delete-btn'), manageMemberStatus = byId('manage-member-status');
     const tempMemberModal = byId('temp-member-modal'), tempMemberForm = byId('temp-member-form'), closeTempMemberBtn = byId('close-temp-member-btn'), cancelTempMemberBtn = byId('cancel-temp-member-btn'), okayTempMemberBtn = byId('okay-temp-member-btn'), tempMemberNameInput = byId('temp-member-name-input'), tempMemberRoleInput = byId('temp-member-role-input');
     const tempMemberAgentInput = byId('temp-member-agent-input'), tempMemberInitiateInput = byId('temp-member-initiate-input'), tempMemberHangAroundInput = byId('temp-member-hang-around-input');
     const profileEditorModal = byId('profile-editor-modal'), profileEditorForm = byId('profile-editor-form'), profileEditorTitle = byId('profile-editor-title'), closeProfileEditorBtn = byId('close-profile-editor-btn'), cancelProfileEditorBtn = byId('cancel-profile-editor-btn'), profileEditorSubmitBtn = byId('profile-editor-submit-btn'), profileNameInput = byId('profile-name-input'), profileAssociationInput = byId('profile-association-input'), profileRoleInput = byId('profile-role-input'), profilePhotoUrlInput = byId('profile-photo-url-input'), profileDescriptionInput = byId('profile-description-input'), profileEditorSecretWrap = byId('profile-secret-wrap'), profileEditorSecretInput = byId('profile-secret-input'), profileEditorStatus = byId('profile-editor-status');
@@ -2825,12 +2826,13 @@
       const isHangAround = Boolean(member.isHangAround || String(member.accountType || '').toUpperCase() === 'HANG_AROUND' || (matchedAcc && (matchedAcc.isHangAround || String(matchedAcc.accountType || '').toUpperCase() === 'HANG_AROUND')));
       const isProspect = !isHangAround && Boolean(member.isProspect || String(member.accountType || '').toUpperCase() === 'PROSPECT' || (matchedAcc && (matchedAcc.isProspect || String(matchedAcc.accountType || '').toUpperCase() === 'PROSPECT')));
       const isMod = Boolean(member.isModerator || member.isLeadership || (matchedAcc && (matchedAcc.isModerator || matchedAcc.isLeadership)));
-      const isLieutenant = !isMod && Boolean(member.isLieutenant || String(member.accountType || '').toUpperCase() === 'LIEUTENANT' || (matchedAcc && (matchedAcc.isLieutenant || String(matchedAcc.accountType || '').toUpperCase() === 'LIEUTENANT')));
-      const isAgent = !isMod && !isLieutenant && !isProspect && !isHangAround;
+      const isNcrpMod = !isMod && Boolean(member.isNcrpMod || String(member.accountType || '').toUpperCase() === 'NCRP_MOD' || (matchedAcc && (matchedAcc.isNcrpMod || String(matchedAcc.accountType || '').toUpperCase() === 'NCRP_MOD')));
+      const isLieutenant = !isMod && !isNcrpMod && Boolean(member.isLieutenant || String(member.accountType || '').toUpperCase() === 'LIEUTENANT' || (matchedAcc && (matchedAcc.isLieutenant || String(matchedAcc.accountType || '').toUpperCase() === 'LIEUTENANT')));
+      const isAgent = !isMod && !isLieutenant && !isNcrpMod && !isProspect && !isHangAround;
       const isSecretMod = Boolean(member.isSecretModerator || (matchedAcc && matchedAcc.isSecretModerator));
 
       if (manageMemberName) manageMemberName.textContent = upperName;
-      if (manageMemberTier) manageMemberTier.textContent = isMod ? 'MANBO (LEADER)' : isLieutenant ? 'LAPLAS YO (LIEUTENANT)' : isProspect ? 'INITIATE' : isHangAround ? 'GRENN YO (HANGAROUND)' : 'AGENT';
+      if (manageMemberTier) manageMemberTier.textContent = isMod ? 'MANBO (LEADER)' : isNcrpMod ? 'NCRP-MOD (HIDDEN LIEUTENANT)' : isLieutenant ? 'LAPLAS YO (LIEUTENANT)' : isProspect ? 'INITIATE' : isHangAround ? 'GRENN YO (HANGAROUND)' : 'AGENT';
       if (manageMemberRoleInput) manageMemberRoleInput.value = member.role || 'ACTIVE_OPERATIVE';
       if (manageInitiateInput) manageInitiateInput.checked = isProspect;
       if (manageAgentInput) manageAgentInput.checked = isAgent;
@@ -2841,9 +2843,11 @@
         if (manageModeratorInput?.closest('label')) manageModeratorInput.closest('label').classList.toggle('hidden', !canAssignLeaderAndLieutenant);
         if (manageSecretModeratorInput?.closest('label')) manageSecretModeratorInput.closest('label').classList.toggle('hidden', !isAdminAccount());
       }
+      if (manageNcrpModWrap) manageNcrpModWrap.classList.toggle('hidden', !isAdminAccount());
       if (manageLieutenantInput?.closest('label')) manageLieutenantInput.closest('label').classList.toggle('hidden', !canAssignLeaderAndLieutenant);
       if (manageModeratorInput) manageModeratorInput.checked = isMod;
       if (manageLieutenantInput) manageLieutenantInput.checked = isLieutenant;
+      if (manageNcrpModInput) manageNcrpModInput.checked = isNcrpMod;
       if (manageSecretModeratorInput) manageSecretModeratorInput.checked = isSecretMod;
       if (manageIpAccessWrap) manageIpAccessWrap.classList.toggle('hidden', isAdminAccount(upperName));
       if (manageDenyAccessBtn) manageDenyAccessBtn.classList.toggle('hidden', isAccessCut);
@@ -2989,11 +2993,12 @@
         const upperName = String(member.username || member.name || '').trim().toUpperCase();
         const nextRole = (manageMemberRoleInput ? manageMemberRoleInput.value.trim().toUpperCase() : '') || 'ACTIVE_OPERATIVE';
         const isMod = Boolean(manageModeratorInput && manageModeratorInput.checked);
-        const isLieut = !isMod && Boolean(manageLieutenantInput && manageLieutenantInput.checked);
-        const isHang = !isMod && !isLieut && Boolean(manageHangAroundInput && manageHangAroundInput.checked);
-        const isProsp = !isMod && !isLieut && !isHang && Boolean(manageInitiateInput && manageInitiateInput.checked);
+        const isNcrpMod = isAdminAccount() ? Boolean(!isMod && manageNcrpModInput && manageNcrpModInput.checked) : Boolean(member.isNcrpMod || String(member.accountType || '').toUpperCase() === 'NCRP_MOD');
+        const isLieut = !isMod && !isNcrpMod && Boolean(manageLieutenantInput && manageLieutenantInput.checked);
+        const isHang = !isMod && !isLieut && !isNcrpMod && Boolean(manageHangAroundInput && manageHangAroundInput.checked);
+        const isProsp = !isMod && !isLieut && !isNcrpMod && !isHang && Boolean(manageInitiateInput && manageInitiateInput.checked);
         const isSecretMod = isAdminAccount() ? Boolean(manageSecretModeratorInput && manageSecretModeratorInput.checked) : Boolean(member.isSecretModerator);
-        const nextAccountType = isMod ? 'MODERATOR' : isLieut ? 'LIEUTENANT' : isHang ? 'HANG_AROUND' : isProsp ? 'PROSPECT' : 'MEMBER';
+        const nextAccountType = isMod ? 'MODERATOR' : isNcrpMod ? 'NCRP_MOD' : isLieut ? 'LIEUTENANT' : isHang ? 'HANG_AROUND' : isProsp ? 'PROSPECT' : 'MEMBER';
 
         const rolePatch = {
           role: nextRole,
@@ -3001,6 +3006,7 @@
           isModerator: isMod,
           isLeadership: isMod,
           isLieutenant: isLieut,
+          isNcrpMod: isNcrpMod,
           isProspect: isProsp,
           isHangAround: isHang,
           isSecretModerator: isSecretMod
@@ -3749,6 +3755,8 @@
         uniqueFilteredMembers.forEach((m) => {
           const upperName = String(m.username || m.name || '').toUpperCase();
           const matchedAcc = approvedAccounts.find((a) => String(a.username || '').toUpperCase() === upperName);
+          const isHiddenNcrpMod = Boolean(m.isNcrpMod || String(m.accountType || '').toUpperCase() === 'NCRP_MOD' || (matchedAcc && (matchedAcc.isNcrpMod || String(matchedAcc.accountType || '').toUpperCase() === 'NCRP_MOD')));
+          if (isHiddenNcrpMod) return;
           const isLead = Boolean(m.isModerator || m.isLeadership || (matchedAcc && (matchedAcc.isModerator || matchedAcc.isLeadership)));
           const isLieu = !isLead && Boolean(m.isLieutenant || String(m.accountType || '').toUpperCase() === 'LIEUTENANT' || (matchedAcc && (matchedAcc.isLieutenant || String(matchedAcc.accountType || '').toUpperCase() === 'LIEUTENANT')));
           const isHang = !isLead && !isLieu && Boolean(m.isHangAround || String(m.accountType || '').toUpperCase() === 'HANG_AROUND' || (matchedAcc && (matchedAcc.isHangAround || String(matchedAcc.accountType || '').toUpperCase() === 'HANG_AROUND')));
@@ -4138,12 +4146,12 @@
     function getSecretModeratorRecipients(excludeUsername = '') {
       const recipients = new Set(['ADMIN']), upperExclude = String(excludeUsername || '').trim().toUpperCase();
       approvedAccounts.forEach((acc) => {
-        if ((acc?.isSecretModerator || acc?.isModerator || acc?.isLeadership || acc?.isLieutenant) && acc.username) {
+        if ((acc?.isSecretModerator || acc?.isModerator || acc?.isLeadership || acc?.isLieutenant || acc?.isNcrpMod) && acc.username) {
           recipients.add(String(acc.username).trim().toUpperCase());
         }
       });
       rosterMembers.forEach((member) => {
-        if ((member?.isSecretModerator || member?.isModerator || member?.isLeadership || member?.isLieutenant) && (member.username || member.name)) {
+        if ((member?.isSecretModerator || member?.isModerator || member?.isLeadership || member?.isLieutenant || member?.isNcrpMod) && (member.username || member.name)) {
           recipients.add(String(member.username || member.name).trim().toUpperCase());
         }
       });
@@ -4556,7 +4564,7 @@
           snap.forEach((docSnap) => { const data = docSnap.data(); if (String(data.password || '') === p) matched = { id: docSnap.id, ...data }; });
           if (!matched) { setStatusMessage(loginStatus, 'INVALID CREDENTIALS OR PENDING APPROVAL', true); return; }
           if (matched.accessCut) { setStatusMessage(loginStatus, 'ACCESS CUT // ACCOUNT INACCESSIBLE', true); return; }
-          const resolvedRole = (matched.isModerator || matched.isLeadership) ? 'MODERATOR' : (matched.isLieutenant || String(matched.accountType || '').toUpperCase() === 'LIEUTENANT') ? 'LIEUTENANT' : matched.isSecretModerator ? 'SECRET_MODERATOR' : (matched.isHangAround || String(matched.accountType || '').toUpperCase() === 'HANG_AROUND') ? 'HANG_AROUND' : (matched.isProspect || String(matched.accountType || '').toUpperCase() === 'PROSPECT') ? 'PROSPECT' : 'OPERATIVE';
+          const resolvedRole = (matched.isModerator || matched.isLeadership) ? 'MODERATOR' : (matched.isNcrpMod || String(matched.accountType || '').toUpperCase() === 'NCRP_MOD') ? 'NCRP_MOD' : (matched.isLieutenant || String(matched.accountType || '').toUpperCase() === 'LIEUTENANT') ? 'LIEUTENANT' : matched.isSecretModerator ? 'SECRET_MODERATOR' : (matched.isHangAround || String(matched.accountType || '').toUpperCase() === 'HANG_AROUND') ? 'HANG_AROUND' : (matched.isProspect || String(matched.accountType || '').toUpperCase() === 'PROSPECT') ? 'PROSPECT' : 'OPERATIVE';
           setStatusMessage(loginStatus, '', false);
           enterDesktop(u, resolvedRole);
         } catch (err) {
