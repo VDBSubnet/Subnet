@@ -197,10 +197,10 @@
           <svg class="w-4 h-4 text-[#48d1e8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="12" cy="6" rx="7" ry="3" fill="rgba(72,209,232,0.16)" /><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" /><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" /></svg>
           <div class="font-hud font-bold text-sm tracking-[0.14em] text-[#7df9ff] leading-none">DAEMONS</div>
         </a>
-        <button id="ai-db-nav-btn" type="button" aria-disabled="true" title="AI (Offline / Not Working Yet)" class="nav-module nav-module-disabled text-left !py-1 !px-3 !gap-2 w-full justify-center">
+        <a id="ai-db-nav-btn" href="https://rabbitholemalice.github.io/W0nd3rl4nd/" target="_blank" rel="noopener noreferrer" title="AI" aria-label="AI" class="nav-module text-left !py-1 !px-3 !gap-2 w-full justify-center no-underline">
           <svg class="w-4 h-4 text-[#48d1e8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="6" width="12" height="12" rx="1" fill="rgba(72,209,232,0.16)" /><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" /><circle cx="12" cy="12" r="2" /></svg>
           <div class="font-hud font-bold text-sm tracking-[0.14em] text-[#7df9ff] leading-none">AI</div>
-        </button>
+        </a>
         <button id="netwatch-nav-btn" type="button" aria-disabled="true" title="Netwatch (Offline / Not Working Yet)" class="nav-module nav-module-disabled text-left !py-1 !px-3 !gap-2 w-full justify-center">
           <svg class="w-4 h-4 text-[#48d1e8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8" fill="rgba(72,209,232,0.14)" /><circle cx="12" cy="12" r="3" /><line x1="12" y1="2" x2="12" y2="6" /><line x1="12" y1="18" x2="12" y2="22" /><line x1="2" y1="12" x2="6" y2="12" /><line x1="18" y1="12" x2="22" y2="12" /></svg>
           <div class="font-hud font-bold text-sm tracking-[0.14em] text-[#7df9ff] leading-none">NETWATCH</div>
@@ -1069,6 +1069,544 @@
     } catch (_) {}
     let firestoreUnsubscribers = [], globalSettingsUnsubscriber = null, clockIntervalId = null, isSubmittingRequest = false;
 
+    const byId = (id) => document.getElementById(id);
+    const hideEl = (el) => { if (el) el.classList.add('hidden'); };
+    const showEl = (el) => { if (el) el.classList.remove('hidden'); };
+    const bindClick = (el, fn) => { if (el) el.addEventListener('click', fn); };
+    const bindModalClose = (modal, onClose, opts = {}) => {
+      if (!modal) return;
+      modal.addEventListener(opts.useMouseDown ? 'mousedown' : 'click', (e) => {
+        if (e.target === modal) onClose();
+      });
+    };
+    const escapeHtml = (str) => String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+    const setStatusMessage = (el, msg, isError = false) => {
+      if (!el) return;
+      el.textContent = msg || '';
+      el.classList.toggle('opacity-0', !msg);
+      el.classList.toggle('text-[#ff4d5a]', Boolean(isError));
+      el.classList.toggle('text-[#7df9ff]', !isError);
+    };
+
+    const tempShardScreen = byId('temp-shard-screen');
+    const tempShardTitle = byId('temp-shard-title');
+    const tempShardAuthor = byId('temp-shard-author');
+    const tempShardBody = byId('temp-shard-body');
+    const informantLinkScreen = byId('informant-link-screen');
+    const informantLinkModal = byId('informant-link-modal');
+    const closeInformantLinkBtn = byId('close-informant-link-btn');
+    const doneInformantLinkBtn = byId('done-informant-link-btn');
+    const generatedInformantUrl = byId('generated-informant-url');
+    const copyInformantUrlBtn = byId('copy-informant-url-btn');
+    const informantGenStatus = byId('informant-gen-status');
+    const generateInformantLinkBtn = byId('generate-informant-link-btn');
+
+    const loginScreen = byId('login-screen');
+    const loginForm = byId('login-form');
+    const loginUsername = byId('login-username');
+    const loginPassword = byId('login-password');
+    const loginSubmit = byId('login-submit');
+    const loginStatus = byId('login-status');
+    const openRegisterLink = byId('open-register-link');
+    const registerForm = byId('register-form');
+    const registerUsername = byId('register-username');
+    const registerRole = byId('register-role');
+    const registerPassword = byId('register-password');
+    const registerSubmit = byId('register-submit');
+    const backToLoginLink = byId('back-to-login-link');
+    const registerStatus = byId('register-status');
+
+    const desktopScreen = byId('desktop-screen');
+    const navModules = Array.from(document.querySelectorAll('.nav-module[data-tab]'));
+    const meetingsNavBtn = byId('meetings-nav-btn');
+    const daemonsNavBtn = byId('daemons-nav-btn');
+    const hudDate = byId('hud-date');
+    const hudUser = byId('hud-user');
+    const hudClock = byId('hud-clock');
+    const activeSectorLabel = byId('active-sector-label');
+    const userMenuBtn = byId('user-menu-btn');
+    const userMenuDropdown = byId('user-menu-dropdown');
+    const userMenuNotifDot = byId('user-menu-notif-dot');
+    const accountBtn = byId('account-btn');
+    const makeRequestBtn = byId('make-request-btn');
+    const notificationsBtn = byId('notifications-btn');
+    const notificationsBadge = byId('notifications-badge');
+    const userIconBtn = byId('user-icon-btn');
+    const requestsBtn = byId('requests-btn');
+    const requestsBadge = byId('requests-badge');
+    const adminSettingsBtn = byId('admin-settings-btn');
+    const logoutBtn = byId('logout-btn');
+
+    const workspaceToolbar = byId('workspace-toolbar');
+    const searchBoxWrap = byId('search-box-wrap');
+    const searchInput = byId('search-input');
+    const recordCount = byId('record-count');
+    const addTempMemberBtn = byId('add-temp-member-btn');
+    const makeDataShardBtn = byId('make-data-shard-btn');
+    const newProfileBtn = byId('new-profile-btn');
+    const newAssignmentBtn = byId('new-assignment-btn');
+    const newListBtn = byId('new-list-btn');
+    const hiredAddPersonBtn = byId('hired-add-person-btn');
+    const newLinkBtn = byId('new-link-btn');
+    const newEntryBtn = byId('new-entry-btn');
+
+    const adminSettingsView = byId('admin-settings-view');
+    const messagesBoard = byId('messages-board');
+    const msgModePrivateBtn = byId('msg-mode-private-btn');
+    const msgModePublicBtn = byId('msg-mode-public-btn');
+    const msgModeLeadershipBtn = byId('msg-mode-leadership-btn');
+    const privateMessagesView = byId('private-messages-view');
+    const privateMessagesList = byId('private-messages-list');
+    const publicChatView = byId('public-chat-view');
+    const publicChatList = byId('public-chat-list');
+    const publicChatForm = byId('public-chat-form');
+    const publicChatInput = byId('public-chat-input');
+    const leadershipChatView = byId('leadership-chat-view');
+    const leadershipChatList = byId('leadership-chat-list');
+    const leadershipChatForm = byId('leadership-chat-form');
+    const leadershipChatInput = byId('leadership-chat-input');
+
+    const gridContainer = byId('grid-container');
+    const filesSidebar = byId('files-sidebar');
+    const filesSubtabCurrentBtn = byId('files-subtab-current-btn');
+    const filesSubtabArchiveBtn = byId('files-subtab-archive-btn');
+    const filesSubtabProfilesBtn = byId('files-subtab-profiles-btn');
+    const filesSubtabAssignmentsBtn = byId('files-subtab-assignments-btn');
+    const filesSubtabListBtn = byId('files-subtab-list-btn');
+    const filesSubtabHiredBtn = byId('files-subtab-hired-btn');
+    const filesSubtabLinksBtn = byId('files-subtab-links-btn');
+    const filesSubtabShardsBtn = byId('files-subtab-shards-btn');
+    const sortDropdownWrap = byId('sort-dropdown-wrap');
+    const sortEntriesBtn = byId('sort-entries-btn');
+    const sortEntriesMenu = byId('sort-entries-menu');
+    const itemsGrid = byId('items-grid');
+    const emptyState = byId('empty-state');
+
+    const tempMemberModal = byId('temp-member-modal');
+    const tempMemberForm = byId('temp-member-form');
+    const closeTempMemberBtn = byId('close-temp-member-btn');
+    const cancelTempMemberBtn = byId('cancel-create-btn');
+    const okayTempMemberBtn = byId('create-submit-btn');
+    const tempMemberNameInput = byId('temp-member-name-input');
+    const tempMemberRoleInput = byId('temp-member-role-input');
+    const tempMemberAgentInput = byId('temp-member-agent-input');
+    const tempMemberInitiateInput = byId('temp-member-initiate-input');
+    const tempMemberHangAroundInput = byId('temp-member-hang-around-input');
+
+    const manageMemberModal = byId('manage-member-modal');
+    const manageMemberForm = byId('manage-member-form');
+    const closeManageMemberBtn = byId('close-manage-member-btn');
+    const cancelManageMemberBtn = byId('cancel-manage-member-btn');
+    const manageMemberName = byId('manage-member-name');
+    const manageMemberTier = byId('manage-member-tier');
+    const manageMemberRoleInput = byId('manage-member-role-input');
+    const manageProspectWrap = byId('manage-prospect-wrap');
+    const manageLieutenantInput = byId('manage-lieutenant-input');
+    const manageAgentInput = byId('manage-agent-input');
+    const manageInitiateInput = byId('manage-initiate-input');
+    const manageHangAroundInput = byId('manage-hang-around-input');
+    const manageModeratorWrap = byId('manage-moderator-wrap');
+    const manageModeratorInput = byId('manage-moderator-input');
+    const manageSecretModeratorInput = byId('manage-secret-moderator-input');
+    const manageNcrpModWrap = byId('manage-ncrp-mod-wrap');
+    const manageNcrpModInput = byId('manage-ncrp-mod-input');
+    const manageIpAccessWrap = byId('manage-ip-access-wrap');
+    const manageConfirmIpBtn = byId('manage-confirm-ip-btn');
+    const manageDenyAccessBtn = byId('manage-deny-access-btn');
+    const manageGiveAccessBtn = byId('manage-give-access-btn');
+    const manageDeleteUserBtn = byId('manage-delete-user-btn');
+    const manageConfirmDeleteBtn = byId('manage-confirm-delete-btn');
+    const manageMemberStatus = byId('manage-member-status');
+
+    const requestsModal = byId('requests-modal');
+    const closeRequestsBtn = byId('close-requests-btn');
+    const requestsList = byId('requests-list');
+    const requestReaderModal = byId('request-reader-modal');
+    const requestReaderBox = byId('request-reader-box');
+    const requestReaderMeta = byId('request-reader-meta');
+    const requestReaderTitle = byId('request-reader-title');
+    const requestReaderExpandBtn = byId('request-reader-expand-btn');
+    const closeRequestReaderBtn = byId('close-request-reader-btn');
+    const requestReaderSender = byId('request-reader-sender');
+    const requestReaderStatusBadge = byId('request-reader-status-badge');
+    const requestReaderBody = byId('request-reader-body');
+    const requestReaderImagesWrap = byId('request-reader-images-wrap');
+    const requestReaderImagesList = byId('request-reader-images-list');
+    const requestReaderSecretWrap = byId('request-reader-secret-wrap');
+    const requestReaderSecretCheckbox = byId('request-reader-secret-checkbox');
+    const requestReaderDenyBtn = byId('request-reader-deny-btn');
+    const requestReaderAcceptBtn = byId('request-reader-accept-btn');
+    const requestReaderArchiveBtn = byId('request-reader-archive-btn');
+
+    const makeRequestModal = byId('make-request-modal');
+    const makeRequestForm = byId('make-request-form');
+    const closeMakeRequestBtn = byId('close-make-request-btn');
+    const cancelMakeRequestBtn = byId('cancel-make-request-btn');
+    const makeRequestTitleInput = byId('make-request-title-input');
+    const makeRequestBodyInput = byId('make-request-body-input');
+
+    const manageAccountRequestModal = byId('manage-account-request-modal');
+    const closeManageAccountReqBtn = byId('close-manage-account-req-btn');
+    const manageAccountReqName = byId('manage-account-req-name');
+    const manageAccountReqRole = byId('manage-account-req-role');
+    const acceptHangAroundReqBtn = byId('accept-hang-around-req-btn');
+    const acceptProspectReqBtn = byId('accept-prospect-req-btn');
+    const acceptMemberReqBtn = byId('accept-member-req-btn');
+    const denyAccountReqBtn = byId('deny-account-req-btn');
+
+    const sendPmModal = byId('send-pm-modal');
+    const privateMessageForm = byId('private-message-form');
+    const openSendPmBtn = byId('open-send-pm-btn');
+    const closeSendPmBtn = byId('close-send-pm-btn');
+    const cancelSendPmBtn = byId('cancel-send-pm-btn');
+    const pmSelectedCount = byId('pm-selected-count');
+    const pmRecipientPickerToggle = byId('pm-recipient-picker-toggle');
+    const pmRecipientPickerLabel = byId('pm-recipient-picker-label');
+    const pmSelectedChips = byId('pm-selected-chips');
+    const pmRecipientDropdown = byId('pm-recipient-dropdown');
+    const pmSubjectInput = byId('pm-subject-input');
+    const pmBodyInput = byId('pm-body-input');
+
+    const pmReaderModal = byId('pm-reader-modal');
+    const closePmReaderBtn = byId('close-pm-reader-btn');
+    const pmReaderSubject = byId('pm-reader-subject');
+    const pmReaderFrom = byId('pm-reader-from');
+    const pmReaderTo = byId('pm-reader-to');
+    const pmReaderThread = byId('pm-reader-thread');
+    const pmReplyForm = byId('pm-reply-form');
+    const pmReplyInput = byId('pm-reply-input');
+    const cancelPmReplyBtn = byId('cancel-pm-reply-btn');
+    const pmReaderDeleteBtn = byId('pm-reader-delete-btn');
+    const pmReaderReplyBtn = byId('pm-reader-reply-btn');
+
+    const notificationsModal = byId('notifications-modal');
+    const closeNotificationsBtn = byId('close-notifications-btn');
+    const notificationsList = byId('notifications-list');
+    const lightboxModal = byId('lightbox-modal');
+    const lightboxImg = byId('lightbox-img');
+    const lightboxTitle = byId('lightbox-title');
+    const closeLightboxBtn = byId('close-lightbox-btn');
+    const activeUsersModal = byId('active-users-modal');
+    const closeActiveUsersBtn = byId('close-active-users-btn');
+    const doneActiveUsersBtn = byId('done-active-users-btn');
+    const activeUsersCount = byId('active-users-count');
+    const activeUsersList = byId('active-users-list');
+
+    const accountModal = byId('account-modal');
+    const accountForm = byId('account-form');
+    const closeAccountBtn = byId('close-account-btn');
+    const cancelAccountBtn = byId('cancel-account-btn');
+    const accountCurrentName = byId('account-current-name');
+    const accountClearanceBadge = byId('account-clearance-badge');
+    const accountUsernameInput = byId('account-username-input');
+    const unlockAccountUsernameBtn = byId('unlock-account-username-btn');
+    const accountPasswordInput = byId('account-password-input');
+    const unlockAccountPasswordBtn = byId('unlock-account-password-btn');
+    const accountRoleInput = byId('account-role-input');
+    const accountStatus = byId('account-status');
+
+    const profileEditorModal = byId('profile-editor-modal');
+    const profileEditorForm = byId('profile-editor-form');
+    const profileEditorTitle = byId('profile-editor-title');
+    const closeProfileEditorBtn = byId('close-profile-editor-btn');
+    const cancelProfileEditorBtn = byId('cancel-profile-editor-btn');
+    const profileEditorSubmitBtn = byId('profile-editor-submit-btn');
+    const profileNameInput = byId('profile-name-input');
+    const profileAssociationInput = byId('profile-association-input');
+    const profileRoleInput = byId('profile-role-input');
+    const profilePhotoUrlInput = byId('profile-photo-url-input');
+    const profileDescriptionInput = byId('profile-description-input');
+    const profileEditorSecretWrap = byId('profile-secret-wrap');
+    const profileEditorSecretInput = byId('profile-secret-input');
+    const profileEditorStatus = byId('profile-editor-status');
+
+    const newAssignmentModal = byId('new-assignment-modal');
+    const newAssignmentForm = byId('new-assignment-form');
+    const closeNewAssignmentBtn = byId('close-new-assignment-btn');
+    const cancelNewAssignmentBtn = byId('cancel-new-assignment-btn');
+    const assignmentTitleInput = byId('assignment-title-input');
+    const assignmentAssigneeSelect = byId('assignment-assignee-select');
+    const assignmentDescriptionInput = byId('assignment-description-input');
+    const newAssignmentStatus = byId('new-assignment-status');
+
+    const profileReaderModal = byId('profile-reader-modal');
+    const profileReaderBox = byId('profile-reader-box');
+    const profileReaderHeader = byId('profile-reader-header');
+    const profileReaderMeta = byId('profile-reader-meta');
+    const profileReaderTitle = byId('profile-reader-title');
+    const closeProfileReaderBtn = byId('close-profile-reader-btn');
+    const profileReaderPhoto = byId('profile-reader-photo');
+    const profileReaderFields = byId('profile-reader-fields');
+    const profileReaderName = byId('profile-reader-name');
+    const profileReaderAssociation = byId('profile-reader-association');
+    const profileReaderRole = byId('profile-reader-role');
+    const profileReaderAddedBy = byId('profile-reader-added-by');
+    const profileReaderNotesBox = byId('profile-reader-notes-box');
+    const profileReaderNotesLabel = byId('profile-reader-notes-label');
+    const profileReaderDescription = byId('profile-reader-description');
+    const profileReaderFooter = byId('profile-reader-footer');
+    const profileReaderDeleteBtn = byId('profile-reader-delete-btn');
+    const profileReaderEditBtn = byId('profile-reader-edit-btn');
+
+    const newListModal = byId('new-list-modal');
+    const newListForm = byId('new-list-form');
+    const closeNewListBtn = byId('close-new-list-btn');
+    const cancelNewListBtn = byId('cancel-new-list-btn');
+    const newListNameInput = byId('new-list-name-input');
+    const newListStatus = byId('new-list-status');
+
+    const newLinkModal = byId('new-link-modal');
+    const newLinkForm = byId('new-link-form');
+    const closeNewLinkBtn = byId('close-new-link-btn');
+    const cancelNewLinkBtn = byId('cancel-new-link-btn');
+    const newLinkTitleInput = byId('new-link-title-input');
+    const newLinkUrlInput = byId('new-link-url-input');
+    const newLinkStatus = byId('new-link-status');
+
+    const deleteLinkModal = byId('delete-link-modal');
+    const closeDeleteLinkBtn = byId('close-delete-link-btn');
+    const cancelDeleteLinkBtn = byId('cancel-delete-link-btn');
+    const confirmDeleteLinkBtn = byId('confirm-delete-link-btn');
+    const deleteLinkTargetName = byId('delete-link-target-name');
+
+    const listBoardModal = byId('list-board-modal');
+    const listBoardTitle = byId('list-board-title');
+    const closeListBoardBtn = byId('close-list-board-btn');
+    const listColPermanentCount = byId('list-col-permanent-count');
+    const listColTemporatyCount = byId('list-col-temporaty-count');
+    const listColBannedCount = byId('list-col-banned-count');
+    const listColPermanent = byId('list-col-permanent');
+    const listColTemporaty = byId('list-col-temporaty');
+    const listColBanned = byId('list-col-banned');
+    const listBoardDeleteBtn = byId('list-board-delete-btn');
+    const listBoardAddPersonBtn = byId('list-board-add-person-btn');
+
+    const addListPersonModal = byId('add-list-person-modal');
+    const addListPersonForm = byId('add-list-person-form');
+    const closeAddListPersonBtn = byId('close-add-list-person-btn');
+    const cancelAddListPersonBtn = byId('cancel-add-list-person-btn');
+    const listPersonNameInput = byId('list-person-name-input');
+    const listPersonCategorySelect = byId('list-person-category-select');
+    const listPersonEddiesInput = byId('list-person-eddies-input');
+    const listPersonDaysInput = byId('list-person-days-input');
+    const addListPersonStatus = byId('add-list-person-status');
+
+    const hiredAddPersonModal = byId('hired-add-person-modal');
+    const hiredAddPersonForm = byId('hired-add-person-form');
+    const closeHiredAddPersonBtn = byId('close-hired-add-person-btn');
+    const cancelHiredAddPersonBtn = byId('cancel-hired-add-person-btn');
+    const hiredPersonNameInput = byId('hired-person-name-input');
+    const hiredPersonDescriptionInput = byId('hired-person-description-input');
+    const hiredPersonPriceInput = byId('hired-person-price-input');
+    const hiredPersonRateSelect = byId('hired-person-rate-select');
+    const hiredAddPersonStatus = byId('hired-add-person-status');
+
+    const editHiredPersonModal = byId('edit-hired-person-modal');
+    const editHiredPersonForm = byId('edit-hired-person-form');
+    const closeEditHiredPersonBtn = byId('close-edit-hired-person-btn');
+    const cancelEditHiredPersonBtn = byId('cancel-edit-hired-person-btn');
+    const editHiredPersonNameInput = byId('edit-hired-person-name-input');
+    const editHiredPersonDescriptionInput = byId('edit-hired-person-description-input');
+    const editHiredPersonPriceInput = byId('edit-hired-person-price-input');
+    const editHiredPersonRateSelect = byId('edit-hired-person-rate-select');
+    const editHiredPersonStatus = byId('edit-hired-person-status');
+    const editHiredPersonDeleteBtn = byId('edit-hired-person-delete-btn');
+
+    const editListPersonModal = byId('edit-list-person-modal');
+    const editListPersonForm = byId('edit-list-person-form');
+    const closeEditListPersonBtn = byId('close-edit-list-person-btn');
+    const cancelEditListPersonBtn = byId('cancel-edit-list-person-btn');
+    const editListPersonNameInput = byId('edit-list-person-name-input');
+    const editListPersonCategorySelect = byId('edit-list-person-category-select');
+    const editListPersonEddiesInput = byId('edit-list-person-eddies-input');
+    const editListPersonDaysInput = byId('edit-list-person-days-input');
+    const editListPersonStatus = byId('edit-list-person-status');
+    const editListPersonRenewalBtn = byId('edit-list-person-renewal-btn');
+    const editListPersonDeleteBtn = byId('edit-list-person-delete-btn');
+
+    const createModal = byId('create-modal');
+    const createForm = byId('create-form');
+    const createModalMeta = byId('create-modal-meta');
+    const createModalTitle = byId('create-modal-title');
+    const closeCreateBtn = byId('close-create-btn');
+    const createSubmitBtn = byId('create-submit-btn');
+    const createDeleteBtn = byId('create-delete-btn');
+    const cancelCreateBtn = byId('cancel-create-btn');
+    const createTitleInput = byId('create-title');
+    const createContentInput = byId('create-content');
+    const createImageUrlInput = byId('create-image-url-input');
+    const addImageUrlBtn = byId('add-image-url-btn');
+    const uploadImageStatus = byId('upload-image-status');
+    const createImagePreviewWrap = byId('create-image-preview-wrap');
+    const createVideoUrlInput = byId('create-video-url-input');
+    const createVideoStatus = byId('create-video-status');
+    const createProspectFriendlyWrap = byId('create-prospect-friendly-wrap');
+    const createProspectFriendlyCheckboxLabel = byId('create-prospect-friendly-checkbox-label');
+    const createProspectFriendlyInput = byId('create-prospect-friendly-input');
+    const createProspectFriendlyNotice = byId('create-prospect-friendly-notice');
+    const createHangaroundFriendlyWrap = byId('create-hangaround-friendly-wrap');
+    const createHangaroundFriendlyCheckboxLabel = byId('create-hangaround-friendly-checkbox-label');
+    const createHangaroundFriendlyInput = byId('create-hangaround-friendly-input');
+    const createHangaroundFriendlyNotice = byId('create-hangaround-friendly-notice');
+    const createClassificationWrap = byId('create-classification-wrap');
+    const createSecretInput = byId('create-secret-input');
+
+    const readerModal = byId('reader-modal');
+    const readerModalBox = byId('reader-modal-box');
+    const readerModalHeader = byId('reader-modal-header');
+    const readerModalFooter = byId('reader-modal-footer');
+    const readerFooterLeft = byId('reader-footer-left');
+    const readerFooterRight = byId('reader-footer-right');
+    const closeReaderBtn = byId('close-reader-btn');
+    const modalMetaTop = byId('modal-meta-top');
+    const modalTitle = byId('modal-title');
+    const modalMetaStrip = byId('modal-meta-strip');
+    const modalBody = byId('modal-body');
+    const modalImageWrap = byId('modal-image-wrap');
+    const modalImagesList = byId('modal-images-list');
+    const modalOpenTempLinkBtn = byId('modal-open-temp-link-btn');
+    const copyFeedback = byId('copy-feedback');
+    const modalCopyBtn = byId('modal-copy-btn');
+    const modalEditBtn = byId('modal-edit-btn');
+    const modalArchiveBtn = byId('modal-archive-btn');
+    const modalDeleteBtn = byId('modal-delete-btn');
+
+    const datashardUnlockModal = byId('datashard-unlock-modal');
+    const datashardResultModal = byId('datashard-result-modal');
+    const makeDataShardModal = byId('make-data-shard-modal');
+    const closeDatashardUnlockModal = () => hideEl(datashardUnlockModal);
+    const closeMakeDataShardModal = () => hideEl(makeDataShardModal);
+    const openDatashardUnlockModal = (shard, onUnlock) => {
+      pendingUnlockShard = shard;
+      pendingUnlockCallback = onUnlock || null;
+      if (typeof onUnlock === 'function') onUnlock();
+    };
+
+    const isAdminAccount = (username = currentUser) => String(username || '').trim().toUpperCase() === 'ADMIN';
+    const hasStaffPrivileges = () => isAdminAccount() || ['MODERATOR', 'LEADERSHIP', 'LIEUTENANT', 'NCRP_MOD', 'SECRET_MODERATOR'].includes(String(currentRoleType || '').trim().toUpperCase());
+    const isSameUserIdentity = (a, b = currentUser) => {
+      const x = String(a || '').trim().toUpperCase();
+      const y = String(b || '').trim().toUpperCase();
+      if (!x || !y) return false;
+      if (x === y) return true;
+      return currentUserAliases.has(x) && currentUserAliases.has(y);
+    };
+    const formatMaskedIpDisplay = (ip) => {
+      const clean = String(ip || '').trim();
+      if (!clean || clean === 'UNKNOWN_IP' || clean === 'DETECTING_IP...') return clean || 'UNKNOWN_IP';
+      const parts = clean.split('.');
+      return parts.length === 4 ? `${parts[0]}.${parts[1]}.***.***` : clean;
+    };
+    const maskIpsInNotificationText = (text) => String(text || '').replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, (m) => formatMaskedIpDisplay(m));
+
+    const writeCloudDoc = async (colRef, docId, payload, label = 'Write doc', merge = true) => {
+      if (!colRef || !docId) return;
+      try { await setDoc(doc(colRef, String(docId)), payload, { merge }); }
+      catch (err) { console.error(`${label} error:`, err); }
+    };
+    const removeCloudDoc = async (colRef, docId, label = 'Delete doc') => {
+      if (!colRef || !docId) return;
+      try { await deleteDoc(doc(colRef, String(docId))); }
+      catch (err) { console.error(`${label} error:`, err); }
+    };
+    const saveListToCloud = (listObj) => writeCloudDoc(listsCollection, listObj?.id, { ...listObj, updatedAt: Date.now() }, 'Save list');
+    const deleteListFromCloud = (listId) => removeCloudDoc(listsCollection, listId, 'Delete list');
+    const saveLinksRegistry = (updatedAt = Date.now()) => writeCloudDoc(listsCollection, 'standalone_links_registry', { id: 'standalone_links_registry', isLinksRegistry: true, links: standaloneLinks, updatedAt }, 'Save links registry');
+    const saveHiredRegistry = (updatedAt = Date.now()) => writeCloudDoc(listsCollection, 'hired_people_registry', { id: 'hired_people_registry', isHiredRegistry: true, people: hiredPeople, updatedAt }, 'Save hired registry');
+
+    const getShardImages = (shard) => {
+      if (!shard) return [];
+      if (Array.isArray(shard.images) && shard.images.length > 0) return shard.images.filter(Boolean).slice(0, MAX_IMAGES);
+      return shard.image ? [shard.image] : [];
+    };
+
+    const sortWorkspaceItems = (items, getTitle, getAffil = () => '') => {
+      const list = [...items];
+      if (sortMode === 'ALPHABETICAL') {
+        return list.sort((a, b) => String(getTitle(a)).localeCompare(String(getTitle(b)), undefined, { sensitivity: 'base' }));
+      }
+      if (sortMode === 'AFFILIATION') {
+        return list.sort((a, b) => String(getAffil(a)).localeCompare(String(getAffil(b)), undefined, { sensitivity: 'base' }) || String(getTitle(a)).localeCompare(String(getTitle(b))));
+      }
+      return list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    };
+
+    const syncSortMenuSelection = () => {
+      if (!sortEntriesMenu) return;
+      sortEntriesMenu.querySelectorAll('[data-sort-mode]').forEach((btn) => {
+        const active = btn.dataset.sortMode === sortMode;
+        btn.classList.toggle('bg-[#123844]/80', active);
+      });
+    };
+
+    const syncFilesSubtabButtons = () => {
+      const map = [
+        ['CURRENT', filesSubtabCurrentBtn],
+        ['ARCHIVE', filesSubtabArchiveBtn],
+        ['PROFILES', filesSubtabProfilesBtn],
+        ['ASSIGNMENTS', filesSubtabAssignmentsBtn],
+        ['LIST', filesSubtabListBtn],
+        ['HIRED', filesSubtabHiredBtn],
+        ['LINKS', filesSubtabLinksBtn],
+        ['SHARDS', filesSubtabShardsBtn]
+      ];
+      if (filesSubtabProfilesBtn) filesSubtabProfilesBtn.classList.toggle('hidden', !canViewProfilesTab());
+      if (filesSubtabShardsBtn) filesSubtabShardsBtn.classList.toggle('hidden', !canViewShardsTab());
+      map.forEach(([key, btn]) => {
+        if (!btn) return;
+        const active = filesSubTab === key;
+        btn.className = active
+          ? 'w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#48d1e8] bg-[#123844]/80 text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer'
+          : `${btn.classList.contains('hidden') ? 'hidden ' : ''}w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer`;
+      });
+    };
+
+    const canAccessLeadershipChat = () => hasStaffPrivileges();
+    const syncLeadershipChatAccess = () => {
+      const allowed = canAccessLeadershipChat();
+      if (msgModeLeadershipBtn) msgModeLeadershipBtn.classList.toggle('hidden', !allowed);
+      if (!allowed && messageSubTab === 'LEADERSHIP') messageSubTab = 'PRIVATE';
+      return allowed;
+    };
+
+    const closeUserMenuDropdown = () => {
+      hideEl(userMenuDropdown);
+      if (userMenuBtn) userMenuBtn.setAttribute('aria-expanded', 'false');
+    };
+    if (userMenuBtn && userMenuDropdown) {
+      userMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const opening = userMenuDropdown.classList.contains('hidden');
+        userMenuDropdown.classList.toggle('hidden', !opening);
+        userMenuBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      });
+      document.addEventListener('click', (e) => {
+        if (userMenuDropdown && !userMenuDropdown.classList.contains('hidden') && !userMenuDropdown.contains(e.target) && e.target !== userMenuBtn) {
+          closeUserMenuDropdown();
+        }
+      });
+    }
+
+    const closeInformantLinkModal = () => hideEl(informantLinkModal);
+    bindClick(generateInformantLinkBtn, () => {
+      if (!informantLinkModal) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set('informant', '1');
+      if (generatedInformantUrl) generatedInformantUrl.value = url.toString();
+      if (informantGenStatus) informantGenStatus.textContent = '';
+      showEl(informantLinkModal);
+    });
+    bindClick(closeInformantLinkBtn, closeInformantLinkModal);
+    bindClick(doneInformantLinkBtn, closeInformantLinkModal);
+    bindModalClose(informantLinkModal, closeInformantLinkModal);
+    bindClick(copyInformantUrlBtn, () => {
+      if (!generatedInformantUrl?.value) return;
+      copyTextToClipboard(generatedInformantUrl.value);
+      if (informantGenStatus) informantGenStatus.textContent = 'LINK COPIED';
+    });
+
     function copyTextToClipboard(text) {
       if (!text) return;
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') navigator.clipboard.writeText(text).catch(() => {});
@@ -1083,546 +1621,53 @@
       document.body.removeChild(tempArea);
     }
 
-    function escapeHtml(value) {
-      return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
+    const isProspectAccount = () => !isAdminAccount() && !hasStaffPrivileges() && ['PROSPECT', 'INITIATE'].includes(String(currentRoleType || '').trim().toUpperCase());
+    const isHangAroundAccount = () => !isAdminAccount() && !hasStaffPrivileges() && !isProspectAccount() && ['HANG_AROUND'].includes(String(currentRoleType || '').trim().toUpperCase());
+    const canArchiveEntries = () => !isProspectAccount() && !isHangAroundAccount();
+    const canEditEntries = () => !isProspectAccount() && !isHangAroundAccount();
+    const canCreateAssignment = () => hasStaffPrivileges();
 
-    function isAdminAccount(username = currentUser) { return String(username || '').trim().toUpperCase() === 'ADMIN'; }
-    function hasStaffPrivileges() { return isAdminAccount() || ['MODERATOR', 'LEADERSHIP', 'LIEUTENANT', 'NCRP_MOD', 'SECRET_MODERATOR'].includes(String(currentRoleType || '').trim().toUpperCase()); }
-    function canAccessLeadershipChat() {
+    function canAccessAiNav() {
       if (isAdminAccount()) return true;
       const role = String(currentRoleType || '').trim().toUpperCase();
-      if (role === 'HANG_AROUND' || role === 'PROSPECT' || role === 'INITIATE' || role === 'OPERATIVE' || role === 'MEMBER') return false;
       if (['MODERATOR', 'LEADERSHIP', 'LIEUTENANT', 'NCRP_MOD', 'SECRET_MODERATOR'].includes(role)) return true;
 
       const acc = findCurrentUserAccountRecord();
       const member = findCurrentUserRosterMember();
-      if (acc?.isHangAround || member?.isHangAround || String(acc?.accountType || '').toUpperCase() === 'HANG_AROUND' || String(member?.accountType || '').toUpperCase() === 'HANG_AROUND') {
-        return false;
-      }
       return Boolean(
         acc?.isModerator || acc?.isLeadership || acc?.isLieutenant || acc?.isNcrpMod || acc?.isSecretModerator ||
         member?.isModerator || member?.isLeadership || member?.isLieutenant || member?.isNcrpMod || member?.isSecretModerator
       );
     }
 
-    function syncLeadershipChatAccess() {
-      const canLeadership = canAccessLeadershipChat();
-      if (msgModeLeadershipBtn) {
-        msgModeLeadershipBtn.classList.toggle('hidden', !canLeadership);
-        msgModeLeadershipBtn.style.display = canLeadership ? '' : 'none';
-      }
-      if (!canLeadership) {
-        leadershipChatMessages = [];
-        if (messageSubTab === 'LEADERSHIP') messageSubTab = 'PRIVATE';
-      }
-      return canLeadership;
-    }
-    function isProspectAccount() { return !isAdminAccount() && !hasStaffPrivileges() && ['PROSPECT', 'INITIATE'].includes(String(currentRoleType || '').trim().toUpperCase()); }
-    function isHangAroundAccount() { return !isAdminAccount() && !hasStaffPrivileges() && !isProspectAccount() && ['HANG_AROUND'].includes(String(currentRoleType || '').trim().toUpperCase()); }
-    function canArchiveEntries() { return !isProspectAccount() && !isHangAroundAccount(); }
-    function canEditEntries() { return !isProspectAccount() && !isHangAroundAccount(); }
-    function canCreateAssignment() { return hasStaffPrivileges(); }
-
-    function getUserIdentitySet(username = currentUser) {
-      const set = new Set();
-      const primary = String(username || '').trim().toUpperCase();
-      if (primary) set.add(primary);
-      if (primary === String(currentUser || '').trim().toUpperCase()) {
-        for (const alias of currentUserAliases) {
-          const clean = String(alias || '').trim().toUpperCase();
-          if (clean) set.add(clean);
+    function syncAiNavAccess() {
+      const btn = document.getElementById('ai-db-nav-btn');
+      if (!btn) return;
+      const allowed = Boolean(currentUser) && canAccessAiNav();
+      btn.classList.toggle('nav-module-disabled', !allowed);
+      btn.setAttribute('aria-disabled', allowed ? 'false' : 'true');
+      btn.setAttribute('title', allowed ? 'AI' : 'AI (Restricted to ADMIN, Leaders, Lieutenants, Secret Mod & NCRP-Mod)');
+      btn.style.pointerEvents = allowed ? '' : 'none';
+      if (allowed) {
+        btn.removeAttribute('tabindex');
+        if (btn.dataset.aiHref && !btn.getAttribute('href')) {
+          btn.setAttribute('href', btn.dataset.aiHref);
+        }
+      } else {
+        btn.setAttribute('tabindex', '-1');
+        if (btn.getAttribute('href')) {
+          btn.dataset.aiHref = btn.dataset.aiHref || btn.getAttribute('href');
+          btn.removeAttribute('href');
         }
       }
-      return set;
     }
 
-    function isSameUserIdentity(candidateName, username = currentUser) {
-      const cleanCandidate = String(candidateName || '').trim().toUpperCase();
-      return Boolean(cleanCandidate && getUserIdentitySet(username).has(cleanCandidate));
-    }
-
-    function setStatusMessage(el, message, isError = true) {
-      if (!el) return;
-      el.textContent = message || '';
-      el.className = `font-mono-tech text-[11px] tracking-widest text-center min-h-4 uppercase transition-opacity duration-200 ${isError ? 'text-[#ff4d5a]' : 'text-[#7df9ff]'} ${message ? 'opacity-100' : 'opacity-0'}`;
-    }
-
-    function formatMaskedIpDisplay(ipRaw) {
-      const cleanIp = String(ipRaw || '').trim();
-      if (!cleanIp || cleanIp === 'UNKNOWN_IP' || cleanIp === 'DETECTING_IP...') return cleanIp || 'UNKNOWN_IP';
-      const lastDotIndex = cleanIp.lastIndexOf('.');
-      if (lastDotIndex === -1) return cleanIp.replace(/\d/g, '*');
-      return `${cleanIp.slice(0, lastDotIndex + 1).replace(/\d/g, '*')}${cleanIp.slice(lastDotIndex + 1)}`;
-    }
-
-    function maskIpsInNotificationText(rawText) {
-      return String(rawText || '').replace(/\b\d+(?:\.\d+)+\b/g, (match) => formatMaskedIpDisplay(match));
-    }
-
-    function bindModalClose(modalEl, closeFn, { backdropClose = true, useMouseDown = false } = {}) {
-      if (!modalEl || !backdropClose) return;
-      modalEl.addEventListener(useMouseDown ? 'mousedown' : 'click', (e) => { if (e.target === modalEl) closeFn(); });
-    }
-
-    function bindClick(el, handler) { if (el) el.addEventListener('click', handler); }
-    function hideEl(el) { if (el) el.classList.add('hidden'); }
-    function showEl(el) { if (el) el.classList.remove('hidden'); }
-
-    function getShardImages(shard) {
-      if (!shard || typeof shard !== 'object') return [];
-      const urls = [];
-      const pushUrl = (u) => {
-        const clean = String(u || '').trim();
-        if (clean && /^https?:\/\//i.test(clean) && !urls.includes(clean) && urls.length < MAX_IMAGES) {
-          urls.push(clean);
-        }
-      };
-      if (Array.isArray(shard.images)) shard.images.forEach(pushUrl);
-      pushUrl(shard.image);
-      return urls;
-    }
-
-    async function writeCloudDoc(colRef, id, payload, label, merge = false) {
-      if (!colRef || !id) return;
-      try { await setDoc(doc(colRef, String(id)), payload, merge ? { merge: true } : undefined); } catch (err) { console.error(`${label} error:`, err); }
-    }
-
-    async function removeCloudDoc(colRef, id, label) {
-      if (!colRef || !id) return;
-      try { await deleteDoc(doc(colRef, String(id))); } catch (err) { console.error(`${label} error:`, err); }
-    }
-
-    const saveListToCloud = (listObj) => writeCloudDoc(listsCollection, listObj?.id, listObj, 'Save list');
-    const deleteListFromCloud = (listId) => removeCloudDoc(listsCollection, listId, 'Delete list');
-    const saveHiredRegistry = (updatedAt = Date.now()) => saveListToCloud({ id: 'hired_people_registry', name: 'HIRED_PEOPLE_REGISTRY', isHiredRegistry: true, people: hiredPeople, updatedAt });
-    const saveLinksRegistry = (updatedAt = Date.now()) => saveListToCloud({ id: 'standalone_links_registry', name: 'STANDALONE_LINKS_REGISTRY', isLinksRegistry: true, links: standaloneLinks, updatedAt });
-
-    const byId = (id) => document.getElementById(id);
-
-    function syncFilesSubtabButtons() {
-      const activeCls = 'w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#48d1e8] bg-[#123844]/80 text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer';
-      const idleCls = 'w-full text-left font-mono-tech text-xs px-2.5 py-2 border border-[#17454f] bg-[#040c10] text-[#397c8a] hover:border-[#2b7b8c] hover:text-[#7df9ff] tracking-wider uppercase transition-all cursor-pointer';
-
-      const subtabMap = [
-        ['CURRENT', filesSubtabCurrentBtn],
-        ['ARCHIVE', filesSubtabArchiveBtn],
-        ['PROFILES', filesSubtabProfilesBtn],
-        ['ASSIGNMENTS', filesSubtabAssignmentsBtn],
-        ['LIST', filesSubtabListBtn],
-        ['HIRED', filesSubtabHiredBtn],
-        ['LINKS', filesSubtabLinksBtn],
-        ['SHARDS', filesSubtabShardsBtn]
-      ];
-
-      if (filesSubtabProfilesBtn) filesSubtabProfilesBtn.classList.toggle('hidden', !canViewProfilesTab());
-      if (filesSubtabShardsBtn) filesSubtabShardsBtn.classList.toggle('hidden', !canViewShardsTab());
-
-      subtabMap.forEach(([key, btn]) => {
-        if (btn) btn.className = filesSubTab === key ? activeCls : idleCls;
-      });
-    }
-
-    function syncSortMenuSelection() {
-      if (!sortEntriesMenu) return;
-      sortEntriesMenu.querySelectorAll('[data-sort-mode]').forEach((btn) => {
-        const isSelected = btn.dataset.sortMode === sortMode;
-        btn.classList.toggle('bg-[#123844]/80', isSelected);
-      });
-    }
-
-    function sortWorkspaceItems(items, getLabel = () => '', getAffiliation = () => '') {
-      const list = Array.isArray(items) ? [...items] : [];
-      if (sortMode === 'ALPHABETICAL') {
-        return list.sort((a, b) => String(getLabel(a) || '').localeCompare(String(getLabel(b) || ''), undefined, { sensitivity: 'base' }));
-      }
-      if (sortMode === 'AFFILIATION') {
-        return list.sort((a, b) => String(getAffiliation(a) || '').localeCompare(String(getAffiliation(b) || ''), undefined, { sensitivity: 'base' }));
-      }
-      return list.sort((a, b) => (Number(b?.updatedAt || b?.createdAt || 0) - Number(a?.updatedAt || a?.createdAt || 0)));
-    }
-
-    const meetingsNavBtn = byId('meetings-nav-btn');
-    const daemonsNavBtn = byId('daemons-nav-btn');
-    const informantLinkScreen = byId('informant-link-screen'), tempShardScreen = byId('temp-shard-screen'), tempShardTitle = byId('temp-shard-title');
-    const tempShardAuthor = byId('temp-shard-author'), tempShardBody = byId('temp-shard-body'), tempShardCopyLinkBtn = byId('temp-shard-copy-link-btn'), tempShardCopyStatus = byId('temp-shard-copy-status');
-    const informantLinkModal = byId('informant-link-modal'), closeInformantLinkBtn = byId('close-informant-link-btn'), doneInformantLinkBtn = byId('done-informant-link-btn');
-    const generatedInformantUrl = byId('generated-informant-url'), copyInformantUrlBtn = byId('copy-informant-url-btn'), informantGenStatus = byId('informant-gen-status');
-
-    const loginScreen = byId('login-screen'), loginForm = byId('login-form'), loginUsername = byId('login-username'), loginPassword = byId('login-password'), loginSubmit = byId('login-submit'), loginStatus = byId('login-status');
-    const registerForm = byId('register-form'), openRegisterLink = byId('open-register-link'), backToLoginLink = byId('back-to-login-link');
-    const registerUsername = byId('register-username'), registerRole = byId('register-role'), registerPassword = byId('register-password'), registerSubmit = byId('register-submit'), registerStatus = byId('register-status');
-
-    const desktopScreen = byId('desktop-screen'), hudUser = byId('hud-user'), hudClock = byId('hud-clock'), cloudSyncBadge = byId('cloud-sync-badge'), activeSectorLabel = byId('active-sector-label');
-    const accountBtn = byId('account-btn'), accountModal = byId('account-modal'), accountForm = byId('account-form'), closeAccountBtn = byId('close-account-btn'), cancelAccountBtn = byId('cancel-account-btn');
-    const accountCurrentName = byId('account-current-name'), accountClearanceBadge = byId('account-clearance-badge'), accountUsernameInput = byId('account-username-input'), accountPasswordInput = byId('account-password-input');
-    const unlockAccountUsernameBtn = byId('unlock-account-username-btn'), unlockAccountPasswordBtn = byId('unlock-account-password-btn'), accountRoleInput = byId('account-role-input'), accountStatus = byId('account-status');
-    const userMenuWrap = byId('user-menu-wrap'), userMenuBtn = byId('user-menu-btn'), userMenuDropdown = byId('user-menu-dropdown'), userMenuNotifDot = byId('user-menu-notif-dot');
-    const userIconBtn = byId('user-icon-btn'), activeUsersModal = byId('active-users-modal'), closeActiveUsersBtn = byId('close-active-users-btn'), doneActiveUsersBtn = byId('done-active-users-btn');
-    const activeUsersCount = byId('active-users-count'), activeUsersList = byId('active-users-list'), logoutBtn = byId('logout-btn');
-    const adminSettingsBtn = byId('admin-settings-btn'), adminSettingsView = byId('admin-settings-view'), adminSettingsForm = byId('admin-settings-form');
-    const adminUiColorInput = byId('admin-ui-color-input'), adminUiColorHex = byId('admin-ui-color-hex'), adminResetColorBtn = byId('admin-reset-color-btn');
-    const adminFillOpacityInput = byId('admin-fill-opacity-input'), adminFillOpacityVal = byId('admin-fill-opacity-val');
-    const adminOutlineOpacityInput = byId('admin-outline-opacity-input'), adminOutlineOpacityVal = byId('admin-outline-opacity-val'), adminSettingsStatus = byId('admin-settings-status');
-    const requestsBtn = byId('requests-btn'), requestsBadge = byId('requests-badge'), requestsModal = byId('requests-modal'), closeRequestsBtn = byId('close-requests-btn'), requestsList = byId('requests-list');
-    const requestReaderModal = byId('request-reader-modal'), requestReaderBox = byId('request-reader-box'), requestReaderMeta = byId('request-reader-meta'), requestReaderTitle = byId('request-reader-title');
-    const requestReaderExpandBtn = byId('request-reader-expand-btn'), closeRequestReaderBtn = byId('close-request-reader-btn'), requestReaderSender = byId('request-reader-sender');
-    const requestReaderStatusBadge = byId('request-reader-status-badge'), requestReaderBody = byId('request-reader-body'), requestReaderImagesWrap = byId('request-reader-images-wrap');
-    const requestReaderImagesList = byId('request-reader-images-list'), requestReaderSecretWrap = byId('request-reader-secret-wrap'), requestReaderSecretCheckbox = byId('request-reader-secret-checkbox');
-    const requestReaderDenyBtn = byId('request-reader-deny-btn'), requestReaderAcceptBtn = byId('request-reader-accept-btn'), requestReaderArchiveBtn = byId('request-reader-archive-btn');
-    const makeRequestBtn = byId('make-request-btn'), makeRequestModal = byId('make-request-modal'), makeRequestForm = byId('make-request-form'), closeMakeRequestBtn = byId('close-make-request-btn'), cancelMakeRequestBtn = byId('cancel-make-request-btn'), makeRequestTitleInput = byId('make-request-title-input'), makeRequestBodyInput = byId('make-request-body-input');
-    const manageAccountRequestModal = byId('manage-account-request-modal'), closeManageAccountReqBtn = byId('close-manage-account-req-btn'), manageAccountReqName = byId('manage-account-req-name'), manageAccountReqRole = byId('manage-account-req-role');
-    const acceptHangAroundReqBtn = byId('accept-hang-around-req-btn'), acceptProspectReqBtn = byId('accept-prospect-req-btn'), acceptMemberReqBtn = byId('accept-member-req-btn'), denyAccountReqBtn = byId('deny-account-req-btn');
-    const notificationsBtn = byId('notifications-btn'), notificationsBadge = byId('notifications-badge'), notificationsModal = byId('notifications-modal'), closeNotificationsBtn = byId('close-notifications-btn'), notificationsList = byId('notifications-list');
-    const messagesBoard = byId('messages-board'), msgModePrivateBtn = byId('msg-mode-private-btn'), msgModePublicBtn = byId('msg-mode-public-btn'), msgModeLeadershipBtn = byId('msg-mode-leadership-btn'), privateMessagesView = byId('private-messages-view'), publicChatView = byId('public-chat-view'), leadershipChatView = byId('leadership-chat-view');
-    const openSendPmBtn = byId('open-send-pm-btn'), pmStatus = byId('pm-status'), privateMessagesList = byId('private-messages-list'), sendPmModal = byId('send-pm-modal'), closeSendPmBtn = byId('close-send-pm-btn'), cancelSendPmBtn = byId('cancel-send-pm-btn'), privateMessageForm = byId('private-message-form');
-    const pmRecipientPickerToggle = byId('pm-recipient-picker-toggle'), pmRecipientPickerLabel = byId('pm-recipient-picker-label'), pmSelectedCount = byId('pm-selected-count'), pmSelectedChips = byId('pm-selected-chips'), pmRecipientDropdown = byId('pm-recipient-dropdown');
-    const pmSubjectInput = byId('pm-subject-input'), pmBodyInput = byId('pm-body-input'), pmReaderModal = byId('pm-reader-modal'), closePmReaderBtn = byId('close-pm-reader-btn'), pmReaderSubject = byId('pm-reader-subject'), pmReaderFrom = byId('pm-reader-from'), pmReaderTo = byId('pm-reader-to'), pmReaderThread = byId('pm-reader-thread');
-    const pmReaderReplyBtn = byId('pm-reader-reply-btn'), pmReplyForm = byId('pm-reply-form'), pmReplyInput = byId('pm-reply-input'), cancelPmReplyBtn = byId('cancel-pm-reply-btn'), pmReaderDeleteBtn = byId('pm-reader-delete-btn');
-    const publicChatList = byId('public-chat-list'), publicChatForm = byId('public-chat-form'), publicChatInput = byId('public-chat-input');
-    const leadershipChatList = byId('leadership-chat-list'), leadershipChatForm = byId('leadership-chat-form'), leadershipChatInput = byId('leadership-chat-input');
-    const workspaceToolbar = byId('workspace-toolbar'), gridContainer = byId('grid-container'), filesSidebar = byId('files-sidebar'), filesSubtabCurrentBtn = byId('files-subtab-current-btn'), filesSubtabArchiveBtn = byId('files-subtab-archive-btn'), filesSubtabProfilesBtn = byId('files-subtab-profiles-btn'), filesSubtabAssignmentsBtn = byId('files-subtab-assignments-btn'), filesSubtabListBtn = byId('files-subtab-list-btn'), filesSubtabHiredBtn = byId('files-subtab-hired-btn'), filesSubtabLinksBtn = byId('files-subtab-links-btn'), filesSubtabShardsBtn = byId('files-subtab-shards-btn');
-    const sortDropdownWrap = byId('sort-dropdown-wrap'), sortEntriesBtn = byId('sort-entries-btn'), sortEntriesMenu = byId('sort-entries-menu');
-    const searchBoxWrap = byId('search-box-wrap'), itemsGrid = byId('items-grid'), emptyState = byId('empty-state'), searchInput = byId('search-input'), recordCount = byId('record-count');
-    const addTempMemberBtn = byId('add-temp-member-btn'), makeDataShardBtn = byId('make-data-shard-btn'), generateInformantLinkBtn = byId('generate-informant-link-btn'), newProfileBtn = byId('new-profile-btn'), newAssignmentBtn = byId('new-assignment-btn'), newListBtn = byId('new-list-btn'), hiredAddPersonBtn = byId('hired-add-person-btn'), newLinkBtn = byId('new-link-btn'), newEntryBtn = byId('new-entry-btn');
-    const navModules = document.querySelectorAll('.nav-module');
-    const readerModal = byId('reader-modal'), readerModalBox = byId('reader-modal-box'), readerModalHeader = byId('reader-modal-header'), readerModalFooter = byId('reader-modal-footer'), readerFooterLeft = byId('reader-footer-left'), readerFooterRight = byId('reader-footer-right'), closeReaderBtn = byId('close-reader-btn'), modalMetaTop = byId('modal-meta-top'), modalTitle = byId('modal-title'), modalMetaStrip = byId('modal-meta-strip'), modalBody = byId('modal-body'), modalImageWrap = byId('modal-image-wrap'), modalImagesList = byId('modal-images-list'), modalOpenTempLinkBtn = byId('modal-open-temp-link-btn'), modalEditBtn = byId('modal-edit-btn'), modalArchiveBtn = byId('modal-archive-btn'), modalDeleteBtn = byId('modal-delete-btn'), modalCopyBtn = byId('modal-copy-btn'), copyFeedback = byId('copy-feedback');
-    const lightboxModal = byId('lightbox-modal'), closeLightboxBtn = byId('close-lightbox-btn'), lightboxImg = byId('lightbox-img'), lightboxTitle = byId('lightbox-title');
-    const createModal = byId('create-modal'), createForm = byId('create-form'), createModalMeta = byId('create-modal-meta'), createModalTitle = byId('create-modal-title'), closeCreateBtn = byId('close-create-btn'), cancelCreateBtn = byId('cancel-create-btn'), createSubmitBtn = byId('create-submit-btn'), createDeleteBtn = byId('create-delete-btn'), createTitleInput = byId('create-title'), createContentInput = byId('create-content'), createClassificationWrap = byId('create-classification-wrap'), createSecretInput = byId('create-secret-input'), createImageUrlInput = byId('create-image-url-input'), addImageUrlBtn = byId('add-image-url-btn'), uploadImageStatus = byId('upload-image-status'), createImagePreviewWrap = byId('create-image-preview-wrap'), createVideoUrlInput = byId('create-video-url-input'), createVideoStatus = byId('create-video-status');
-    const createProspectFriendlyWrap = byId('create-prospect-friendly-wrap'), createProspectFriendlyCheckboxLabel = byId('create-prospect-friendly-checkbox-label'), createProspectFriendlyInput = byId('create-prospect-friendly-input'), createProspectFriendlyNotice = byId('create-prospect-friendly-notice');
-    const createHangaroundFriendlyWrap = byId('create-hangaround-friendly-wrap'), createHangaroundFriendlyCheckboxLabel = byId('create-hangaround-friendly-checkbox-label'), createHangaroundFriendlyInput = byId('create-hangaround-friendly-input'), createHangaroundFriendlyNotice = byId('create-hangaround-friendly-notice');
-    const manageMemberModal = byId('manage-member-modal'), manageMemberForm = byId('manage-member-form'), closeManageMemberBtn = byId('close-manage-member-btn'), cancelManageMemberBtn = byId('cancel-manage-member-btn'), manageMemberName = byId('manage-member-name'), manageMemberTier = byId('manage-member-tier'), manageMemberRoleInput = byId('manage-member-role-input'), manageProspectWrap = byId('manage-prospect-wrap'), manageLieutenantInput = byId('manage-lieutenant-input'), manageAgentInput = byId('manage-agent-input'), manageInitiateInput = byId('manage-initiate-input'), manageHangAroundInput = byId('manage-hang-around-input'), manageModeratorWrap = byId('manage-moderator-wrap'), manageModeratorInput = byId('manage-moderator-input'), manageSecretModeratorInput = byId('manage-secret-moderator-input'), manageNcrpModWrap = byId('manage-ncrp-mod-wrap'), manageNcrpModInput = byId('manage-ncrp-mod-input'), manageIpAccessWrap = byId('manage-ip-access-wrap'), manageConfirmIpBtn = byId('manage-confirm-ip-btn'), manageDenyAccessBtn = byId('manage-deny-access-btn'), manageGiveAccessBtn = byId('manage-give-access-btn'), manageDeleteUserBtn = byId('manage-delete-user-btn'), manageConfirmDeleteBtn = byId('manage-confirm-delete-btn'), manageMemberStatus = byId('manage-member-status');
-    const tempMemberModal = byId('temp-member-modal'), tempMemberForm = byId('temp-member-form'), closeTempMemberBtn = byId('close-temp-member-btn'), cancelTempMemberBtn = byId('cancel-temp-member-btn'), okayTempMemberBtn = byId('okay-temp-member-btn'), tempMemberNameInput = byId('temp-member-name-input'), tempMemberRoleInput = byId('temp-member-role-input');
-    const tempMemberAgentInput = byId('temp-member-agent-input'), tempMemberInitiateInput = byId('temp-member-initiate-input'), tempMemberHangAroundInput = byId('temp-member-hang-around-input');
-    const profileEditorModal = byId('profile-editor-modal'), profileEditorForm = byId('profile-editor-form'), profileEditorTitle = byId('profile-editor-title'), closeProfileEditorBtn = byId('close-profile-editor-btn'), cancelProfileEditorBtn = byId('cancel-profile-editor-btn'), profileEditorSubmitBtn = byId('profile-editor-submit-btn'), profileNameInput = byId('profile-name-input'), profileAssociationInput = byId('profile-association-input'), profileRoleInput = byId('profile-role-input'), profilePhotoUrlInput = byId('profile-photo-url-input'), profileDescriptionInput = byId('profile-description-input'), profileEditorSecretWrap = byId('profile-secret-wrap'), profileEditorSecretInput = byId('profile-secret-input'), profileEditorStatus = byId('profile-editor-status');
-    const profileReaderModal = byId('profile-reader-modal'), profileReaderBox = byId('profile-reader-box'), profileReaderHeader = byId('profile-reader-header'), profileReaderFooter = byId('profile-reader-footer'), profileReaderMeta = byId('profile-reader-meta'), profileReaderTitle = byId('profile-reader-title'), closeProfileReaderBtn = byId('close-profile-reader-btn'), profileReaderPhoto = byId('profile-reader-photo'), profileReaderFields = byId('profile-reader-fields'), profileReaderName = byId('profile-reader-name'), profileReaderAssociation = byId('profile-reader-association'), profileReaderRole = byId('profile-reader-role'), profileReaderAddedBy = byId('profile-reader-added-by'), profileReaderNotesBox = byId('profile-reader-notes-box'), profileReaderNotesLabel = byId('profile-reader-notes-label'), profileReaderDescription = byId('profile-reader-description'), profileReaderEditBtn = byId('profile-reader-edit-btn'), profileReaderDeleteBtn = byId('profile-reader-delete-btn');
-    const newAssignmentModal = byId('new-assignment-modal'), newAssignmentForm = byId('new-assignment-form'), closeNewAssignmentBtn = byId('close-new-assignment-btn'), cancelNewAssignmentBtn = byId('cancel-new-assignment-btn'), assignmentTitleInput = byId('assignment-title-input'), assignmentAssigneeSelect = byId('assignment-assignee-select'), assignmentDescriptionInput = byId('assignment-description-input'), newAssignmentStatus = byId('new-assignment-status');
-    const newListModal = byId('new-list-modal'), newListForm = byId('new-list-form'), closeNewListBtn = byId('close-new-list-btn'), cancelNewListBtn = byId('cancel-new-list-btn'), newListNameInput = byId('new-list-name-input'), newListStatus = byId('new-list-status');
-    const newLinkModal = byId('new-link-modal'), newLinkForm = byId('new-link-form'), closeNewLinkBtn = byId('close-new-link-btn'), cancelNewLinkBtn = byId('cancel-new-link-btn'), newLinkTitleInput = byId('new-link-title-input'), newLinkUrlInput = byId('new-link-url-input'), newLinkStatus = byId('new-link-status');
-    const deleteLinkModal = byId('delete-link-modal'), closeDeleteLinkBtn = byId('close-delete-link-btn'), cancelDeleteLinkBtn = byId('cancel-delete-link-btn'), confirmDeleteLinkBtn = byId('confirm-delete-link-btn'), deleteLinkTargetName = byId('delete-link-target-name');
-    const listBoardModal = byId('list-board-modal'), closeListBoardBtn = byId('close-list-board-btn'), listBoardTitle = byId('list-board-title'), listColPermanentCount = byId('list-col-permanent-count'), listColPermanent = byId('list-col-permanent'), listColTemporatyCount = byId('list-col-temporaty-count'), listColTemporaty = byId('list-col-temporaty'), listColBannedCount = byId('list-col-banned-count'), listColBanned = byId('list-col-banned'), listBoardDeleteBtn = byId('list-board-delete-btn'), listBoardAddPersonBtn = byId('list-board-add-person-btn');
-    const addListPersonModal = byId('add-list-person-modal'), addListPersonForm = byId('add-list-person-form'), closeAddListPersonBtn = byId('close-add-list-person-btn'), cancelAddListPersonBtn = byId('cancel-add-list-person-btn'), listPersonNameInput = byId('list-person-name-input'), listPersonCategorySelect = byId('list-person-category-select'), listPersonEddiesInput = byId('list-person-eddies-input'), listPersonDaysInput = byId('list-person-days-input'), addListPersonStatus = byId('add-list-person-status');
-    const editListPersonModal = byId('edit-list-person-modal'), editListPersonForm = byId('edit-list-person-form'), closeEditListPersonBtn = byId('close-edit-list-person-btn'), cancelEditListPersonBtn = byId('cancel-edit-list-person-btn'), editListPersonNameInput = byId('edit-list-person-name-input'), editListPersonCategorySelect = byId('edit-list-person-category-select'), editListPersonEddiesInput = byId('edit-list-person-eddies-input'), editListPersonDaysInput = byId('edit-list-person-days-input'), editListPersonRenewalBtn = byId('edit-list-person-renewal-btn'), editListPersonDeleteBtn = byId('edit-list-person-delete-btn'), editListPersonStatus = byId('edit-list-person-status');
-    const hiredAddPersonModal = byId('hired-add-person-modal'), hiredAddPersonForm = byId('hired-add-person-form'), closeHiredAddPersonBtn = byId('close-hired-add-person-btn'), cancelHiredAddPersonBtn = byId('cancel-hired-add-person-btn'), hiredPersonNameInput = byId('hired-person-name-input'), hiredPersonDescriptionInput = byId('hired-person-description-input'), hiredPersonPriceInput = byId('hired-person-price-input'), hiredPersonRateSelect = byId('hired-person-rate-select'), hiredAddPersonStatus = byId('hired-add-person-status');
-    const editHiredPersonModal = byId('edit-hired-person-modal'), editHiredPersonForm = byId('edit-hired-person-form'), closeEditHiredPersonBtn = byId('close-edit-hired-person-btn'), cancelEditHiredPersonBtn = byId('cancel-edit-hired-person-btn'), editHiredPersonNameInput = byId('edit-hired-person-name-input'), editHiredPersonDescriptionInput = byId('edit-hired-person-description-input'), editHiredPersonPriceInput = byId('edit-hired-person-price-input'), editHiredPersonRateSelect = byId('edit-hired-person-rate-select'), editHiredPersonDeleteBtn = byId('edit-hired-person-delete-btn'), editHiredPersonStatus = byId('edit-hired-person-status');
-    const makeDataShardModal = byId('make-data-shard-modal'), makeDataShardForm = byId('make-data-shard-form'), closeMakeDataShardBtn = byId('close-make-data-shard-btn'), cancelMakeDataShardBtn = byId('cancel-make-data-shard-btn'), concludeMakeDataShardBtn = byId('conclude-make-data-shard-btn'), dataShardTitleInput = byId('data-shard-title-input'), dataShardAddBtn = byId('data-shard-add-btn'), dataShardSectionMenu = byId('data-shard-section-menu'), dataShardPickArchiveBtn = byId('data-shard-pick-archive-btn'), dataShardPickProfilesBtn = byId('data-shard-pick-profiles-btn'), dataShardSelectedCount = byId('data-shard-selected-count'), dataShardSelectedList = byId('data-shard-selected-list'), dataShardPickerPanel = byId('data-shard-picker-panel'), dataShardPickerHeading = byId('data-shard-picker-heading'), closeDataShardPickerBtn = byId('close-data-shard-picker-btn'), dataShardPickerList = byId('data-shard-picker-list'), makeDataShardStatus = byId('make-data-shard-status');
-    const encryptConfirmOverlay = byId('encrypt-confirm-overlay'), encryptChoiceCancelBtn = byId('encrypt-choice-cancel-btn'), encryptChoiceNoBtn = byId('encrypt-choice-no-btn'), encryptChoiceYesBtn = byId('encrypt-choice-yes-btn');
-    const datashardResultModal = byId('datashard-result-modal'), datashardResultHeading = byId('datashard-result-heading'), datashardGeneratedPasswordWrap = byId('datashard-generated-password-wrap'), datashardGeneratedPassword = byId('datashard-generated-password'), datashardTempLinkWrap = byId('datashard-temp-link-wrap'), datashardTempLinkInput = byId('datashard-temp-link-input'), datashardCopyTempLinkBtn = byId('datashard-copy-temp-link-btn'), datashardOpenTempPageBtn = byId('datashard-open-temp-page-btn'), datashardResultOkayBtn = byId('datashard-result-okay-btn');
-    const datashardUnlockModal = byId('datashard-unlock-modal'), datashardUnlockForm = byId('datashard-unlock-form'), closeDatashardUnlockBtn = byId('close-datashard-unlock-btn'), cancelDatashardUnlockBtn = byId('cancel-datashard-unlock-btn'), datashardUnlockTitle = byId('datashard-unlock-title'), datashardUnlockInput = byId('datashard-unlock-input'), datashardUnlockStatus = byId('datashard-unlock-status'), datashardUnlockDeleteBtn = byId('datashard-unlock-delete-btn');
-
-    function closeDatashardUnlockModal() {
-      pendingUnlockShard = null;
-      pendingUnlockCallback = null;
-      if (datashardUnlockInput) datashardUnlockInput.value = '';
-      if (datashardUnlockStatus) datashardUnlockStatus.textContent = '';
-      hideEl(datashardUnlockDeleteBtn);
-      hideEl(datashardUnlockModal);
-    }
-
-    function openDatashardUnlockModal(shard, onUnlock = null) {
-      if (!shard || !datashardUnlockModal) return;
-      pendingUnlockShard = shard;
-      pendingUnlockCallback = typeof onUnlock === 'function' ? onUnlock : null;
-      if (datashardUnlockTitle) datashardUnlockTitle.textContent = shard.title || 'ENCRYPTED DATASHARD';
-      if (datashardUnlockInput) datashardUnlockInput.value = '';
-      if (datashardUnlockStatus) datashardUnlockStatus.textContent = '';
-      if (datashardUnlockDeleteBtn) {
-        datashardUnlockDeleteBtn.classList.toggle('hidden', !(canDeleteLockedDatashard() && shard.id));
-      }
-      showEl(datashardUnlockModal);
-      if (datashardUnlockInput) datashardUnlockInput.focus();
-    }
-
-    function closeUserMenuDropdown() {
-      hideEl(userMenuDropdown);
-      if (userMenuBtn) userMenuBtn.setAttribute('aria-expanded', 'false');
-    }
-
-    if (userMenuBtn && userMenuDropdown) {
-      userMenuBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = !userMenuDropdown.classList.contains('hidden');
-        if (isOpen) closeUserMenuDropdown();
-        else {
-          showEl(userMenuDropdown);
-          userMenuBtn.setAttribute('aria-expanded', 'true');
-        }
-      });
-      document.addEventListener('click', (e) => {
-        if (userMenuWrap && !userMenuWrap.contains(e.target)) closeUserMenuDropdown();
-      });
-    }
-
-    function renderDataShardPickerList(kind) {
-      if (!dataShardPickerPanel || !dataShardPickerHeading || !dataShardPickerList) return;
-      activeDataShardPickerKind = kind;
-      showEl(dataShardPickerPanel);
-      const isProfiles = kind === 'PROFILES';
-      const allowSecret = isProfiles ? canViewSecretProfiles() : hasStaffPrivileges();
-      const sourceList = isProfiles
-        ? profiles.filter((p) => !p.secret || allowSecret)
-        : records.filter((r) => !(r.tab === 'SHARDS' || r.isDataShard) && (!r.secret || allowSecret));
-
-      dataShardPickerHeading.textContent = isProfiles ? 'SELECT PROFILES TO BUNDLE' : 'SELECT ARCHIVE SHARDS TO BUNDLE';
-      if (sourceList.length === 0) {
-        dataShardPickerList.innerHTML = `<div class="py-3 text-center font-mono-tech text-[11px] text-[#397c8a]">NO ${isProfiles ? 'PROFILES' : 'ARCHIVE SHARDS'} AVAILABLE.</div>`;
-        return;
-      }
-
-      const itemKind = isProfiles ? 'PROFILE' : 'ARCHIVE';
-      dataShardPickerList.innerHTML = sourceList.map((entry) => {
-        const entryLabel = isProfiles ? (entry.name || 'UNKNOWN_SUBJECT') : (entry.title || 'UNTITLED_SHARD');
-        const added = draftDataShardItems.some((d) => d.kind === itemKind && String(d.id) === String(entry.id));
-        return `
-          <div class="px-2.5 py-1.5 border border-[#17454f] bg-[#061319] flex items-center justify-between gap-2 font-mono-tech text-xs">
-            <span class="text-[#7df9ff] truncate">${escapeHtml(entryLabel)}</span>
-            <button type="button" data-pick-item-id="${escapeHtml(entry.id)}" class="${added ? 'text-[#397c8a] border-[#17454f]' : 'text-[#7df9ff] border-[#236978] hover:border-[#48d1e8]'} text-[10px] px-2.5 py-0.5 border uppercase shrink-0 cursor-pointer">${added ? 'ADDED' : '+ ADD'}</button>
-          </div>`;
-      }).join('');
-
-      dataShardPickerList.querySelectorAll('[data-pick-item-id]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const picked = sourceList.find((item) => String(item.id) === String(btn.dataset.pickItemId));
-          if (!picked) return;
-          const label = isProfiles ? (picked.name || 'UNKNOWN_SUBJECT') : (picked.title || 'UNTITLED_SHARD');
-          if (!draftDataShardItems.some((d) => d.kind === itemKind && String(d.id) === String(picked.id))) {
-            draftDataShardItems.push({ kind: itemKind, id: picked.id, label });
-            renderDraftDataShardSelected();
-            renderDataShardPickerList(kind);
-          }
-        });
-      });
-    }
-
-    function openMakeDataShardModal() {
-      if (!makeDataShardModal || !canCreateDataShard()) return;
-      draftDataShardItems = [];
-      activeDataShardPickerKind = null;
-      if (dataShardTitleInput) dataShardTitleInput.value = '';
-      if (makeDataShardStatus) makeDataShardStatus.textContent = '';
-      hideEl(dataShardSectionMenu);
-      hideEl(dataShardPickerPanel);
-      hideEl(encryptConfirmOverlay);
-      renderDraftDataShardSelected();
-      showEl(makeDataShardModal);
-      if (dataShardTitleInput) dataShardTitleInput.focus();
-    }
-
-    function renderDraftDataShardSelected() {
-      if (dataShardSelectedCount) {
-        dataShardSelectedCount.textContent = String(draftDataShardItems.length);
-      }
-      if (!dataShardSelectedList) return;
-
-      if (draftDataShardItems.length === 0) {
-        dataShardSelectedList.innerHTML = `<div class="py-3 text-center font-mono-tech text-[11px] text-[#397c8a]">NO RECORDS BUNDLED YET. USE + ADD RECORD.</div>`;
-        return;
-      }
-
-      dataShardSelectedList.innerHTML = draftDataShardItems.map((item, idx) => `
-        <div class="px-2.5 py-1.5 border border-[#17454f] bg-[#061319] flex items-center justify-between gap-2 font-mono-tech text-xs">
-          <div class="min-w-0 flex items-center gap-2">
-            <span class="text-[9px] tracking-widest px-1.5 py-0.5 border border-[#236978] bg-[#0a212b] text-[#48d1e8] uppercase shrink-0">${escapeHtml(item.kind || 'RECORD')}</span>
-            <span class="text-[#7df9ff] truncate">${escapeHtml(item.label || item.id || 'UNKNOWN')}</span>
-          </div>
-          <button type="button" data-remove-draft-shard-idx="${idx}" class="text-[#e05a65] hover:text-[#ff4d5a] text-[10px] px-2 py-0.5 border border-[#7a2028] uppercase shrink-0 cursor-pointer">[X]</button>
-        </div>
-      `).join('');
-
-      dataShardSelectedList.querySelectorAll('[data-remove-draft-shard-idx]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.removeDraftShardIdx);
-          if (!Number.isNaN(idx)) {
-            draftDataShardItems = draftDataShardItems.filter((_, i) => i !== idx);
-            renderDraftDataShardSelected();
-            if (activeDataShardPickerKind) renderDataShardPickerList(activeDataShardPickerKind);
-          }
-        });
-      });
-    }
-
-    function closeMakeDataShardModal() {
-      draftDataShardItems = [];
-      activeDataShardPickerKind = null;
-      hideEl(dataShardSectionMenu);
-      hideEl(dataShardPickerPanel);
-      hideEl(encryptConfirmOverlay);
-      if (makeDataShardStatus) makeDataShardStatus.textContent = '';
-      hideEl(makeDataShardModal);
-    }
-
-    function buildCompiledDataShardPayload(titleRaw, useEncryption) {
-      const cleanTitle = String(titleRaw || '').trim().toUpperCase().replace(/\s+/g, '_') || 'COMPILED_DATASHARD';
-      const now = new Date(), nowMs = Date.now();
-      const dateStr = `2077.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
-      const randHex = () => Math.floor(Math.random() * 0xffff).toString(16).toUpperCase().padStart(4, '0');
-      const compiledId = `dshard-${nowMs}-${Math.random().toString(36).slice(2, 6)}`;
-      const tempShardId = `tshard-${nowMs}-${Math.random().toString(36).slice(2, 6)}`;
-
-      const sections = [], bundledImages = [];
-      const pushImage = (url) => { if (url && !bundledImages.includes(url) && bundledImages.length < MAX_IMAGES) bundledImages.push(url); };
-
-      draftDataShardItems.forEach((item) => {
-        if (item.kind === 'PROFILE') {
-          const prof = profiles.find((p) => String(p.id) === String(item.id));
-          if (prof) {
-            sections.push(`=== PROFILE // ${prof.name || 'UNKNOWN_SUBJECT'} ===\nROLE: ${prof.role || 'UNKNOWN'}\nAFFILIATION: ${prof.association || 'NONE'}\nADDED BY: ${prof.addedBy || 'OPERATIVE'}\n\n${prof.description || ''}`);
-            pushImage(prof.photoUrl);
-          }
-        } else {
-          const shard = records.find((r) => String(r.id) === String(item.id));
-          if (shard) {
-            sections.push(`=== ARCHIVE SHARD // ${shard.title || 'UNTITLED_SHARD'} ===\nAUTHOR: ${shard.author || 'UNKNOWN'} // DATE: ${shard.date || dateStr}\n\n${shard.content || ''}`);
-            getShardImages(shard).forEach(pushImage);
-          }
-        }
-      });
-
-      const compiledContent = sections.length > 0 ? sections.join('\n\n----------------------------------------\n\n') : `DATASHARD BUNDLE // ${cleanTitle}\nCOMPILED BY // ${currentUser}`;
-      const byteSize = new Blob([compiledContent]).size;
-      const sizeStr = byteSize >= 1024 ? `${(byteSize / 1024).toFixed(1)} KB` : `${byteSize} B`;
-      const password = useEncryption ? generateShardPassword(12) : '';
-
-      const newShardRecord = {
-        id: compiledId, tab: 'SHARDS', isDataShard: true, tempShardId, secret: false, prospectFriendly: false,
-        title: cleanTitle, subtitle: `DATASHARD_BUNDLE // ${draftDataShardItems.length} RECORD${draftDataShardItems.length === 1 ? '' : 'S'} // ${currentUser}`,
-        date: dateStr, author: currentUser, size: sizeStr, hash: `0x${randHex()}...${randHex()}`,
-        content: compiledContent, images: bundledImages, image: bundledImages[0] || null, encryptionPassword: password, createdAt: nowMs
-      };
-
-      const tempRecord = {
-        id: tempShardId, title: cleanTitle, author: currentUser, content: compiledContent,
-        images: bundledImages, encryptionPassword: password, expiresAt: nowMs + TEMP_SHARD_TTL_MS, createdAt: nowMs
-      };
-
-      return { newShardRecord, tempRecord, password };
-    }
-
-    async function finalizeDataShardCompilation(useEncryption) {
-      const titleVal = dataShardTitleInput ? dataShardTitleInput.value.trim() : '';
-      if (!titleVal) {
-        hideEl(encryptConfirmOverlay);
-        if (makeDataShardStatus) makeDataShardStatus.textContent = 'ENTER A DATA SHARD TITLE FIRST';
-        return;
-      }
-
-      const { newShardRecord, tempRecord, password } = buildCompiledDataShardPayload(titleVal, useEncryption);
-      records = [newShardRecord, ...records];
-      temporaryShardStore.set(tempRecord.id, tempRecord);
-      const shareUrl = buildTemporaryShardPageUrl(tempRecord);
-
-      closeMakeDataShardModal();
-      if (activeTab === 'FILES' && filesSubTab === 'SHARDS') renderWorkspace();
-
-      await saveShardToCloud(newShardRecord);
-      await writeCloudDoc(tempShardsCollection, tempRecord.id, tempRecord, 'Save temp shard');
-
-      if (datashardResultModal) {
-        if (datashardResultHeading) datashardResultHeading.textContent = newShardRecord.title;
-        if (datashardGeneratedPasswordWrap && datashardGeneratedPassword) {
-          if (password) {
-            datashardGeneratedPassword.textContent = password;
-            showEl(datashardGeneratedPasswordWrap);
-          } else {
-            hideEl(datashardGeneratedPasswordWrap);
-          }
-        }
-        if (datashardTempLinkWrap && datashardTempLinkInput) {
-          datashardTempLinkInput.value = shareUrl;
-          showEl(datashardTempLinkWrap);
-        }
-        activeTempShardRecord = tempRecord;
-        activeTempShardUrl = shareUrl;
-        showEl(datashardResultModal);
-      }
-    }
-
-    bindClick(makeDataShardBtn, openMakeDataShardModal);
-    bindClick(closeMakeDataShardBtn, closeMakeDataShardModal);
-    bindClick(cancelMakeDataShardBtn, closeMakeDataShardModal);
-    bindModalClose(makeDataShardModal, closeMakeDataShardModal);
-    if (dataShardAddBtn && dataShardSectionMenu) {
-      dataShardAddBtn.addEventListener('click', (e) => { e.stopPropagation(); dataShardSectionMenu.classList.toggle('hidden'); });
-    }
-    bindClick(dataShardPickArchiveBtn, () => { hideEl(dataShardSectionMenu); renderDataShardPickerList('ARCHIVE'); });
-    bindClick(dataShardPickProfilesBtn, () => { hideEl(dataShardSectionMenu); renderDataShardPickerList('PROFILES'); });
-    bindClick(closeDataShardPickerBtn, () => { activeDataShardPickerKind = null; hideEl(dataShardPickerPanel); });
-    bindClick(concludeMakeDataShardBtn, () => {
-      const titleVal = dataShardTitleInput ? dataShardTitleInput.value.trim() : '';
-      if (!titleVal) { if (makeDataShardStatus) makeDataShardStatus.textContent = 'ENTER A DATA SHARD TITLE FIRST'; return; }
-      if (makeDataShardStatus) makeDataShardStatus.textContent = '';
-      showEl(encryptConfirmOverlay);
-    });
-    if (makeDataShardForm) makeDataShardForm.addEventListener('submit', (e) => { e.preventDefault(); if (concludeMakeDataShardBtn) concludeMakeDataShardBtn.click(); });
-    bindClick(encryptChoiceCancelBtn, () => hideEl(encryptConfirmOverlay));
-    bindClick(encryptChoiceNoBtn, () => void finalizeDataShardCompilation(false));
-    bindClick(encryptChoiceYesBtn, () => void finalizeDataShardCompilation(true));
-    if (datashardCopyTempLinkBtn && datashardTempLinkInput) {
-      datashardCopyTempLinkBtn.addEventListener('click', () => {
-        copyTextToClipboard(datashardTempLinkInput.value.trim());
-        datashardCopyTempLinkBtn.textContent = 'COPIED';
-        setTimeout(() => { if (datashardCopyTempLinkBtn) datashardCopyTempLinkBtn.textContent = 'COPY'; }, 1400);
-      });
-    }
-    bindClick(datashardOpenTempPageBtn, () => {
-      if (activeTempShardRecord) { hideEl(datashardResultModal); openTemporaryShardPage(activeTempShardRecord, activeTempShardUrl); }
-    });
-    bindClick(datashardResultOkayBtn, () => hideEl(datashardResultModal));
-    bindModalClose(datashardResultModal, () => hideEl(datashardResultModal));
-    bindClick(closeDatashardUnlockBtn, closeDatashardUnlockModal);
-    bindClick(cancelDatashardUnlockBtn, closeDatashardUnlockModal);
-    bindClick(datashardUnlockDeleteBtn, async () => {
-      if (!pendingUnlockShard || !canDeleteLockedDatashard()) return;
-      const targetId = pendingUnlockShard.id;
-      records = records.filter((r) => r.id !== targetId);
-      if (selectedId === targetId) selectedId = null;
-      closeDatashardUnlockModal();
-      renderWorkspace();
-      await deleteShardFromCloud(targetId);
-    });
-
-    const INFORMANT_PORTAL_URL = 'https://vdbsubnet.github.io/Info/';
-    function openInformantLinkModal() {
-      if (!informantLinkModal) return;
-      if (generatedInformantUrl) generatedInformantUrl.value = INFORMANT_PORTAL_URL;
-      if (informantGenStatus) informantGenStatus.textContent = '';
-      showEl(informantLinkModal);
-      if (generatedInformantUrl) generatedInformantUrl.focus();
-    }
-    function closeInformantLinkModal() { if (informantGenStatus) informantGenStatus.textContent = ''; hideEl(informantLinkModal); }
-    bindClick(generateInformantLinkBtn, openInformantLinkModal);
-    bindClick(closeInformantLinkBtn, closeInformantLinkModal);
-    bindClick(doneInformantLinkBtn, closeInformantLinkModal);
-    if (copyInformantUrlBtn) {
-      copyInformantUrlBtn.addEventListener('click', () => {
-        copyTextToClipboard(generatedInformantUrl ? generatedInformantUrl.value.trim() : INFORMANT_PORTAL_URL);
-        if (informantGenStatus) informantGenStatus.textContent = 'INFORMANT LINK COPIED TO CLIPBOARD';
-      });
-    }
-    bindModalClose(informantLinkModal, closeInformantLinkModal);
-    bindModalClose(datashardUnlockModal, closeDatashardUnlockModal);
-
-    if (tempShardCopyLinkBtn) {
-      tempShardCopyLinkBtn.addEventListener('click', () => {
-        copyTextToClipboard(activeTempShardUrl || window.location.href);
-        if (tempShardCopyStatus) tempShardCopyStatus.textContent = 'PAGE LINK COPIED';
-        setTimeout(() => { if (tempShardCopyStatus) tempShardCopyStatus.textContent = ''; }, 1500);
-      });
-    }
-
-    if (datashardUnlockForm) {
-      datashardUnlockForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (!pendingUnlockShard) return;
-        const entered = datashardUnlockInput ? datashardUnlockInput.value.trim() : '';
-        if (entered === String(pendingUnlockShard.encryptionPassword || '')) {
-          const targetShard = pendingUnlockShard;
-          const unlockCb = pendingUnlockCallback;
-          closeDatashardUnlockModal();
-          if (unlockCb) unlockCb(targetShard);
-          else openReaderModal(targetShard);
-        } else if (datashardUnlockStatus) {
-          datashardUnlockStatus.textContent = 'INVALID PASSWORD // ACCESS DENIED';
+    const aiDbNavBtn = document.getElementById('ai-db-nav-btn');
+    if (aiDbNavBtn) {
+      aiDbNavBtn.addEventListener('click', (e) => {
+        if (!currentUser || !canAccessAiNav()) {
+          e.preventDefault();
+          e.stopPropagation();
         }
       });
     }
@@ -3867,11 +3912,18 @@
         if (visibleAssignments.length === 0) { showEmpty('NO ASSIGNMENTS FOUND.'); return; }
         hideEl(emptyState);
         itemsGrid.innerHTML = visibleAssignments.map((item) => `<div data-open-assignment-id="${escapeHtml(item.id)}" class="archive-card justify-between"><div class="min-w-0 flex-1"><div class="card-title font-hud font-bold text-base tracking-wider text-[#7df9ff] truncate">${escapeHtml(item.title || 'UNTITLED_ASSIGNMENT')}</div><div class="font-mono-tech text-[10px] tracking-widest text-[#397c8a] truncate mt-0.5">ASSIGNED // ${escapeHtml(item.assignee || 'General')}</div></div><span class="font-mono-tech text-[10px] text-[#48d1e8] shrink-0">OPEN &gt;</span></div>`).join('');
-      if (leadershipChatCollection) firestoreUnsubscribers.push(onSnapshot(leadershipChatCollection, (snap) => {
-        if (!canAccessLeadershipChat()) { leadershipChatMessages = []; return; }
-        leadershipChatMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        if (activeTab === 'MESSAGES' && messageSubTab === 'LEADERSHIP') renderMessagesView();
-      }));
+        itemsGrid.querySelectorAll('[data-open-assignment-id]').forEach((card) => card.addEventListener('click', () => {
+          const item = assignments.find((a) => String(a.id) === String(card.dataset.openAssignmentId));
+          if (!item) return;
+          const createdDate = item.createdAt ? new Date(Number(item.createdAt)) : null;
+          const dateStr = createdDate && !Number.isNaN(createdDate.getTime()) ? `${createdDate.getFullYear()}.${String(createdDate.getMonth() + 1).padStart(2, '0')}.${String(createdDate.getDate()).padStart(2, '0')}` : '2077';
+          const byteSize = new Blob([item.description || '']).size;
+          openReaderModal({
+            id: item.id, title: item.title || 'UNTITLED_ASSIGNMENT', author: item.assignedBy || currentUser,
+            date: dateStr, size: byteSize >= 1024 ? `${(byteSize / 1024).toFixed(1)} KB` : `${byteSize} B`,
+            hash: `ASSIGN // ${item.assignee || 'General'}`, content: `ASSIGNED TO: ${item.assignee || 'General'}\n\n${item.description || ''}`
+          }, { isAssignment: true });
+        }));
         return;
       }
 
@@ -4080,7 +4132,6 @@
       }
       if (userNotificationsCollection) firestoreUnsubscribers.push(onSnapshot(userNotificationsCollection, (snap) => { userNotifications = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); purgeStaleMaliceIpNotifications(); updateNotificationsBadge(); if (activeTab === 'ROSTER') renderWorkspace(); if (notificationsModal && !notificationsModal.classList.contains('hidden')) renderNotificationsModal(); }));
       if (loggedLoginIpsCollection) firestoreUnsubscribers.push(onSnapshot(loggedLoginIpsCollection, (snap) => { loggedLoginIps = snap.docs.map((d) => ({ id: d.id, ...d.data() })); if (activeTab === 'ROSTER') renderWorkspace(); }));
-      if (privateMessagesCollection) firestoreUnsubscribers.push(onSnapshot(privateMessagesCollection, (snap) => { privateMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() })); if (activeTab === 'MESSAGES' && messageSubTab === 'PRIVATE') renderMessagesView(); }));
       if (profilesCollection) firestoreUnsubscribers.push(onSnapshot(profilesCollection, (snap) => { profiles = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); if (activeTab === 'FILES' && filesSubTab === 'PROFILES') renderWorkspace(); }));
       if (listsCollection) {
         firestoreUnsubscribers.push(onSnapshot(listsCollection, (snap) => {
@@ -4136,6 +4187,26 @@
         firestoreUnsubscribers.push(onSnapshot(approvedAccountsCollection, (snap) => {
           approvedAccounts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
           if (currentUser && !isAdminAccount() && findCurrentUserAccountRecord()?.accessCut) { exitDesktop(); return; }
+          if (currentUser && !isAdminAccount()) {
+            const selfAcc = findCurrentUserAccountRecord();
+            if (selfAcc) {
+              currentRoleType = (selfAcc.isModerator || selfAcc.isLeadership)
+                ? 'MODERATOR'
+                : (selfAcc.isNcrpMod || String(selfAcc.accountType || '').toUpperCase() === 'NCRP_MOD')
+                  ? 'NCRP_MOD'
+                  : (selfAcc.isLieutenant || String(selfAcc.accountType || '').toUpperCase() === 'LIEUTENANT')
+                    ? 'LIEUTENANT'
+                    : selfAcc.isSecretModerator
+                      ? 'SECRET_MODERATOR'
+                      : (selfAcc.isHangAround || String(selfAcc.accountType || '').toUpperCase() === 'HANG_AROUND')
+                        ? 'HANG_AROUND'
+                        : (selfAcc.isProspect || String(selfAcc.accountType || '').toUpperCase() === 'PROSPECT')
+                          ? 'PROSPECT'
+                          : 'OPERATIVE';
+            }
+          }
+          syncAiNavAccess();
+          syncLeadershipChatAccess();
           if (activeTab === 'ROSTER') renderWorkspace();
           if (activeUsersModal && !activeUsersModal.classList.contains('hidden')) renderActiveUsersModal();
           if (isPmRecipientDropdownOpen) renderPmRecipientPicker();
@@ -4357,6 +4428,7 @@
         if (disabledForGrenn) daemonsNavBtn.setAttribute('tabindex', '-1');
         else daemonsNavBtn.removeAttribute('tabindex');
       }
+      syncAiNavAccess();
 
       updateRequestsBadge(); updateNotificationsBadge(); updateHudClock();
       if (clockIntervalId) clearInterval(clockIntervalId);
@@ -4398,6 +4470,7 @@
         daemonsNavBtn.style.pointerEvents = '';
         daemonsNavBtn.removeAttribute('tabindex');
       }
+      syncAiNavAccess();
       closeActiveUsersModal();
       hideEl(desktopScreen); showEl(loginScreen);
       if (loginUsername) loginUsername.value = '';
